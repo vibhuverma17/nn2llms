@@ -103,26 +103,9 @@ The report also lists the results that can't be reproduced, with the reason for 
 - The Fall 2009 result (the authors' own split)
 - The CIFAR-10 networks (architecture not given)
 
-## Can this Mac mini train it?
+## Training setup
 
-Measured on this machine (Apple M6, 32 GB) with `run.py benchmark`, batch 128:
-
-| Setting | img/s | One 90-epoch ImageNet run |
-|---|---|---|
-| float32 (paper) | 218 | ~6.1 days |
-| float32, channels-last | 360 | ~3.7 days |
-| bfloat16 AMP | 546 | ~2.4 days |
-| without LRN (for reference) | 1,222 | ~1.1 days |
-
-**Yes.** The network uses about 61M parameters and a few GB of memory, which fits in 32 GB easily.
-
-- **One run:** the paper's single CNN takes about 4 days at the paper's float32 precision
-  (`channels_last` changes the memory layout, not the maths), or about 2.5 days with
-  `--set train.amp=true`. The original took 5–6 days on two GTX 580s.
-- **Everything:** all 10 runs (5-model ensemble plus 5 ablations) take roughly 25–40 days.
-  Start with `--experiments main`, then add the ablations you care about.
-- **Data loading:** pre-resizing to 256x256 is what lets the CPU keep up with the GPU.
-- **Precision:** LRN is the slowest layer on Apple GPUs, and bfloat16 is the main lever. It isn't
-  the paper's precision, but it changes results very little.
-- **Imagenette:** the full experiment set runs in a few hours, which makes a good check of the
-  setup before committing days to ImageNet. Those numbers aren't comparable to the paper's.
+- **Machine:** Mac mini, Apple M6, 32 GB unified memory
+- **Backend:** PyTorch on the Apple GPU (MPS)
+- **Precision:** bfloat16 mixed precision (`--set train.amp=true`); the paper used float32
+- **Batch size:** 128, as in the paper

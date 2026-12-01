@@ -1,5 +1,18 @@
+# Datasets (ImageNet, Imagenette, partial downloads)
 data/
+
+# Training outputs: checkpoints, metrics, results
 runs/
+*.pt
+*.pth
+*.ckpt
+
+# Logs and temp files
+*.log
+*.tmp
+*.jsonl
+
+# Environment / OS
 .venv/
 __pycache__/
-*.pt
+.DS_Store

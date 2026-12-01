@@ -1,0 +1,15 @@
+# Datasets (CIFAR-10)
+data/
+
+# Training outputs: checkpoints, metrics, results, figures
+runs/
+*.pt
+*.tmp
+
+# Logs
+*.log
+
+# Environment / OS
+.venv/
+__pycache__/
+.DS_Store
