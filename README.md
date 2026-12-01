@@ -25,17 +25,53 @@ It shows the degradation problem (a plain 56-layer net has higher training error
 pass/fail check of every claim in the paper. Each network trains on a Mac in hours.
 See [resnet/README.md](experiments/resnet/README.md).
 
-### Recurrent networks and attention
+### [Elman RNN](experiments/elman/) (Elman, 1990)
 
-| | Folder | Paper | Reproduces |
-|---|---|---|---|
-| <img src="gifs/rnn.gif" width="220" alt="An RNN unrolled over four words, passing its hidden state forward"> | [`experiments/elman`](experiments/elman/) | Elman 1990, *Finding Structure in Time* | the simple RNN's four simulations: temporal XOR, letters, word boundaries, word classes (Figs. 3–8) |
-| <img src="gifs/lstm.gif" width="220" alt="An LSTM cell's gates acting in turn on the cell state"> | [`experiments/lstm`](experiments/lstm/) | Hochreiter & Schmidhuber 1997, *Long Short-Term Memory* | the original LSTM on the embedded Reber grammar, the adding problem and temporal order (Tables 1, 7, 9), plus plain-RNN controls |
-| <img src="gifs/gru.gif" width="220" alt="A GRU cell: reset gate, candidate, update gate, then the blended new state"> | [`experiments/gru`](experiments/gru/) | Chung et al. 2014, *Empirical Evaluation of Gated Recurrent Neural Networks* | tanh RNN vs LSTM vs GRU on JSB Chorales (Table 2, Fig. 2) |
-| <img src="gifs/bilstm.gif" width="220" alt="Forward and backward LSTMs reading a sentence, then concatenated"> | [`experiments/bilstm`](experiments/bilstm/) | Huang et al. 2015, *Bidirectional LSTM-CRF Models for Sequence Tagging* | LSTM, BI-LSTM, CRF, LSTM-CRF, BI-LSTM-CRF on CoNLL-2000 chunking and CoNLL-2003 NER (Table 3) |
-| <img src="gifs/attention.gif" width="220" alt="Attention weights over the source words changing for each output word"> | [`experiments/attention`](experiments/attention/) | Bahdanau et al. 2014, *Neural Machine Translation by Jointly Learning to Align and Translate* | RNNencdec vs RNNsearch on WMT'14 En→Fr (Table 1, Figs. 2–3), at paper or laptop scale |
+![An RNN unrolled over four words, passing its hidden state forward](gifs/rnn.gif)
 
-Each folder holds the paper PDF, the code, and a README listing what matches the paper and what doesn't.
+A replication of *Finding Structure in Time*, the paper that introduced the simple recurrent
+network. It runs all four simulations: temporal XOR, letter sequences, word boundaries found from
+prediction error, and word classes emerging in the hidden states (Figs. 3–8), including the novel
+word ZOG. NumPy only; minutes on a CPU.
+See [elman/README.md](experiments/elman/README.md).
+
+### [LSTM](experiments/lstm/) (Hochreiter & Schmidhuber, 1997)
+
+![An LSTM cell's gates acting in turn on the cell state](gifs/lstm.gif)
+
+A replication of *Long Short-Term Memory* with the original 1997 cell: no forget gate, and a
+truncated gradient that flows back only through the cell state. Its weight counts match the
+paper's exactly. It covers the embedded Reber grammar, the adding problem and the temporal-order
+task (Tables 1, 7, 9), plus plain-RNN controls that should fail.
+See [lstm/README.md](experiments/lstm/README.md).
+
+### [GRU](experiments/gru/) (Chung, Gulcehre, Cho & Bengio, 2014)
+
+![A GRU cell: reset gate, candidate, update gate, then the blended new state](gifs/gru.gif)
+
+A replication of *Empirical Evaluation of Gated Recurrent Neural Networks on Sequence Modeling*:
+a tanh RNN, an LSTM and a GRU at equal parameter budgets on JSB Chorales music, with the paper's
+weight noise and learning-rate search (Table 2, Fig. 2).
+See [gru/README.md](experiments/gru/README.md).
+
+### [Attention](experiments/attention/) (Bahdanau, Cho & Bengio, 2014)
+
+![Attention weights over the source words changing for each output word](gifs/attention.gif)
+
+A replication of *Neural Machine Translation by Jointly Learning to Align and Translate*:
+RNNencdec against RNNsearch on WMT'14 English→French, with BLEU, BLEU by sentence length and
+alignment heatmaps (Table 1, Figs. 2–3). It runs at the paper's size on a GPU, or scaled down
+on a laptop.
+See [attention/README.md](experiments/attention/README.md).
+
+### [BiLSTM-CRF](experiments/bilstm/) (Huang, Xu & Yu, 2015)
+
+![Forward and backward LSTMs reading a sentence, then concatenated](gifs/bilstm.gif)
+
+A replication of *Bidirectional LSTM-CRF Models for Sequence Tagging*: LSTM, BI-LSTM, CRF,
+LSTM-CRF and BI-LSTM-CRF on CoNLL-2000 chunking and CoNLL-2003 named entities, with Senna
+embeddings (Table 3).
+See [bilstm/README.md](experiments/bilstm/README.md).
 
 ## GIFs
 
