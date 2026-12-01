@@ -2,7 +2,7 @@
 
 From neural networks to LLMs: replications of the papers along the way.
 
-**Read the overview:** [Before and after the Transformer: from AlexNet to "Attention Is All You Need" to LLMs](https://vibhuverma17.github.io/nn2llms/before-the-transformer.html)
+**Read the overview:** [Before and after the Transformer: from AlexNet to "Attention Is All You Need" to LLMs](https://vibhuverma17.github.io/nn2llms/alexnet-to-llms.html)
 
 ## Projects
 
