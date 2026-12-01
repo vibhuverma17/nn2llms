@@ -73,6 +73,16 @@ LSTM-CRF and BI-LSTM-CRF on CoNLL-2000 chunking and CoNLL-2003 named entities, w
 embeddings (Table 3).
 See [bilstm/README.md](experiments/bilstm/README.md).
 
+### [Transformer](experiments/transformer/) (Vaswani et al., 2017)
+
+![The Transformer's encoder and decoder sub-layers lighting up in order](gifs/transformer.gif)
+
+A replication of *Attention Is All You Need*: the Transformer on WMT'14 English→German, with the
+paper's optimizer schedule, label smoothing, checkpoint averaging and beam search. It covers Table 2
+(BLEU on newstest2014) and all 19 Table 3 variations, with parameter counts matching the paper.
+It runs at the paper's size on a GPU, or scaled down on a laptop.
+See [transformer/README.md](experiments/transformer/README.md).
+
 ## GIFs
 
 Every animation on the page and in these READMEs is drawn by [`gifs/make_gifs.py`](gifs/make_gifs.py):
