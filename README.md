@@ -10,78 +10,49 @@ From neural networks to LLMs: replications of the papers along the way.
 
 ![AlexNet architecture, animated layer by layer](gifs/alexnet.gif)
 
-A modular PyTorch replication of *ImageNet Classification with Deep Convolutional Neural Networks*.
-It covers the download of ILSVRC-2012 in the paper's format, every experiment and ablation in the
-paper, and a report that prints each result in the paper next to ours.
-See [alexnet/README.md](experiments/alexnet/README.md).
+**What we learnt:** A big, deep CNN trained on GPUs with ReLU, dropout and data augmentation beats hand-engineered vision features by a wide margin: scale plus data plus compute wins.
 
 ### [ResNet on CIFAR-10](experiments/resnet/) (He, Zhang, Ren & Sun, 2015)
 
 ![A residual block: x goes through F and around it on a skip path](gifs/residual.gif)
 
-A replication of the CIFAR-10 experiments in *Deep Residual Learning for Image Recognition*.
-It shows the degradation problem (a plain 56-layer net has higher training error than a
-20-layer one) and how identity shortcuts fix it. It covers Table 6, Figs. 1, 6 and 7, and a
-pass/fail check of every claim in the paper. Each network trains on a Mac in hours.
-See [resnet/README.md](experiments/resnet/README.md).
+**What we learnt:** Deeper isn't automatically better: a plain 56-layer net trains worse than a 20-layer one, and identity skip connections (F(x) + x) fix it.
 
 ### [Elman RNN](experiments/elman/) (Elman, 1990)
 
 ![An RNN unrolled over four words, passing its hidden state forward](gifs/rnn.gif)
 
-A replication of *Finding Structure in Time*, the paper that introduced the simple recurrent
-network. It runs all four simulations: temporal XOR, letter sequences, word boundaries found from
-prediction error, and word classes emerging in the hidden states (Figs. 3–8), including the novel
-word ZOG. NumPy only; minutes on a CPU.
-See [elman/README.md](experiments/elman/README.md).
+**What we learnt:** Feeding the hidden state back in gives a network memory, and predicting the next item alone is enough to discover word boundaries and word classes.
 
 ### [LSTM](experiments/lstm/) (Hochreiter & Schmidhuber, 1997)
 
 ![An LSTM cell's gates acting in turn on the cell state](gifs/lstm.gif)
 
-A replication of *Long Short-Term Memory* with the original 1997 cell: no forget gate, and a
-truncated gradient that flows back only through the cell state. Its weight counts match the
-paper's exactly. It covers the embedded Reber grammar, the adding problem and the temporal-order
-task (Tables 1, 7, 9), plus plain-RNN controls that should fail.
-See [lstm/README.md](experiments/lstm/README.md).
+**What we learnt:** An additive cell state keeps the error signal from vanishing, so the network can link events more than 1,000 steps apart where a plain RNN fails.
 
 ### [GRU](experiments/gru/) (Chung, Gulcehre, Cho & Bengio, 2014)
 
 ![A GRU cell: reset gate, candidate, update gate, then the blended new state](gifs/gru.gif)
 
-A replication of *Empirical Evaluation of Gated Recurrent Neural Networks on Sequence Modeling*:
-a tanh RNN, an LSTM and a GRU at equal parameter budgets on JSB Chorales music, with the paper's
-weight noise and learning-rate search (Table 2, Fig. 2).
-See [gru/README.md](experiments/gru/README.md).
+**What we learnt:** Gating is what matters: at the same parameter budget, gated units beat the tanh RNN, and the simpler GRU holds its own against the LSTM.
 
 ### [Attention](experiments/attention/) (Bahdanau, Cho & Bengio, 2014)
 
 ![Attention weights over the source words changing for each output word](gifs/attention.gif)
 
-A replication of *Neural Machine Translation by Jointly Learning to Align and Translate*:
-RNNencdec against RNNsearch on WMT'14 English→French, with BLEU, BLEU by sentence length and
-alignment heatmaps (Table 1, Figs. 2–3). It runs at the paper's size on a GPU, or scaled down
-on a laptop.
-See [attention/README.md](experiments/attention/README.md).
+**What we learnt:** Squeezing a sentence into one vector breaks on long inputs; letting the decoder look back at every source word fixes it and learns alignments for free.
 
 ### [BiLSTM-CRF](experiments/bilstm/) (Huang, Xu & Yu, 2015)
 
 ![Forward and backward LSTMs reading a sentence, then concatenated](gifs/bilstm.gif)
 
-A replication of *Bidirectional LSTM-CRF Models for Sequence Tagging*: LSTM, BI-LSTM, CRF,
-LSTM-CRF and BI-LSTM-CRF on CoNLL-2000 chunking and CoNLL-2003 named entities, with Senna
-embeddings (Table 3).
-See [bilstm/README.md](experiments/bilstm/README.md).
+**What we learnt:** Reading a sentence in both directions gives every word its full context, and a CRF on top that scores the whole tag sequence helps further.
 
 ### [Transformer](experiments/transformer/) (Vaswani et al., 2017)
 
 ![The Transformer's encoder and decoder sub-layers lighting up in order](gifs/transformer.gif)
 
-A replication of *Attention Is All You Need*: the Transformer on WMT'14 English→German, with the
-paper's optimizer schedule, label smoothing, checkpoint averaging and beam search. It covers Table 2
-(BLEU on newstest2014) and all 19 Table 3 variations, with parameter counts matching the paper.
-It runs at the paper's size on a GPU, or scaled down on a laptop.
-See [transformer/README.md](experiments/transformer/README.md).
+**What we learnt:** Recurrence isn't needed: attention alone translates better, trains in parallel, and puts any two tokens one step apart, the design LLMs are built on.
 
 ## GIFs
 
