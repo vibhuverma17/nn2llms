@@ -27,13 +27,13 @@ See [resnet/README.md](experiments/resnet/README.md).
 
 ### Recurrent networks and attention
 
-| Folder | Paper | Reproduces |
-|---|---|---|
-| [`experiments/elman`](experiments/elman/) | Elman 1990, *Finding Structure in Time* | the simple RNN's four simulations: temporal XOR, letters, word boundaries, word classes (Figs. 3–8) |
-| [`experiments/lstm`](experiments/lstm/) | Hochreiter & Schmidhuber 1997, *Long Short-Term Memory* | the original LSTM on the embedded Reber grammar, the adding problem and temporal order (Tables 1, 7, 9), plus plain-RNN controls |
-| [`experiments/gru`](experiments/gru/) | Chung et al. 2014, *Empirical Evaluation of Gated Recurrent Neural Networks* | tanh RNN vs LSTM vs GRU on JSB Chorales (Table 2, Fig. 2) |
-| [`experiments/bilstm`](experiments/bilstm/) | Huang et al. 2015, *Bidirectional LSTM-CRF Models for Sequence Tagging* | LSTM, BI-LSTM, CRF, LSTM-CRF, BI-LSTM-CRF on CoNLL-2000 chunking and CoNLL-2003 NER (Table 3) |
-| [`experiments/attention`](experiments/attention/) | Bahdanau et al. 2014, *Neural Machine Translation by Jointly Learning to Align and Translate* | RNNencdec vs RNNsearch on WMT'14 En→Fr (Table 1, Figs. 2–3), at paper or laptop scale |
+| | Folder | Paper | Reproduces |
+|---|---|---|---|
+| <img src="gifs/rnn.gif" width="220" alt="An RNN unrolled over four words, passing its hidden state forward"> | [`experiments/elman`](experiments/elman/) | Elman 1990, *Finding Structure in Time* | the simple RNN's four simulations: temporal XOR, letters, word boundaries, word classes (Figs. 3–8) |
+| <img src="gifs/lstm.gif" width="220" alt="An LSTM cell's gates acting in turn on the cell state"> | [`experiments/lstm`](experiments/lstm/) | Hochreiter & Schmidhuber 1997, *Long Short-Term Memory* | the original LSTM on the embedded Reber grammar, the adding problem and temporal order (Tables 1, 7, 9), plus plain-RNN controls |
+| <img src="gifs/gru.gif" width="220" alt="A GRU cell: reset gate, candidate, update gate, then the blended new state"> | [`experiments/gru`](experiments/gru/) | Chung et al. 2014, *Empirical Evaluation of Gated Recurrent Neural Networks* | tanh RNN vs LSTM vs GRU on JSB Chorales (Table 2, Fig. 2) |
+| <img src="gifs/bilstm.gif" width="220" alt="Forward and backward LSTMs reading a sentence, then concatenated"> | [`experiments/bilstm`](experiments/bilstm/) | Huang et al. 2015, *Bidirectional LSTM-CRF Models for Sequence Tagging* | LSTM, BI-LSTM, CRF, LSTM-CRF, BI-LSTM-CRF on CoNLL-2000 chunking and CoNLL-2003 NER (Table 3) |
+| <img src="gifs/attention.gif" width="220" alt="Attention weights over the source words changing for each output word"> | [`experiments/attention`](experiments/attention/) | Bahdanau et al. 2014, *Neural Machine Translation by Jointly Learning to Align and Translate* | RNNencdec vs RNNsearch on WMT'14 En→Fr (Table 1, Figs. 2–3), at paper or laptop scale |
 
 Each folder holds the paper PDF, the code, and a README listing what matches the paper and what doesn't.
 

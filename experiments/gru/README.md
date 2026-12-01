@@ -8,6 +8,8 @@ This paper stands in for Cho et al. (2014), the paper that introduced the GRU: C
 experiments are statistical machine translation scored with Moses, which cannot be replicated
 from the paper alone.
 
+![A GRU cell: reset gate, candidate, update gate, then the blended new state](../../gifs/gru.gif)
+
 ## What is reproduced
 
 Polyphonic music modeling on **JSB Chorales** (Boulanger-Lewandowski et al. 2012 split, quarter

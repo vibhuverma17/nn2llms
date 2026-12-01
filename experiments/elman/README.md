@@ -4,6 +4,8 @@ Jeffrey L. Elman, *Cognitive Science* 14, 179–211 (`paper/elman_1990.pdf`). Th
 introduced the simple recurrent network: the hidden state is copied into "context units" and fed
 back in at the next step, so the network carries a memory of the past.
 
+![An RNN unrolled over four words, passing its hidden state forward](../../gifs/rnn.gif)
+
 ## What is reproduced
 
 | Simulation | Network | Paper's result | Checked by |

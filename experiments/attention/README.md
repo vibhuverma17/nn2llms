@@ -5,6 +5,8 @@
 sentence into one vector, the decoder takes a fresh weighted average of all the encoder's states
 at every step.
 
+![Attention weights over the source words changing for each output word](../../gifs/attention.gif)
+
 ## What is reproduced
 
 English→French on WMT'14, evaluated on newstest2014 (3,003 sentences), for four models:

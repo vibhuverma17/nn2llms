@@ -737,9 +737,54 @@ def reason():
     return frames
 
 
+# ---------------------------------------------------------------- GRU (Cho et al. 2014; experiments/gru)
+
+def gru():
+    steps = [
+        ("in", "Inputs: the previous state h(t-1) and the current input x(t). There is no separate memory cell"),
+        ("r", "Reset gate r = σ(W_r x + U_r h): how much of the past to use for the new content"),
+        ("c", "Candidate h~ = tanh(W x + U (r · h(t-1))): new content, built from the reset past"),
+        ("z", "Update gate z = σ(W_z x + U_z h): how much to replace"),
+        ("out", "h(t) = (1 − z) · h(t-1) + z · h~: keep part of the old state, blend in the new"),
+        ("cmp", "Two gates instead of the LSTM's three, and no cell state: fewer parameters, similar results"),
+    ]
+    frames = []
+    for key, caption in steps:
+        f = Frame("Inside a GRU (Cho et al. 2014)", "Experiment: gru", caption)
+        top, on = 95, lambda *keys: key in keys
+        col = lambda *keys: ACTIVE if on(*keys) else EDGE
+        f.arrow([(50, top), (800, top)], SKIP if on("out", "cmp") else EDGE, 4 if on("out", "cmp") else 2)
+        f.text(50, top - 18, "h(t-1)", 13, MUTED, "lm")
+        f.text(800, top - 18, "h(t)", 13, MUTED, "rm")
+        f.box(110, 250, 120, 40, "h(t-1), x(t)", ACTIVE if on("in") else IDLE, IDLE_EDGE, 13, "#ffffff" if on("in") else INK)
+        # update gate z: (1 - z) scales the old state; z scales the candidate
+        f.box(300, 250, 74, 40, "z", ACTIVE if on("z") else IDLE, IDLE_EDGE, 16, "#ffffff" if on("z") else INK, sub="σ")
+        f.box(300, 168, 60, 28, "1 − z", ACTIVE if on("z", "out") else IDLE, IDLE_EDGE, 12, "#ffffff" if on("z", "out") else INK)
+        f.arrow([(300, 229), (300, 184)], col("z"), 1.5)
+        f.circle(300, top, 16, "×", ACTIVE if on("out") else IDLE)
+        f.arrow([(300, 153), (300, 112)], col("z", "out"), 1.5)
+        f.arrow([(300, 271), (300, 286), (775, 286), (775, 187)], col("z"), 1.5)
+        # reset gate r and the candidate h~
+        f.box(480, 250, 74, 40, "r", ACTIVE if on("r") else IDLE, IDLE_EDGE, 16, "#ffffff" if on("r") else INK, sub="σ")
+        f.circle(480, 170, 16, "×", ACTIVE if on("r", "c") else IDLE)
+        f.arrow([(480, 112), (480, 153)], EDGE, 1)
+        f.arrow([(480, 229), (480, 187)], col("r"), 1.5)
+        f.box(620, 250, 74, 40, "h~", ACTIVE if on("c") else IDLE, IDLE_EDGE, 16, "#ffffff" if on("c") else INK, sub="tanh")
+        f.arrow([(496, 170), (620, 170), (620, 229)], col("c"), 1.5)
+        # blend: z * h~ joins (1 - z) * h(t-1)
+        f.circle(760, 170, 16, "×", ACTIVE if on("out") else IDLE)
+        f.arrow([(657, 250), (745, 250), (752, 186)], col("c", "out"), 1.5)
+        f.circle(760, top, 16, "+", ACTIVE if on("out") else IDLE)
+        f.arrow([(760, 153), (760, 112)], col("out"), 1.5)
+        if on("cmp"):
+            f.text(420, 140, "two gates, no separate cell state (the LSTM has three gates and a cell)", 13, INK)
+        frames.append((f.image(), 2600))
+    return frames
+
+
 # ---------------------------------------------------------------- output
 
-# name -> (draw function, section id in the page, alt text)
+# name -> (draw function, section id in the page or None for README-only, alt text)
 GIFS = {
     "alexnet": (alexnet, "p-alexnet", "AlexNet's layers lighting up one by one, with each layer's shape"),
     "residual": (residual, "p-deep", "A residual block: x goes through F and around it on a skip path, then LayerNorm"),
@@ -750,6 +795,7 @@ GIFS = {
     "seq2seq": (seq2seq, "p-seq2seq", "An encoder squeezing a sentence into one context vector, and a decoder unrolling it"),
     "attention": (attention, "p-attention", "Attention weights over encoder states changing for each output word"),
     "transformer": (transformer, "p-bridge", "The Transformer's encoder and decoder sub-layers lighting up in order"),
+    "gru": (gru, None, "A GRU cell: reset gate, candidate, update gate, then the blended new state"),
     "pretrain": (pretrain, "p-llm", "The same sentence under GPT, BERT and T5 pre-training objectives"),
     "scale": (scale, "p-scale", "A few-shot prompt growing from zero to several examples, then answered"),
     "laws": (laws, "p-laws", "Loss curves for growing model sizes and their power-law frontier"),
@@ -789,7 +835,8 @@ def main() -> None:
     for name in names:
         draw, section, alt = GIFS[name]
         out = save(name, draw())
-        html = embed(name, section, alt, html)
+        if section:
+            html = embed(name, section, alt, html)
         print(f"{out.relative_to(HERE.parent)}  {out.stat().st_size / 1024:.0f} KB")
     PAGE.write_text(html)
 

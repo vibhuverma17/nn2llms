@@ -4,6 +4,8 @@
 LSTM: memory cells whose state is updated by addition (the "constant error carousel"), so error
 can flow back over 1,000 steps without vanishing.
 
+![An LSTM cell's gates acting in turn on the cell state](../../gifs/lstm.gif)
+
 ## What is reproduced
 
 | Experiment | Task | Paper (Tables 1, 7, 9) |

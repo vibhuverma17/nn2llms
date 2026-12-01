@@ -7,6 +7,8 @@ its left and right context; a CRF layer on top scores whole tag sequences.
 This paper stands in for Schuster & Paliwal (1997) and Graves & Schmidhuber (2005), the original
 bidirectional RNN papers. Both test only on the TIMIT speech corpus, which is sold by the LDC.
 
+![Forward and backward LSTMs reading a sentence, then concatenated](../../gifs/bilstm.gif)
+
 ## What is reproduced
 
 Table 3: the five taggers with Senna embeddings and word features only, on two free datasets.
