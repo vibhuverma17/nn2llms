@@ -16,3 +16,6 @@ experiments/*/runs/
 .venv/
 __pycache__/
 .DS_Store
+
+# Curated results to publish, copied out of runs/ on purpose
+!experiments/*/results/**
