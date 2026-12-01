@@ -1,0 +1,16 @@
+# Same network and recipe on Imagenette (10 ImageNet classes, ~9.5k training images).
+# A quick trial before committing days to ImageNet. Data: scripts/get_imagenette.sh
+model:
+  num_classes: 10
+data:
+  root: data/imagenette2-320
+  stats_file: data/imagenette2-320/stats.pt
+optim:
+  scheduler: step
+  step_milestones: [30, 45]
+train:
+  epochs: 55
+  amp: true
+  channels_last: true
+  log_every: 20
+  output_dir: runs/imagenette

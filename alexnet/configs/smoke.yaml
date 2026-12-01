@@ -1,0 +1,12 @@
+# Synthetic images: checks the whole pipeline in about a minute. Results are meaningless.
+model:
+  num_classes: 10
+data:
+  dataset: fake
+  fake_size: 64
+  num_workers: 2
+train:
+  epochs: 2
+  batch_size: 16
+  log_every: 2
+  output_dir: runs/smoke

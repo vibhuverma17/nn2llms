@@ -1,0 +1,30 @@
+# The paper's setup on ILSVRC-2012. Every value is the paper's unless marked.
+# Data: `run.py prepare --archives DIR` writes data/imagenet/{train,val}/<wnid>/*.JPEG at 256x256.
+model:
+  num_classes: 1000
+  conv_channels: [96, 256, 384, 384, 256]
+  groups: 2
+  use_lrn: true
+  pool_kernel: 3
+  dropout: 0.5
+  init: paper
+data:
+  root: data/imagenet
+  resize: 256
+  crop: 224
+  pca_std: 0.1
+  normalization: paper
+  stats_file: data/imagenet/stats.pt
+  num_workers: 10           # not from the paper: CPU decode workers
+optim:
+  lr: 0.01
+  momentum: 0.9
+  weight_decay: 0.0005
+  scheduler: plateau        # "divide by 10 when validation error stops improving"
+  plateau_patience: 5       # not from the paper: it was adjusted by hand
+train:
+  epochs: 90
+  batch_size: 128
+  amp: false                # paper is float32; train.amp=true is ~1.5x faster on Apple GPUs
+  channels_last: true      # memory layout only, same maths, faster on Apple GPUs
+  output_dir: runs/paper_imagenet
