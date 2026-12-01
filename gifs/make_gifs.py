@@ -1,0 +1,606 @@
+"""Draw the animated GIF for every part of alexnet-to-llms.html, and embed each one in the page.
+
+    uv run --with pillow python gifs/make_gifs.py              # all GIFs
+    uv run --with pillow python gifs/make_gifs.py attention    # just one
+
+Rerunning is safe: GIFs are overwritten and a GIF already embedded in the page is left alone.
+"""
+
+from __future__ import annotations
+
+import math
+import random
+import re
+import sys
+from pathlib import Path
+
+from PIL import Image, ImageDraw, ImageFont
+
+HERE = Path(__file__).resolve().parent
+PAGE = HERE.parent / "alexnet-to-llms.html"
+
+W, H, S = 840, 360, 2
+BG, INK, MUTED = "#ffffff", "#1f2328", "#656d76"
+IDLE, IDLE_EDGE, EDGE = "#eef1f4", "#d0d7de", "#57606a"
+ACTIVE, DONE, SKIP, BACK = "#f76707", "#8fb4ff", "#2da44e", "#8250df"
+
+FONTS = ["/System/Library/Fonts/SFNS.ttf", "/System/Library/Fonts/HelveticaNeue.ttc",
+         "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"]
+_font_cache: dict[int, ImageFont.FreeTypeFont] = {}
+
+
+def font(size: int) -> ImageFont.FreeTypeFont:
+    if size not in _font_cache:
+        path = next((p for p in FONTS if Path(p).exists()), None)
+        _font_cache[size] = ImageFont.truetype(path, size * S) if path else ImageFont.load_default(size=size * S)
+    return _font_cache[size]
+
+
+def shade(color: str, f: float) -> str:
+    r, g, b = (int(color[i:i + 2], 16) for i in (1, 3, 5))
+    return "#%02x%02x%02x" % tuple(max(0, min(255, int(c * f))) for c in (r, g, b))
+
+
+class Frame:
+    """One animation frame: a title, a drawing area (y 50-290), and a caption bar."""
+
+    def __init__(self, title: str, part: str, caption: str) -> None:
+        self.img = Image.new("RGB", (W * S, H * S), BG)
+        self.d = ImageDraw.Draw(self.img)
+        self.text(28, 26, title, 21, INK, "lm")
+        self.text(W - 28, 26, part, 14, MUTED, "rm")
+        self.d.rounded_rectangle(self._xy(24, 302, W - 24, 346), radius=10 * S, fill="#f6f8fa", outline=IDLE_EDGE)
+        size = 16
+        while size > 11 and self.d.textlength(caption, font=font(size)) > (W - 80) * S:
+            size -= 1
+        self.text(W / 2, 324, caption, size, INK)
+
+    @staticmethod
+    def _xy(*v: float) -> list[float]:
+        return [c * S for c in v]
+
+    def text(self, x, y, s, size=15, fill=INK, anchor="mm") -> None:
+        self.d.text((x * S, y * S), s, font=font(size), fill=fill, anchor=anchor)
+
+    def box(self, cx, cy, w, h, label="", fill=IDLE, edge=IDLE_EDGE, size=15, color=INK, sub="") -> None:
+        self.d.rounded_rectangle(self._xy(cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2),
+                                 radius=8 * S, fill=fill, outline=edge, width=S)
+        if sub:
+            self.text(cx, cy - 8, label, size, color)
+            self.text(cx, cy + 11, sub, 11, color if color != INK else MUTED)
+        elif label:
+            self.text(cx, cy, label, size, color)
+
+    def circle(self, cx, cy, r, label, fill=IDLE, edge=EDGE) -> None:
+        self.d.ellipse(self._xy(cx - r, cy - r, cx + r, cy + r), fill=fill, outline=edge, width=S)
+        self.text(cx, cy - 1, label, 18)
+
+    def arrow(self, points, color=EDGE, width=1.5, head=True, dashed=False) -> None:
+        pts = [(x * S, y * S) for x, y in points]
+        segments = list(zip(pts, pts[1:]))
+        for (x0, y0), (x1, y1) in segments:
+            if dashed:
+                length = math.hypot(x1 - x0, y1 - y0)
+                steps = max(int(length / (8 * S)), 1)
+                for i in range(0, steps, 2):
+                    a, b = i / steps, min((i + 1) / steps, 1)
+                    self.d.line([(x0 + (x1 - x0) * a, y0 + (y1 - y0) * a),
+                                 (x0 + (x1 - x0) * b, y0 + (y1 - y0) * b)], fill=color, width=int(width * S))
+            else:
+                self.d.line([(x0, y0), (x1, y1)], fill=color, width=int(width * S))
+        if head:
+            (x0, y0), (x1, y1) = segments[-1]
+            ang = math.atan2(y1 - y0, x1 - x0)
+            size = (5 + width * 1.5) * S
+            left = (x1 - size * math.cos(ang - 0.45), y1 - size * math.sin(ang - 0.45))
+            right = (x1 - size * math.cos(ang + 0.45), y1 - size * math.sin(ang + 0.45))
+            self.d.polygon([(x1, y1), left, right], fill=color)
+
+    def bar(self, x, y_base, w, h, color) -> None:
+        self.d.rectangle(self._xy(x - w / 2, y_base - h, x + w / 2, y_base), fill=color)
+
+    def vector(self, cx, cy, values, color=DONE, cell=11) -> None:
+        x0 = cx - cell * len(values) / 2
+        for i, v in enumerate(values):
+            self.d.rectangle(self._xy(x0 + i * cell, cy - 9, x0 + (i + 1) * cell - 1, cy + 9),
+                             fill=shade(color, 0.55 + 0.6 * v), outline=BG)
+
+    def image(self) -> Image.Image:
+        return self.img.resize((W, H), Image.LANCZOS)
+
+
+def hot(on: bool, base: str = IDLE) -> tuple[str, str, str]:
+    """(fill, edge, text colour) for a box that is active or not."""
+    return (ACTIVE, shade(ACTIVE, 0.8), "#ffffff") if on else (base, IDLE_EDGE, INK)
+
+
+# ---------------------------------------------------------------- Part 1: AlexNet
+
+ALEXNET_LAYERS = [
+    ("input", 224, 3, False, "Input: 224×224 RGB patch, training-set mean subtracted"),
+    ("conv1", 55, 96, True, "conv1: 96 kernels 11×11, stride 4 → 55×55×96 · ReLU · LRN"),
+    ("pool1", 27, 96, True, "max-pool 3×3, stride 2 (overlapping) → 27×27×96"),
+    ("conv2", 27, 256, True, "conv2: 256 kernels 5×5, each GPU sees its own half → 27×27×256 · ReLU · LRN"),
+    ("pool2", 13, 256, True, "max-pool 3×3, stride 2 → 13×13×256"),
+    ("conv3", 13, 384, True, "conv3: 384 kernels 3×3, connected across both GPUs → 13×13×384 · ReLU"),
+    ("conv4", 13, 384, True, "conv4: 384 kernels 3×3, per GPU → 13×13×384 · ReLU"),
+    ("conv5", 13, 256, True, "conv5: 256 kernels 3×3, per GPU → 13×13×256 · ReLU"),
+    ("pool5", 6, 256, True, "max-pool 3×3, stride 2 → 6×6×256 = 9,216 features"),
+    ("fc6", 0, 4096, False, "fc6: 4,096 units · ReLU · dropout 0.5"),
+    ("fc7", 0, 4096, False, "fc7: 4,096 units · ReLU · dropout 0.5"),
+    ("fc8", 0, 1000, False, "fc8: 1,000-way softmax over ImageNet classes"),
+]
+
+
+def _alexnet_geometry():
+    blocks, x = [], 0.0
+    for _, side, ch, _, _ in ALEXNET_LAYERS:
+        if side:
+            h = 30 + 92 * math.sqrt(side / 224)
+            t = 5 + 22 * (ch / 384) if ch > 3 else 4
+            d = h * 0.42
+        else:
+            h, t, d = 34 + 18 * math.log2(ch / 500), 9, 7
+        blocks.append((x, h, t, d))
+        x += t + d + 32
+    scale = (W - 100) / (x - 32)
+    return [(50 + bx * scale, h, t * scale, d * scale) for bx, h, t, d in blocks]
+
+
+def _alexnet_block(f: Frame, x, h, t, dep, color, split, cy=165):
+    top, bot = cy - h / 2, cy + h / 2
+    ox, oy = dep, -dep * 0.75
+    p = lambda *pts: [(a * S, b * S) for a, b in pts]
+    f.d.polygon(p((x, top), (x + t, top), (x + t + ox, top + oy), (x + ox, top + oy)), fill=shade(color, 1.08), outline=EDGE)
+    f.d.polygon(p((x + t, top), (x + t + ox, top + oy), (x + t + ox, bot + oy), (x + t, bot)), fill=shade(color, 0.82), outline=EDGE)
+    f.d.rectangle([x * S, top * S, (x + t) * S, bot * S], fill=color, outline=EDGE)
+    if split:
+        f.d.line(p((x, cy), (x + t, cy), (x + t + ox, cy + oy)), fill=EDGE, width=S)
+
+
+def alexnet():
+    geo = _alexnet_geometry()
+    frames = []
+    for active in range(len(ALEXNET_LAYERS) + 1):
+        final = active == len(ALEXNET_LAYERS)
+        caption = ("The softmax over 1,000 classes · 18.2% top-5 error on ILSVRC-2012 val (1 CNN)"
+                   if final else ALEXNET_LAYERS[active][4])
+        f = Frame("AlexNet (Krizhevsky, Sutskever & Hinton, 2012)", "Part 1", caption)
+        for i, ((name, _, _, split, _), (x, h, t, dep)) in enumerate(zip(ALEXNET_LAYERS, geo)):
+            color = DONE if i < active or final else ACTIVE if i == active else "#d0d7de"
+            _alexnet_block(f, x, h, t, dep, color, split)
+            f.text(x + t / 2, 270, name, 12, ACTIVE if i == active else MUTED)
+            if i + 1 < len(geo):
+                nx = geo[i + 1][0]
+                if nx - 4 > x + t + dep + 4:
+                    f.arrow([(x + t + dep + 4, 165), (nx - 4, 165)], ACTIVE if i + 1 == active else EDGE, 1)
+        frames.append((f.image(), 2600 if final else 1300))
+    return frames
+
+
+# ---------------------------------------------------------------- Part 2: residuals and normalization
+
+def residual():
+    steps = [
+        ("x", "x enters the block"),
+        ("F", "The sub-layer (attention or an MLP) computes F(x)"),
+        ("skip", "The skip connection carries x past the sub-layer, unchanged"),
+        ("add", "The block outputs x + F(x), so F only has to learn a correction to x"),
+        ("norm", "Layer normalization rescales the sum to keep activations in a stable range"),
+        ("back", "Backward: the gradient flows straight back along the skip, so 100+ layers still train"),
+    ]
+    frames = []
+    for key, caption in steps:
+        f = Frame("Residual block + normalization", "Part 2", caption)
+        fill, edge, color = hot(key == "x")
+        f.box(80, 190, 64, 44, "x", fill, edge, 18, color)
+        fill, edge, color = hot(key == "F")
+        f.box(300, 190, 170, 64, "F(x)", fill, edge, 18, color, sub="attention or MLP")
+        f.circle(480, 190, 20, "+", ACTIVE if key == "add" else IDLE)
+        fill, edge, color = hot(key == "norm")
+        f.box(630, 190, 130, 50, "LayerNorm", fill, edge, 16, color)
+        f.box(775, 190, 54, 44, "y", DONE if key in ("norm", "back") else IDLE, IDLE_EDGE, 18)
+
+        main = BACK if key == "back" else EDGE
+        if key == "back":
+            f.arrow([(748, 190), (695, 190)], BACK, 2)
+            f.arrow([(565, 190), (500, 190)], BACK, 2)
+            f.arrow([(460, 190), (385, 190)], BACK, 1)
+            f.arrow([(215, 190), (112, 190)], BACK, 1)
+            f.arrow([(480, 170), (480, 95), (80, 95), (80, 168)], BACK, 3)
+            f.text(280, 80, "gradient takes the skip: no shrinking through F", 13, BACK)
+        else:
+            f.arrow([(112, 190), (215, 190)], ACTIVE if key == "F" else main, 1.5)
+            f.arrow([(385, 190), (460, 190)], ACTIVE if key == "add" else main, 1.5)
+            f.arrow([(500, 190), (565, 190)], ACTIVE if key == "norm" else main, 1.5)
+            f.arrow([(695, 190), (748, 190)], main, 1.5)
+            skip_on = key in ("skip", "add")
+            f.arrow([(80, 168), (80, 95), (480, 95), (480, 170)], SKIP if skip_on else EDGE, 3 if skip_on else 1.5)
+            f.text(280, 80, "skip connection: identity, no parameters", 13, SKIP if skip_on else MUTED)
+        f.text(480, 240, "x + F(x)", 14, ACTIVE if key == "add" else MUTED)
+        frames.append((f.image(), 2400))
+    return frames
+
+
+# ---------------------------------------------------------------- Part 3: tokens and embeddings
+
+def tokens():
+    pieces = ['"un"', '"believ"', '"ably"', '" good"']
+    ids = [403, 22175, 1812, 1695]
+    rows = ["0", "1", "…", "403", "…", "1695", "1812", "…", "22175", "…"]
+    rng = random.Random(3)
+    vectors = [[rng.random() for _ in range(6)] for _ in ids]
+    xs = [80, 185, 290, 395]
+    steps = ([("text", "Raw text arrives as one string of characters"),
+              ("split", "A BPE tokenizer splits it into frequent sub-word pieces"),
+              ("ids", "Each piece is replaced by its integer id in the vocabulary (ids illustrative)")]
+             + [(f"look{i}", f"Lookup: id {ids[i]} selects row {ids[i]} of the embedding matrix") for i in range(4)]
+             + [("done", "One learned vector per token: this is what the network actually reads")])
+    frames = []
+    for n, (key, caption) in enumerate(steps):
+        f = Frame("Text → tokens → embedding vectors", "Part 3", caption)
+        f.box(237, 75, 330, 36, "unbelievably good", ACTIVE if key == "text" else IDLE,
+              IDLE_EDGE, 17, "#ffffff" if key == "text" else INK)
+        looked = n - 3
+        for i, x in enumerate(xs):
+            if n >= 1:
+                f.box(x, 135, 92, 32, pieces[i], ACTIVE if key == "split" else DONE, IDLE_EDGE, 14,
+                      "#ffffff" if key == "split" else INK)
+            if n >= 2:
+                on = key == "ids" or key == f"look{i}"
+                f.box(x, 185, 80, 30, str(ids[i]), ACTIVE if on else IDLE, IDLE_EDGE, 14, "#ffffff" if on else INK)
+                f.arrow([(x, 152), (x, 168)], EDGE, 1)
+            if looked > i or key == "done":
+                f.vector(x, 245, vectors[i])
+                f.arrow([(x, 201), (x, 233)], EDGE, 1)
+        mx, top, rh = 560, 62, 22
+        f.text(mx + 115, top - 2, "embedding matrix (vocab × d)", 13, MUTED)
+        for r, label in enumerate(rows):
+            y = top + 12 + r * rh
+            target = key.startswith("look") and label == str(ids[int(key[-1])])
+            f.d.rectangle(f._xy(mx, y, mx + 230, y + rh - 3), fill=ACTIVE if target else IDLE, outline=IDLE_EDGE)
+            f.text(mx + 8, y + rh / 2 - 1, label, 12, "#ffffff" if target else MUTED, "lm")
+            if target:
+                i = int(key[-1])
+                f.arrow([(xs[i] + 40, 185), (mx - 4, y + rh / 2)], ACTIVE, 1.5)
+        frames.append((f.image(), 2000 if key != "done" else 2800))
+    return frames
+
+
+# ---------------------------------------------------------------- Part 4: RNN
+
+def rnn():
+    words = ["the", "cat", "sat", "down"]
+    xs = [170, 345, 520, 695]
+    frames = []
+    for t in range(5):
+        backward = t == 4
+        caption = ("Backprop through time: the gradient passes back through every step and shrinks"
+                   if backward else f"Step {t + 1}: h{t + 1} = tanh(W·h{t} + U·x{t + 1}), the same W and U at every step")
+        f = Frame("Recurrent neural network, unrolled", "Part 4", caption)
+        f.box(60, 175, 44, 34, "h0", IDLE, IDLE_EDGE, 13)
+        for i, x in enumerate(xs):
+            on = i == t
+            fill = ACTIVE if on else DONE if i < t or backward else IDLE
+            f.box(x, 175, 110, 58, "RNN", fill, IDLE_EDGE, 16, "#ffffff" if on else INK, sub="shared W, U")
+            f.box(x, 265, 70, 28, words[i], ACTIVE if on else IDLE, IDLE_EDGE, 14, "#ffffff" if on else INK)
+            f.arrow([(x, 251), (x, 206)], ACTIVE if on else EDGE, 1.5)
+            if i < t or (on and not backward) or backward:
+                f.box(x, 85, 46, 28, f"y{i + 1}", DONE, IDLE_EDGE, 13)
+                f.arrow([(x, 144), (x, 101)], EDGE, 1)
+            prev = 82 if i == 0 else xs[i - 1] + 55
+            if backward:
+                f.arrow([(x - 55, 175), (prev + 2, 175)], BACK, 0.9 + 0.7 * i)
+            else:
+                f.arrow([(prev, 175), (x - 57, 175)], ACTIVE if on else EDGE, 2 if on else 1.2)
+                if i:
+                    f.text((prev + x - 55) / 2, 163, f"h{i}", 12, MUTED)
+        frames.append((f.image(), 2200))
+    return frames
+
+
+# ---------------------------------------------------------------- Part 5: LSTM
+
+def lstm():
+    steps = [
+        ("in", "Inputs: the previous hidden state h(t-1) and the current input x(t)"),
+        ("f", "Forget gate f = σ(·) decides what to erase from the cell state"),
+        ("ig", "Input gate i = σ(·) decides what to write; candidate g = tanh(·) is the content"),
+        ("c", "Update by addition: c(t) = f · c(t-1) + i · g (element-wise)"),
+        ("o", "Output gate: h(t) = o · tanh(c(t))"),
+        ("flow", "The additive cell-state path keeps gradients alive across many steps"),
+    ]
+    gx = {"f": 250, "i": 380, "g": 470, "o": 620}
+    frames = []
+    for key, caption in steps:
+        f = Frame("Inside an LSTM cell", "Part 5", caption)
+        lit = {"in": [], "f": ["f"], "ig": ["i", "g"], "c": [], "o": ["o"], "flow": []}[key]
+        top = 90
+        cell_color = SKIP if key in ("c", "flow") else EDGE
+        f.arrow([(60, top), (780, top)], cell_color, 4 if key in ("c", "flow") else 2)
+        f.text(60, top - 16, "c(t-1)", 13, MUTED, "lm")
+        f.text(780, top - 16, "c(t)", 13, MUTED, "rm")
+        f.circle(gx["f"], top, 16, "×", ACTIVE if key == "f" else IDLE)
+        f.circle(425, top, 16, "+", ACTIVE if key == "c" else IDLE)
+        f.circle(425, 150, 16, "×", ACTIVE if key == "ig" else IDLE)
+        f.box(gx["o"], 140, 64, 28, "tanh", ACTIVE if key == "o" else IDLE, IDLE_EDGE, 13, "#ffffff" if key == "o" else INK)
+        f.circle(gx["o"], 195, 16, "×", ACTIVE if key == "o" else IDLE)
+        f.arrow([(gx["o"], top), (gx["o"], 125)], EDGE, 1)
+        f.arrow([(gx["o"], 155), (gx["o"], 178)], EDGE, 1)
+        f.arrow([(gx["o"] + 16, 195), (775, 195)], ACTIVE if key == "o" else EDGE, 2)
+        f.text(780, 212, "h(t)", 13, MUTED, "rm")
+        f.arrow([(425, 134), (425, top + 17)], ACTIVE if key in ("ig", "c") else EDGE, 1.5)
+        for name, label, fn in (("f", "f", "σ"), ("i", "i", "σ"), ("g", "g", "tanh"), ("o", "o", "σ")):
+            on = name in lit
+            f.box(gx[name], 240, 70, 40, label, ACTIVE if on else IDLE, IDLE_EDGE, 16, "#ffffff" if on else INK, sub=fn)
+        f.arrow([(gx["f"], 219), (gx["f"], top + 17)], ACTIVE if key == "f" else EDGE, 1.5)
+        f.arrow([(gx["i"], 219), (gx["i"], 150), (408, 150)], ACTIVE if key == "ig" else EDGE, 1.5)
+        f.arrow([(gx["g"], 219), (gx["g"], 175), (437, 163)], ACTIVE if key == "ig" else EDGE, 1.5)
+        f.arrow([(gx["o"], 219), (gx["o"], 212)], ACTIVE if key == "o" else EDGE, 1.5)
+        f.box(110, 240, 120, 40, "h(t-1), x(t)", ACTIVE if key == "in" else IDLE, IDLE_EDGE, 13,
+              "#ffffff" if key == "in" else INK)
+        f.arrow([(170, 270), (gx["g"], 270)], ACTIVE if key == "in" else EDGE, 1, head=False)
+        for name in ("f", "i", "g"):
+            f.arrow([(gx[name], 270), (gx[name], 261)], EDGE, 1)
+        f.arrow([(gx["g"], 270), (gx["o"], 270), (gx["o"], 261)], EDGE, 1)
+        frames.append((f.image(), 2400))
+    return frames
+
+
+# ---------------------------------------------------------------- Part 6: bidirectional LSTM
+
+def bilstm():
+    words = ["the", "bank", "was", "flooded"]
+    xs = [180, 360, 540, 720]
+    steps = ([(("fwd", i), f"Forward LSTM reads left to right: step {i + 1}, '{words[i]}'") for i in range(4)]
+             + [(("bwd", i), f"Backward LSTM reads right to left: '{words[i]}'") for i in (3, 2, 1, 0)]
+             + [(("cat", 1), "At 'bank', concatenate both states: it now knows 'flooded' (a river bank)"),
+                (("stack", 1), "Stacking: these outputs feed another BiLSTM layer for deeper features")])
+    frames = []
+    for n, ((mode, k), caption) in enumerate(steps):
+        f = Frame("Bidirectional LSTM", "Part 6", caption)
+        fwd_done = 4 if n >= 4 else (k + 1 if mode == "fwd" else 0)
+        bwd_done = {"fwd": 0, "bwd": 4 - k}.get(mode, 4)
+        for i, x in enumerate(xs):
+            f.box(x, 272, 90, 28, words[i], ACTIVE if mode in ("fwd", "bwd") and i == k else IDLE, IDLE_EDGE, 14,
+                  "#ffffff" if mode in ("fwd", "bwd") and i == k else INK)
+            on_f = mode == "fwd" and i == k
+            f.box(x, 210, 110, 36, "→ LSTM", ACTIVE if on_f else DONE if i < fwd_done else IDLE, IDLE_EDGE, 14,
+                  "#ffffff" if on_f else INK)
+            on_b = mode == "bwd" and i == k
+            f.box(x, 150, 110, 36, "← LSTM", ACTIVE if on_b else "#c8b5f5" if i >= 4 - bwd_done else IDLE, IDLE_EDGE, 14,
+                  "#ffffff" if on_b else INK)
+            if i < 3:
+                f.arrow([(x + 56, 210), (xs[i + 1] - 56, 210)], ACTIVE if mode == "fwd" and i + 1 == k else EDGE, 1.2)
+                f.arrow([(xs[i + 1] - 56, 150), (x + 56, 150)], ACTIVE if mode == "bwd" and i == k else EDGE, 1.2)
+            if mode in ("cat", "stack"):
+                on = i == 1
+                f.vector(x - 18, 85, [0.3, 0.6, 0.9], DONE, 12)
+                f.vector(x + 18, 85, [0.8, 0.4, 0.6], "#a78bfa", 12)
+                if on:
+                    f.d.rounded_rectangle(f._xy(x - 42, 70, x + 42, 100), radius=6 * S, outline=ACTIVE, width=2 * S)
+                f.arrow([(x - 18, 192), (x - 18, 97)], EDGE, 1)
+                f.arrow([(x + 18, 132), (x + 18, 97)], EDGE, 1)
+        if mode == "stack":
+            f.box(450, 58, 600, 24, "next BiLSTM layer", ACTIVE, IDLE_EDGE, 13, "#ffffff")
+        frames.append((f.image(), 1500 if mode in ("fwd", "bwd") else 2800))
+    return frames
+
+
+# ---------------------------------------------------------------- Part 7: sequence to sequence
+
+def seq2seq():
+    src = ["the", "black", "cat"]
+    out = ["le", "chat", "noir", "<eos>"]
+    dec_in = ["<sos>", "le", "chat", "noir"]
+    ex = [90, 200, 310]
+    dx = [500, 595, 690, 785]
+    steps = ([(("enc", i), f"Encoder reads '{src[i]}' and updates its state") for i in range(3)]
+             + [(("ctx", 0), "The final encoder state becomes one fixed-size context vector c")]
+             + [(("dec", i), f"Decoder, seeded with c, emits '{out[i]}' and feeds it back as the next input")
+                for i in range(4)]
+             + [(("neck", 0), "Every word must squeeze through c: the bottleneck attention removes")])
+    frames = []
+    for (mode, k), caption in steps:
+        f = Frame("Sequence to sequence: encoder → context → decoder", "Part 7", caption)
+        enc_done = 3 if mode != "enc" else k + 1
+        for i, x in enumerate(ex):
+            on = mode == "enc" and i == k
+            f.box(x, 180, 86, 44, "LSTM", ACTIVE if on else DONE if i < enc_done else IDLE, IDLE_EDGE, 14,
+                  "#ffffff" if on else INK)
+            f.box(x, 262, 74, 26, src[i], IDLE, IDLE_EDGE, 13)
+            f.arrow([(x, 248), (x, 204)], ACTIVE if on else EDGE, 1)
+            if i < 2:
+                f.arrow([(x + 44, 180), (ex[i + 1] - 45, 180)], EDGE, 1)
+        ctx_on = mode in ("ctx", "neck")
+        f.box(415, 180, 54, 54, "c", ACTIVE if ctx_on else DONE if mode == "dec" else IDLE, IDLE_EDGE, 20,
+              "#ffffff" if ctx_on else INK)
+        f.arrow([(354, 180), (386, 180)], ACTIVE if mode == "ctx" else EDGE, 1.5)
+        f.arrow([(443, 180), (474, 180)], EDGE, 1.5)
+        dec_done = {"dec": k, "neck": 4}.get(mode, 0)
+        for i, x in enumerate(dx):
+            on = mode == "dec" and i == k
+            f.box(x, 180, 80, 44, "LSTM", ACTIVE if on else DONE if i < dec_done else IDLE, IDLE_EDGE, 14,
+                  "#ffffff" if on else INK)
+            f.box(x, 262, 70, 26, dec_in[i], IDLE, IDLE_EDGE, 12)
+            f.arrow([(x, 248), (x, 204)], EDGE, 1)
+            if i < dec_done or on:
+                f.box(x, 95, 70, 28, out[i], ACTIVE if on else DONE, IDLE_EDGE, 13, "#ffffff" if on else INK)
+                f.arrow([(x, 157), (x, 111)], EDGE, 1)
+                if i < 3:
+                    f.arrow([(x + 36, 95), (dx[i + 1] - 18, 95), (dx[i + 1] - 18, 248)], EDGE, 1, dashed=True)
+            if i < 3:
+                f.arrow([(x + 41, 180), (dx[i + 1] - 41, 180)], EDGE, 1)
+        f.text(200, 292, "encoder", 12, MUTED)
+        f.text(655, 292, "decoder", 12, MUTED)
+        frames.append((f.image(), 1500 if mode in ("enc", "dec") else 2800))
+    return frames
+
+
+# ---------------------------------------------------------------- Part 8: attention
+
+def attention():
+    src = ["the", "black", "cat"]
+    xs = [140, 300, 460]
+    plan = [("le", [0.82, 0.08, 0.10]), ("chat", [0.08, 0.20, 0.72]), ("noir", [0.10, 0.76, 0.14])]
+    frames = []
+    for word, weights in plan:
+        top = src[max(range(3), key=lambda i: weights[i])]
+        for phase in ("score", "mix"):
+            caption = (f"Decoder state for '{word}' is scored against every encoder state; softmax → weights"
+                       if phase == "score" else
+                       f"Context = weighted sum of encoder states ({int(max(weights) * 100)}% '{top}') → predict '{word}'")
+            f = Frame("Attention (Bahdanau et al., 2014)", "Part 8", caption)
+            for i, x in enumerate(xs):
+                f.box(x, 262, 110, 30, f"h{i + 1}: {src[i]}", DONE, IDLE_EDGE, 13)
+                f.bar(x, 215, 46, 110 * weights[i], ACTIVE if weights[i] == max(weights) else "#ffb37a")
+                f.text(x, 205 - 110 * weights[i], f"{weights[i]:.2f}", 12, MUTED)
+                if phase == "score":
+                    f.arrow([(664, 255), (x + 40, 248)], ACTIVE, 1, dashed=True)
+            f.text(300, 232, "α = softmax(score(s, h))", 13, MUTED)
+            f.box(720, 262, 110, 34, f"decoder state s", ACTIVE if phase == "score" else IDLE, IDLE_EDGE, 13,
+                  "#ffffff" if phase == "score" else INK)
+            if phase == "mix":
+                f.box(300, 78, 200, 34, "context = Σ α · h", ACTIVE, IDLE_EDGE, 14, "#ffffff")
+                for i, x in enumerate(xs):
+                    f.arrow([(x, 215 - 110 * weights[i] - 16), (300 + (x - 300) * 0.4, 96)], ACTIVE, 1 + 3 * weights[i])
+                f.arrow([(400, 78), (660, 78)], ACTIVE, 2)
+                f.box(720, 78, 110, 34, f"→ '{word}'", DONE, IDLE_EDGE, 15)
+                f.arrow([(720, 245), (720, 96)], EDGE, 1)
+            frames.append((f.image(), 2400))
+    return frames
+
+
+# ---------------------------------------------------------------- Part 9: the Transformer
+
+def transformer():
+    enc = [("emb", "Embedding + positional enc.", 268), ("self", "Multi-head self-attention", 210),
+           ("ffn", "Feed-forward", 152)]
+    dec = [("demb", "Embedding + positional enc.", 268), ("mask", "Masked self-attention", 220),
+           ("cross", "Cross-attention", 172), ("dffn", "Feed-forward", 124), ("out", "Linear + softmax", 72)]
+    steps = [
+        ("emb", "Tokens become vectors; positional encodings add word order (no recurrence)"),
+        ("self", "Self-attention: every token attends to every other token, all in parallel"),
+        ("ffn", "A feed-forward MLP is applied to each position separately"),
+        ("res", "Every sub-layer is wrapped in a residual + LayerNorm (Part 2); the block repeats ×6"),
+        ("mask", "Decoder self-attention is masked: a position cannot look at future tokens"),
+        ("cross", "Cross-attention: decoder queries, encoder keys and values (Part 8's attention)"),
+        ("out", "A linear layer and softmax turn the last vector into next-token probabilities"),
+    ]
+    frames = []
+    for key, caption in steps:
+        f = Frame('The Transformer: "Attention Is All You Need" (2017)', "Part 9", caption)
+        for col_x, blocks, label in ((240, enc, "encoder ×6"), (600, dec, "decoder ×6")):
+            for name, text, y in blocks:
+                on = key == name or (key == "res" and name in ("self", "ffn"))
+                f.box(col_x, y, 230, 34, text, ACTIVE if on else IDLE, IDLE_EDGE, 13, "#ffffff" if on else INK)
+                if name not in ("emb", "demb", "out"):
+                    f.text(col_x + 128, y, "Add & Norm", 10, SKIP if key == "res" else MUTED, "lm")
+            ys = [y for _, _, y in blocks]
+            for y0, y1 in zip(ys, ys[1:]):
+                f.arrow([(col_x, y0 - 17), (col_x, y1 + 17)], EDGE, 1)
+            f.text(col_x, 294, label, 12, MUTED)
+        f.arrow([(240, 135), (240, 100), (420, 100), (420, 172), (483, 172)], ACTIVE if key == "cross" else EDGE,
+                2 if key == "cross" else 1)
+        f.text(330, 88, "encoder output (K, V)", 11, MUTED)
+        if key == "mask":
+            for r in range(4):
+                for c in range(4):
+                    f.d.rectangle(f._xy(745 + c * 14, 200 + r * 14, 757 + c * 14, 212 + r * 14),
+                                  fill=ACTIVE if c <= r else IDLE, outline=IDLE_EDGE)
+            f.text(773, 268, "causal mask", 11, MUTED)
+        frames.append((f.image(), 2400))
+    return frames
+
+
+# ---------------------------------------------------------------- Part 10: decoder-only LLM with KV cache
+
+def llm():
+    prompt, generated = ["The", "cat", "sat"], ["on", "the", "mat"]
+    xs = [110 + 105 * i for i in range(6)]
+    steps = ([("prefill", "Prefill: the prompt is processed in parallel; its keys (K) and values (V) are cached")]
+             + [(f"gen{i}", f"Step {i + 1}: only the newest token computes Q, K, V; Q attends to all cached K → "
+                 f"'{generated[i]}'") for i in range(3)]
+             + [("done", "Decoder-only + causal mask + next-token prediction: the recipe behind GPT-style LLMs")])
+    frames = []
+    for n, (key, caption) in enumerate(steps):
+        f = Frame("Decoder-only generation with a KV cache", "Part 10", caption)
+        gen_count = {"prefill": 0, "done": 3}.get(key, int(key[-1]) + 1 if key.startswith("gen") else 0)
+        newest = 2 + gen_count if key.startswith("gen") else None
+        tokens = prompt + generated[:gen_count]
+        f.text(40, 205, "K", 14, MUTED)
+        f.text(40, 245, "V", 14, MUTED)
+        for i, tok in enumerate(tokens):
+            x = xs[i]
+            is_new = i == newest
+            is_prompt = i < 3
+            f.box(x, 85, 84, 32, tok, ACTIVE if is_new else DONE if is_prompt else "#ffd8a8", IDLE_EDGE, 15,
+                  "#ffffff" if is_new else INK)
+            for row_y in (205, 245):
+                f.box(x, row_y, 56, 28, "", ACTIVE if is_new else "#c9d7f2", IDLE_EDGE)
+            if is_new:
+                f.box(x, 150, 56, 28, "Q", ACTIVE, IDLE_EDGE, 14, "#ffffff")
+                for j in range(i + 1):
+                    f.arrow([(x - 8, 164), (xs[j] + (6 if j < i else -2), 190)], ACTIVE, 1.2)
+        if key == "prefill":
+            for i in range(3):
+                f.arrow([(xs[i], 102), (xs[i], 190)], ACTIVE, 1.5)
+            f.text(330, 150, "all prompt tokens in one parallel pass", 13, ACTIVE)
+        f.text(xs[5] + 70, 225, "cache", 12, MUTED)
+        frames.append((f.image(), 2600))
+    return frames
+
+
+# ---------------------------------------------------------------- output
+
+# name -> (draw function, section id in the page, alt text)
+GIFS = {
+    "alexnet": (alexnet, "p-alexnet", "AlexNet's layers lighting up one by one, with each layer's shape"),
+    "residual": (residual, "p-deep", "A residual block: x goes through F and around it on a skip path, then LayerNorm"),
+    "tokens": (tokens, "p-text", "Text split into BPE tokens, mapped to ids, and looked up in an embedding matrix"),
+    "rnn": (rnn, "p-rnn", "An RNN unrolled over four words, passing its hidden state forward"),
+    "lstm": (lstm, "p-lstm", "An LSTM cell's forget, input and output gates acting in turn on the cell state"),
+    "bilstm": (bilstm, "p-bi", "Forward and backward LSTMs reading a sentence, then concatenated"),
+    "seq2seq": (seq2seq, "p-seq2seq", "An encoder squeezing a sentence into one context vector, and a decoder unrolling it"),
+    "attention": (attention, "p-attention", "Attention weights over encoder states changing for each output word"),
+    "transformer": (transformer, "p-bridge", "The Transformer's encoder and decoder sub-layers lighting up in order"),
+    "llm": (llm, "p-llm", "Token-by-token generation with a growing key/value cache"),
+}
+
+
+def save(name: str, frames: list[tuple[Image.Image, int]]) -> Path:
+    sheet = Image.new("RGB", (W, H * len(frames)))
+    for i, (img, _) in enumerate(frames):
+        sheet.paste(img, (0, H * i))
+    palette = sheet.quantize(colors=128, method=Image.Quantize.MEDIANCUT)
+    images = [img.quantize(palette=palette, dither=Image.Dither.NONE) for img, _ in frames]
+    out = HERE / f"{name}.gif"
+    images[0].save(out, save_all=True, append_images=images[1:], duration=[d for _, d in frames], loop=0, optimize=True)
+    return out
+
+
+def embed(name: str, section: str, alt: str, html: str) -> str:
+    if f'src="gifs/{name}.gif"' in html:
+        return html
+    head = re.search(rf'<section[^>]*id="{section}"[^>]*>.*?</header>', html, re.S)
+    if not head:
+        raise SystemExit(f"Section {section!r} not found in {PAGE.name}")
+    figure = (f'\n<figure class="gif"><img src="gifs/{name}.gif" alt="{alt}" width="{W}" height="{H}" loading="lazy" '
+              f'style="display:block;width:100%;max-width:680px;height:auto;margin:0 auto;border-radius:10px;'
+              f'border:1px solid var(--border)"></figure>')
+    return html[:head.end()] + figure + html[head.end():]
+
+
+def main() -> None:
+    names = sys.argv[1:] or list(GIFS)
+    html = PAGE.read_text()
+    for name in names:
+        draw, section, alt = GIFS[name]
+        out = save(name, draw())
+        html = embed(name, section, alt, html)
+        print(f"{out.relative_to(HERE.parent)}  {out.stat().st_size / 1024:.0f} KB")
+    PAGE.write_text(html)
+
+
+if __name__ == "__main__":
+    main()
