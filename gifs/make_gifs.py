@@ -524,7 +524,7 @@ def llm():
              + [("done", "Decoder-only + causal mask + next-token prediction: the recipe behind GPT-style LLMs")])
     frames = []
     for n, (key, caption) in enumerate(steps):
-        f = Frame("Decoder-only generation with a KV cache", "Part 10", caption)
+        f = Frame("Decoder-only generation with a KV cache", "Part 14", caption)
         gen_count = {"prefill": 0, "done": 3}.get(key, int(key[-1]) + 1 if key.startswith("gen") else 0)
         newest = 2 + gen_count if key.startswith("gen") else None
         tokens = prompt + generated[:gen_count]
@@ -551,6 +551,192 @@ def llm():
     return frames
 
 
+# ---------------------------------------------------------------- Part 10: pre-training objectives
+
+def pretrain():
+    toks = ["The", "cat", "sat", "on", "the", "mat"]
+    xs = [150 + 108 * i for i in range(6)]
+    steps = [
+        ("gpt", "GPT: every position predicts the next token, seeing only the past"),
+        ("bert", "BERT: hide 15% of tokens and predict them from both sides"),
+        ("t5", "T5: replace spans with sentinels; the decoder writes the missing spans"),
+        ("all", "Same block, different mask and loss. The GPT line became the LLM"),
+    ]
+    frames = []
+    for key, caption in steps:
+        f = Frame("Pre-training objectives", "Part 10", caption)
+        name = {"gpt": "GPT", "bert": "BERT", "t5": "T5", "all": "GPT"}[key]
+        f.text(40, 115, name, 18, ACTIVE, "lm")
+        f.text(40, 200, "target", 13, MUTED, "lm")
+        f.text(40, 115 + 22, "input", 12, MUTED, "lm")
+        if key in ("gpt", "all"):
+            inp, out = toks[:5], [None] + toks[1:]
+        elif key == "bert":
+            inp, out = ["The", "[MASK]", "sat", "on", "the", "[MASK]"], [None, "cat", None, None, None, "mat"]
+        else:
+            inp, out = ["The", "<X>", "on", "the", "mat"], ["<X>", "cat", "sat", "<Y>"]
+        for i, t in enumerate(inp):
+            masked = t.startswith("[") or t.startswith("<")
+            f.box(xs[i], 115, 96, 40, t, ACTIVE if masked else DONE, IDLE_EDGE, 15, "#ffffff" if masked else INK)
+        for i, t in enumerate(out):
+            if t is None:
+                continue
+            x = xs[i - 1] + 54 if key in ("gpt", "all") else xs[i]
+            f.box(x, 200, 96, 36, t, "#ffd8a8", IDLE_EDGE, 14)
+            if key in ("gpt", "all"):
+                f.arrow([(xs[i - 1], 137), (x - 20, 180)], EDGE, 1)
+            elif key == "bert":
+                f.arrow([(xs[i], 137), (xs[i], 180)], ACTIVE, 1.5)
+        if key == "t5":
+            f.text(xs[4] + 60, 200, "← decoder output", 13, MUTED, "lm")
+        frames.append((f.image(), 2600))
+    return frames
+
+
+# ---------------------------------------------------------------- Part 11: in-context learning
+
+def scale():
+    lines = ["Translate English to French:", "sea otter => loutre de mer", "peppermint => menthe poivrée", "cheese =>"]
+    steps = [(0, "Zero-shot: only a task description and the query"),
+             (1, "One-shot: one solved example in the prompt; the weights do not change"),
+             (2, "Few-shot: a few examples. The pattern is learned in context, not in the weights"),
+             (3, "Attention from \"cheese =>\" looks back at the examples and copies their pattern")]
+    frames = []
+    for k, caption in steps:
+        f = Frame("In-context learning (GPT-3, 2020)", "Part 11", caption)
+        shown = [lines[0]] + lines[1:1 + min(k, 2)] + [lines[3]]
+        for i, line in enumerate(shown):
+            y = 85 + 42 * i
+            f.box(300, y, 420, 34, line, ACTIVE if line == lines[3] else DONE, IDLE_EDGE, 15,
+                  "#ffffff" if line == lines[3] else INK)
+        out_y = 85 + 42 * (len(shown) - 1)
+        if k >= 1:
+            f.arrow([(512, out_y), (588, out_y)], ACTIVE, 2)
+            f.box(650, out_y, 110, 34, "fromage", "#ffd8a8", IDLE_EDGE, 15)
+        if k == 3:
+            for i in (1, 2):
+                f.arrow([(90, out_y - 4), (60, out_y - 30), (60, 85 + 42 * i), (88, 85 + 42 * i)], BACK, 1.5)
+            f.text(30, 170, "attention", 12, BACK, "lm")
+        frames.append((f.image(), 2600))
+    return frames
+
+
+# ---------------------------------------------------------------- Part 12: scaling laws
+
+def laws():
+    frames = []
+    curves = [(70, 0), (160, 1), (260, 2), (380, 3), (500, 4)]
+    for k in range(len(curves) + 2):
+        caption = (["Each curve: one model size, trained longer and longer"] * len(curves) +
+                   ["The best loss at each budget lies on a straight line: a power law, L ~ C^-0.050",
+                    "Chinchilla: at fixed compute, grow parameters and data together (~20 tokens per parameter)"])[k]
+        f = Frame("Scaling laws (Kaplan 2020, Chinchilla 2022)", "Part 12", caption)
+        f.arrow([(60, 60), (60, 270), (790, 270)], EDGE, 1, head=False)
+        f.text(425, 286, "compute (log scale)", 12, MUTED)
+        f.text(30, 165, "loss", 12, MUTED)
+        for i, (x0, d) in enumerate(curves[:min(k + 1, len(curves))]):
+            pts = [(x0 + t * 4, 80 + d * 14 + 150 * (1 - math.exp(-t / 18)) - 0.15 * t) for t in range(0, 60)]
+            f.arrow(pts, "#8fb4ff" if k < len(curves) else IDLE_EDGE, 2, head=False)
+        if k >= len(curves):
+            f.arrow([(80, 110), (770, 255)], ACTIVE, 2.5, head=False, dashed=True)
+            f.text(560, 232, "L ~ C^-0.050", 15, ACTIVE, "lm")
+        if k == len(curves) + 1:
+            f.box(620, 95, 260, 34, "Gopher 280B · 300B tokens", IDLE, IDLE_EDGE, 13)
+            f.box(620, 140, 260, 34, "Chinchilla 70B · 1.4T tokens", ACTIVE, IDLE_EDGE, 13, "#ffffff")
+        frames.append((f.image(), 1300 if k < len(curves) else 3000))
+    return frames
+
+
+# ---------------------------------------------------------------- Part 13: grouped-query attention
+
+def block():
+    variants = [("Multi-head attention (2017)", 8, "Every query head has its own K/V head: 8 K/V heads in the cache"),
+                ("Grouped-query attention (2023)", 2, "Groups of 4 query heads share a K/V head: a 4× smaller KV cache"),
+                ("Multi-query attention (2019)", 1, "All query heads share one K/V head: 8× smaller cache, some quality lost")]
+    frames = []
+    for name, kv, caption in variants:
+        f = Frame(name, "Part 13", caption)
+        qx = [140 + 80 * i for i in range(8)]
+        for x in qx:
+            f.box(x, 90, 50, 44, "Q", ACTIVE, IDLE_EDGE, 15, "#ffffff")
+        width = 640 / kv
+        for j in range(kv):
+            kx = 100 + j * width + width / 2
+            f.box(kx, 210, 70, 44, "K,V", DONE, IDLE_EDGE, 15)
+            for i, x in enumerate(qx):
+                if int(i * kv / 8) == j:
+                    f.arrow([(x, 113), (kx, 186)], EDGE, 1, head=False)
+        f.text(40, 90, "query heads", 12, MUTED, "lm")
+        f.text(40, 210, "cached", 12, MUTED, "lm")
+        f.bar(760, 270, 30, 18 * kv, ACTIVE)
+        f.text(760, 285, "cache", 11, MUTED)
+        frames.append((f.image(), 2600))
+    return frames
+
+
+# ---------------------------------------------------------------- Part 15: post-training
+
+def post():
+    stages = [("SFT", "demonstrations"), ("Reward model", "rank 4–9 answers"), ("PPO", "reward − β·KL")]
+    steps = [(0, "1. Supervised fine-tuning on written demonstrations: learn the assistant format"),
+             (1, "2. People rank answers; a reward model learns: P(A beats B) = σ(r_A − r_B)"),
+             (2, "3. PPO raises the reward, with a KL penalty to stay near the SFT model"),
+             (3, "DPO: one loss on preference pairs replaces steps 2 and 3, with no RL loop")]
+    frames = []
+    for k, caption in steps:
+        f = Frame("From predictor to assistant: RLHF and DPO", "Part 15", caption)
+        for i, (name, sub) in enumerate(stages):
+            x = 160 + 260 * i
+            on = i == k if k < 3 else i == 0
+            dim = k == 3 and i > 0
+            f.box(x, 120, 210, 64, name, ACTIVE if on else (IDLE if dim else DONE), IDLE_EDGE, 16,
+                  "#ffffff" if on else (MUTED if dim else INK), sub=sub)
+            if i < 2:
+                f.arrow([(x + 107, 120), (x + 151, 120)], EDGE, 1.5)
+        if k == 1:
+            for i, (ans, score) in enumerate([("answer A", "1st"), ("answer B", "2nd"), ("answer C", "3rd")]):
+                f.box(330 + 90 * i, 230, 80, 40, ans, "#ffd8a8", IDLE_EDGE, 12, sub=score)
+        if k == 3:
+            f.box(550, 230, 470, 48, "DPO: −log σ(β[log π/π_ref (preferred) − log π/π_ref (rejected)])",
+                  ACTIVE, IDLE_EDGE, 13, "#ffffff")
+            f.arrow([(160, 152), (160, 230), (313, 230)], ACTIVE, 1.5)
+        frames.append((f.image(), 2800))
+    return frames
+
+
+# ---------------------------------------------------------------- Part 16: reasoning
+
+def reason():
+    question = "5 balls + 2 cans × 3 balls. How many?"
+    steps_text = ["Roger started with 5 balls.", "2 cans × 3 balls = 6 balls.", "5 + 6 = 11. The answer is 11."]
+    frames = []
+    f = Frame("Reasoning: chain of thought", "Part 16", "Standard prompting: one pass straight to the answer, and it is wrong")
+    f.box(420, 90, 560, 40, question, DONE, IDLE_EDGE, 15)
+    f.box(420, 190, 300, 44, "The answer is 27. (wrong)", IDLE, IDLE_EDGE, 16)
+    frames.append((f.image(), 2400))
+    for k in range(1, 4):
+        f = Frame("Reasoning: chain of thought", "Part 16",
+                  "Chain of thought: each written step is context for the next token" if k < 3 else
+                  "Writing the steps first: 11, correct. PaLM 540B on GSM8K: 17.9% → 56.9%")
+        f.box(420, 90, 560, 40, question, DONE, IDLE_EDGE, 15)
+        for i in range(k):
+            f.box(420, 150 + 44 * i, 400, 36, steps_text[i], ACTIVE if i == k - 1 else "#ffd8a8", IDLE_EDGE, 14,
+                  "#ffffff" if i == k - 1 else INK)
+        frames.append((f.image(), 2000 if k < 3 else 2600))
+    f = Frame("DeepSeek-R1: learning to reason with RL (GRPO)", "Part 16",
+              "Sample a group of answers, reward the correct ones, push towards those better than the group mean")
+    for i, ok in enumerate([True, False, True, False]):
+        y = 80 + 50 * i
+        f.box(250, y, 180, 38, f"answer {i + 1}", DONE, IDLE_EDGE, 14)
+        f.box(420, y, 70, 38, "1" if ok else "0", ACTIVE if ok else IDLE, IDLE_EDGE, 15, "#ffffff" if ok else INK)
+        f.text(500, y, "+0.87" if ok else "−0.87", 14, ACTIVE if ok else MUTED, "lm")
+        f.arrow([(110, 155), (158, y)], EDGE, 1)
+    f.box(80, 155, 110, 44, "question", IDLE, IDLE_EDGE, 14)
+    f.text(640, 155, "advantage = (r − mean) / std", 14, MUTED)
+    frames.append((f.image(), 3000))
+    return frames
+
+
 # ---------------------------------------------------------------- output
 
 # name -> (draw function, section id in the page, alt text)
@@ -564,7 +750,13 @@ GIFS = {
     "seq2seq": (seq2seq, "p-seq2seq", "An encoder squeezing a sentence into one context vector, and a decoder unrolling it"),
     "attention": (attention, "p-attention", "Attention weights over encoder states changing for each output word"),
     "transformer": (transformer, "p-bridge", "The Transformer's encoder and decoder sub-layers lighting up in order"),
-    "llm": (llm, "p-llm", "Token-by-token generation with a growing key/value cache"),
+    "pretrain": (pretrain, "p-llm", "The same sentence under GPT, BERT and T5 pre-training objectives"),
+    "scale": (scale, "p-scale", "A few-shot prompt growing from zero to several examples, then answered"),
+    "laws": (laws, "p-laws", "Loss curves for growing model sizes and their power-law frontier"),
+    "block": (block, "p-block", "Query heads sharing fewer key/value heads: multi-head, grouped-query, multi-query"),
+    "llm": (llm, "p-generate", "Token-by-token generation with a growing key/value cache"),
+    "post": (post, "p-post", "RLHF stages lighting up in turn, then DPO replacing the last two"),
+    "reason": (reason, "p-reason", "A wrong one-step answer, then chain-of-thought steps, then GRPO scoring a group of answers"),
 }
 
 

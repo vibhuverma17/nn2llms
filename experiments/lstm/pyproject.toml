@@ -1,0 +1,9 @@
+[project]
+name = "lstm-1997-replication"
+version = "0.1.0"
+description = "Replication of Hochreiter & Schmidhuber (1997), Long Short-Term Memory"
+requires-python = ">=3.10"
+dependencies = ["torch>=2.5", "matplotlib>=3.8"]
+
+[tool.uv]
+package = false

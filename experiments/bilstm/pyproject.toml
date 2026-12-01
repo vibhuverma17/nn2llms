@@ -1,0 +1,9 @@
+[project]
+name = "bilstm-crf-huang-2015-replication"
+version = "0.1.0"
+description = "Replication of Huang, Xu & Yu (2015), Bidirectional LSTM-CRF Models for Sequence Tagging"
+requires-python = ">=3.10"
+dependencies = ["torch>=2.5", "numpy>=1.26"]
+
+[tool.uv]
+package = false
