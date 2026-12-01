@@ -10,49 +10,49 @@ From neural networks to LLMs: replications of the papers along the way.
 
 ![AlexNet architecture, animated layer by layer](gifs/alexnet.gif)
 
-**What we learnt:** A big, deep CNN trained on GPUs with ReLU, dropout and data augmentation beats hand-engineered vision features by a wide margin: scale plus data plus compute wins.
+A big, deep CNN trained on GPUs with ReLU, dropout and data augmentation beats hand-engineered vision features by a wide margin: scale plus data plus compute wins.
 
 ### [ResNet on CIFAR-10](experiments/resnet/) (He, Zhang, Ren & Sun, 2015)
 
 ![A residual block: x goes through F and around it on a skip path](gifs/residual.gif)
 
-**What we learnt:** Deeper isn't automatically better: a plain 56-layer net trains worse than a 20-layer one, and identity skip connections (F(x) + x) fix it.
+Deeper isn't automatically better: a plain 56-layer net trains worse than a 20-layer one, and identity skip connections (F(x) + x) fix it.
 
 ### [Elman RNN](experiments/elman/) (Elman, 1990)
 
 ![An RNN unrolled over four words, passing its hidden state forward](gifs/rnn.gif)
 
-**What we learnt:** Feeding the hidden state back in gives a network memory, and predicting the next item alone is enough to discover word boundaries and word classes.
+Feeding the hidden state back in gives a network memory, and predicting the next item alone is enough to discover word boundaries and word classes.
 
 ### [LSTM](experiments/lstm/) (Hochreiter & Schmidhuber, 1997)
 
 ![An LSTM cell's gates acting in turn on the cell state](gifs/lstm.gif)
 
-**What we learnt:** An additive cell state keeps the error signal from vanishing, so the network can link events more than 1,000 steps apart where a plain RNN fails.
+An additive cell state keeps the error signal from vanishing, so the network can link events more than 1,000 steps apart where a plain RNN fails.
 
 ### [GRU](experiments/gru/) (Chung, Gulcehre, Cho & Bengio, 2014)
 
 ![A GRU cell: reset gate, candidate, update gate, then the blended new state](gifs/gru.gif)
 
-**What we learnt:** Gating is what matters: at the same parameter budget, gated units beat the tanh RNN, and the simpler GRU holds its own against the LSTM.
+Gating is what matters: at the same parameter budget, gated units beat the tanh RNN, and the simpler GRU holds its own against the LSTM.
 
 ### [Attention](experiments/attention/) (Bahdanau, Cho & Bengio, 2014)
 
 ![Attention weights over the source words changing for each output word](gifs/attention.gif)
 
-**What we learnt:** Squeezing a sentence into one vector breaks on long inputs; letting the decoder look back at every source word fixes it and learns alignments for free.
+Squeezing a sentence into one vector breaks on long inputs; letting the decoder look back at every source word fixes it and learns alignments for free.
 
 ### [BiLSTM-CRF](experiments/bilstm/) (Huang, Xu & Yu, 2015)
 
 ![Forward and backward LSTMs reading a sentence, then concatenated](gifs/bilstm.gif)
 
-**What we learnt:** Reading a sentence in both directions gives every word its full context, and a CRF on top that scores the whole tag sequence helps further.
+Reading a sentence in both directions gives every word its full context, and a CRF on top that scores the whole tag sequence helps further.
 
 ### [Transformer](experiments/transformer/) (Vaswani et al., 2017)
 
 ![The Transformer's encoder and decoder sub-layers lighting up in order](gifs/transformer.gif)
 
-**What we learnt:** Recurrence isn't needed: attention alone translates better, trains in parallel, and puts any two tokens one step apart, the design LLMs are built on.
+Recurrence isn't needed: attention alone translates better, trains in parallel, and puts any two tokens one step apart, the design LLMs are built on.
 
 ## GIFs
 
