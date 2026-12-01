@@ -11,6 +11,8 @@ reference only, because they would take weeks on one Mac.
 error* than a 20-layer one. This is the degradation problem. With identity shortcuts
 (F(x) + x), and the same number of parameters, deeper networks become better instead.
 
+**Results so far:** [10k-iteration run of plain vs ResNet at 20 and 56 layers](results/short-10k/). The degradation problem is reproduced: plain-56 has 3× plain-20's training error, while ResNet-56 trains as well as ResNet-20.
+
 ## Quick start
 
 ```bash

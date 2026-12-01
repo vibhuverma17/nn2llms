@@ -1,0 +1,25 @@
+model:
+  depth: 56
+  residual: false
+data:
+  root: data
+  fake: false
+optim:
+  lr: 0.1
+  momentum: 0.9
+  weight_decay: 0.0001
+  milestones:
+  - 32000
+  - 48000
+  gamma: 0.1
+  warmup_lr: null
+  warmup_until_err: 80.0
+train:
+  iterations: 10000
+  batch_size: 128
+  eval_every: 500
+  device: auto
+  amp: false
+  channels_last: false
+  seed: 0
+  output_dir: runs/short

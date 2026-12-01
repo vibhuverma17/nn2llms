@@ -1,0 +1,180 @@
+== plain20
+
+plain20: 20 layers, plain, 0.27M params, device=mps
+plain20: iter    500  lr 0.1  train err 59.83%  test err 54.69%  (6643 img/s)
+plain20: iter   1000  lr 0.1  train err 41.23%  test err 37.11%  (6698 img/s)
+plain20: iter   1500  lr 0.1  train err 33.12%  test err 37.60%  (6756 img/s)
+plain20: iter   2000  lr 0.1  train err 27.73%  test err 35.46%  (6729 img/s)
+plain20: iter   2500  lr 0.1  train err 24.53%  test err 25.07%  (6726 img/s)
+plain20: iter   3000  lr 0.1  train err 22.39%  test err 20.38%  (6742 img/s)
+plain20: iter   3500  lr 0.1  train err 20.95%  test err 23.90%  (6620 img/s)
+plain20: iter   4000  lr 0.1  train err 19.39%  test err 27.62%  (6617 img/s)
+plain20: iter   4500  lr 0.1  train err 19.29%  test err 22.22%  (6725 img/s)
+plain20: iter   5000  lr 0.1  train err 18.13%  test err 22.32%  (6754 img/s)
+plain20: iter   5500  lr 0.1  train err 17.62%  test err 21.31%  (6629 img/s)
+plain20: iter   6000  lr 0.1  train err 16.65%  test err 18.48%  (6587 img/s)
+plain20: iter   6500  lr 0.1  train err 16.59%  test err 19.87%  (6703 img/s)
+plain20: iter   7000  lr 0.1  train err 15.86%  test err 19.84%  (6678 img/s)
+plain20: iter   7500  lr 0.1  train err 15.45%  test err 18.55%  (6746 img/s)
+plain20: iter   8000  lr 0.1  train err 14.80%  test err 24.20%  (6770 img/s)
+plain20: iter   8500  lr 0.1  train err 15.01%  test err 17.88%  (6736 img/s)
+plain20: iter   9000  lr 0.1  train err 14.41%  test err 19.50%  (6726 img/s)
+plain20: iter   9500  lr 0.1  train err 14.17%  test err 22.76%  (6760 img/s)
+plain20: iter  10000  lr 0.1  train err 14.05%  test err 19.11%  (6712 img/s)
+== plain56
+plain56: 56 layers, plain, 0.85M params, device=mps
+plain56: iter    500  lr 0.1  train err 84.42%  test err 80.62%  (2428 img/s)
+plain56: iter   1000  lr 0.1  train err 79.17%  test err 76.86%  (2427 img/s)
+plain56: iter   1500  lr 0.1  train err 75.64%  test err 74.69%  (2471 img/s)
+plain56: iter   2000  lr 0.1  train err 72.38%  test err 70.94%  (2464 img/s)
+plain56: iter   2500  lr 0.1  train err 69.91%  test err 68.36%  (2470 img/s)
+plain56: iter   3000  lr 0.1  train err 67.30%  test err 67.57%  (2499 img/s)
+plain56: iter   3500  lr 0.1  train err 65.56%  test err 65.34%  (2491 img/s)
+plain56: iter   4000  lr 0.1  train err 63.60%  test err 64.03%  (2486 img/s)
+plain56: iter   4500  lr 0.1  train err 62.02%  test err 62.15%  (2456 img/s)
+plain56: iter   5000  lr 0.1  train err 60.47%  test err 60.02%  (2485 img/s)
+plain56: iter   5500  lr 0.1  train err 58.58%  test err 60.10%  (2494 img/s)
+plain56: iter   6000  lr 0.1  train err 56.70%  test err 55.41%  (2502 img/s)
+plain56: iter   6500  lr 0.1  train err 54.85%  test err 57.97%  (2487 img/s)
+plain56: iter   7000  lr 0.1  train err 53.31%  test err 54.83%  (2457 img/s)
+plain56: iter   7500  lr 0.1  train err 51.44%  test err 53.01%  (2459 img/s)
+plain56: iter   8000  lr 0.1  train err 49.37%  test err 54.81%  (2459 img/s)
+plain56: iter   8500  lr 0.1  train err 47.43%  test err 55.01%  (2489 img/s)
+plain56: iter   9000  lr 0.1  train err 45.67%  test err 56.93%  (2500 img/s)
+plain56: iter   9500  lr 0.1  train err 44.52%  test err 48.27%  (2500 img/s)
+plain56: iter  10000  lr 0.1  train err 42.89%  test err 44.57%  (2501 img/s)
+== resnet20
+resnet20: 20 layers, residual, 0.27M params, device=mps
+resnet20: iter    500  lr 0.1  train err 53.90%  test err 40.72%  (6120 img/s)
+resnet20: iter   1000  lr 0.1  train err 34.25%  test err 32.97%  (6119 img/s)
+resnet20: iter   1500  lr 0.1  train err 26.86%  test err 26.79%  (6121 img/s)
+resnet20: iter   2000  lr 0.1  train err 22.81%  test err 31.38%  (6118 img/s)
+resnet20: iter   2500  lr 0.1  train err 20.25%  test err 22.29%  (6115 img/s)
+resnet20: iter   3000  lr 0.1  train err 18.56%  test err 23.25%  (6117 img/s)
+resnet20: iter   3500  lr 0.1  train err 17.42%  test err 24.63%  (6119 img/s)
+resnet20: iter   4000  lr 0.1  train err 16.06%  test err 18.27%  (6121 img/s)
+resnet20: iter   4500  lr 0.1  train err 15.81%  test err 22.42%  (6118 img/s)
+resnet20: iter   5000  lr 0.1  train err 14.94%  test err 21.15%  (6131 img/s)
+resnet20: iter   5500  lr 0.1  train err 14.36%  test err 17.91%  (6113 img/s)
+resnet20: iter   6000  lr 0.1  train err 13.64%  test err 19.89%  (6122 img/s)
+resnet20: iter   6500  lr 0.1  train err 13.69%  test err 17.01%  (6120 img/s)
+resnet20: iter   7000  lr 0.1  train err 13.02%  test err 20.20%  (6119 img/s)
+resnet20: iter   7500  lr 0.1  train err 12.55%  test err 20.00%  (6117 img/s)
+resnet20: iter   8000  lr 0.1  train err 12.18%  test err 18.92%  (6121 img/s)
+resnet20: iter   8500  lr 0.1  train err 12.28%  test err 17.96%  (6122 img/s)
+resnet20: iter   9000  lr 0.1  train err 11.82%  test err 15.61%  (6116 img/s)
+resnet20: iter   9500  lr 0.1  train err 11.42%  test err 18.61%  (6121 img/s)
+resnet20: iter  10000  lr 0.1  train err 11.46%  test err 15.27%  (6133 img/s)
+== resnet56
+resnet56: 56 layers, residual, 0.85M params, device=mps
+resnet56: iter    500  lr 0.1  train err 77.65%  test err 68.10%  (2223 img/s)
+resnet56: iter   1000  lr 0.1  train err 63.11%  test err 70.95%  (2225 img/s)
+resnet56: iter   1500  lr 0.1  train err 49.84%  test err 43.45%  (2223 img/s)
+resnet56: iter   2000  lr 0.1  train err 39.23%  test err 37.04%  (2224 img/s)
+resnet56: iter   2500  lr 0.1  train err 31.75%  test err 29.04%  (2225 img/s)
+resnet56: iter   3000  lr 0.1  train err 26.56%  test err 28.25%  (2222 img/s)
+resnet56: iter   3500  lr 0.1  train err 23.51%  test err 23.93%  (2223 img/s)
+resnet56: iter   4000  lr 0.1  train err 20.97%  test err 23.71%  (2224 img/s)
+resnet56: iter   4500  lr 0.1  train err 19.82%  test err 24.40%  (2222 img/s)
+resnet56: iter   5000  lr 0.1  train err 18.07%  test err 21.21%  (2225 img/s)
+resnet56: iter   5500  lr 0.1  train err 16.79%  test err 23.95%  (2223 img/s)
+resnet56: iter   6000  lr 0.1  train err 15.67%  test err 18.64%  (2224 img/s)
+resnet56: iter   6500  lr 0.1  train err 15.16%  test err 17.51%  (2223 img/s)
+resnet56: iter   7000  lr 0.1  train err 14.45%  test err 16.62%  (2220 img/s)
+resnet56: iter   7500  lr 0.1  train err 13.49%  test err 18.57%  (2225 img/s)
+resnet56: iter   8000  lr 0.1  train err 12.87%  test err 17.66%  (2223 img/s)
+resnet56: iter   8500  lr 0.1  train err 12.70%  test err 16.63%  (2223 img/s)
+resnet56: iter   9000  lr 0.1  train err 11.85%  test err 15.84%  (2221 img/s)
+resnet56: iter   9500  lr 0.1  train err 11.45%  test err 18.40%  (2222 img/s)
+resnet56: iter  10000  lr 0.1  train err 11.16%  test err 15.90%  (2221 img/s)
+figure: runs/short/figures/fig1.png
+figure: runs/short/figures/fig6.png
+figure: runs/short/figures/fig7.png
+
+ResNet CIFAR-10 replication report: /Users/vv/Desktop/nn2llms/experiments/resnet/runs/short
+Error rates in %. Training error: last 1,000 iterations (augmented batches). Test error: 10k test set.
+
+Table 6: CIFAR-10 test error
+Model                      Params (paper)  Params (ours)  Paper             Ours
+-------------------------  --------------  -------------  ----------------  ------------------------
+ResNet-20                  0.27M           0.27M          8.75              15.27
+ResNet-32                  0.46M           —              7.51              not run yet (resnet32)
+ResNet-44                  0.66M           —              7.17              not run yet (resnet44)
+ResNet-56                  0.85M           0.85M          6.97              15.90
+ResNet-110                 1.7M            —              6.43 (6.61±0.16)  not run yet (resnet110)
+ResNet-1202                19.4M           —              7.93              not run yet (resnet1202)
+Maxout                                                    9.38              n/a: another method
+NIN                                                       8.81              n/a: another method
+DSN                                                       8.22              n/a: another method
+FitNet, 19 layers, 2.5M                                   8.39              n/a: another method
+Highway, 19 layers, 2.3M                                  7.54 (7.72±0.16)  n/a: another method
+Highway, 32 layers, 1.25M                                 8.80              n/a: another method
+
+Figs. 1 and 6: plain vs residual at equal depth and parameters (train / test error, ours; the paper gives these only as curves)
+Depth  Plain          ResNet
+-----  -------------  -------------
+20     14.05 / 19.11  11.46 / 15.27
+32     not run yet    not run yet
+44     not run yet    not run yet
+56     42.89 / 44.57  11.16 / 15.90
+110    not run yet    not run yet
+
+Claims in the paper
+Source    Claim                                                  Ours
+--------  -----------------------------------------------------  -------------------------------------------
+Fig. 1    plain-56 has higher training error than plain-20       REPRODUCED
+Fig. 1    plain-56 has higher test error than plain-20           REPRODUCED
+Fig. 6    plain nets: training error rises with depth 20 -> 56   not run yet (plain32, plain44)
+Fig. 6    ResNets: test error falls with depth 20 -> 110         not run yet (resnet32, resnet44, resnet110)
+Sec. 4.2  ResNet-56 has lower training error than plain-56       REPRODUCED
+Fig. 6    plain-110 error is above 60%                           not run yet (plain110)
+Sec. 4.2  ResNet-1202 reaches training error below 0.1%          not run yet (resnet1202)
+Sec. 4.2  ResNet-1202 tests worse than ResNet-110 (overfitting)  not run yet (resnet110, resnet1202)
+Fig. 7    ResNets have smaller layer responses than plain nets   REPRODUCED
+Fig. 7    deeper ResNets have smaller responses (20 > 56 > 110)  not run yet (resnet110)
+
+Fig. 7: std of layer responses (after BN, before ReLU/addition), test set
+Run       Mean std  Max std
+--------  --------  -------
+plain20   0.931     1.161
+plain56   1.488     12.841
+resnet20  0.825     1.163
+resnet56  0.557     1.585
+
+ImageNet and detection results (paper only)
+Source   Model                  Metric                                    Paper          Ours
+-------  ---------------------  ----------------------------------------  -------------  --------------------------------------------------------------------------------------
+Table 2  plain-18 / ResNet-18   ImageNet val top-1, 10-crop               27.94 / 27.88  n/a: ImageNet ResNets take weeks on one Mac; ../alexnet has the ImageNet data pipeline
+Table 2  plain-34 / ResNet-34   ImageNet val top-1, 10-crop               28.54 / 25.03  n/a: ImageNet ResNets take weeks on one Mac; ../alexnet has the ImageNet data pipeline
+Table 3  VGG-16                 ImageNet val top-1 / top-5, 10-crop       28.07 / 9.33   n/a: another method
+Table 3  GoogLeNet              ImageNet val top-5, 10-crop               9.15           n/a: another method
+Table 3  PReLU-net              ImageNet val top-1 / top-5, 10-crop       24.27 / 7.38   n/a: another method
+Table 3  plain-34               ImageNet val top-1 / top-5, 10-crop       28.54 / 10.02  n/a: ImageNet ResNets take weeks on one Mac; ../alexnet has the ImageNet data pipeline
+Table 3  ResNet-34 A            ImageNet val top-1 / top-5, 10-crop       25.03 / 7.76   n/a: ImageNet ResNets take weeks on one Mac; ../alexnet has the ImageNet data pipeline
+Table 3  ResNet-34 B            ImageNet val top-1 / top-5, 10-crop       24.52 / 7.46   n/a: ImageNet ResNets take weeks on one Mac; ../alexnet has the ImageNet data pipeline
+Table 3  ResNet-34 C            ImageNet val top-1 / top-5, 10-crop       24.19 / 7.40   n/a: ImageNet ResNets take weeks on one Mac; ../alexnet has the ImageNet data pipeline
+Table 3  ResNet-50              ImageNet val top-1 / top-5, 10-crop       22.85 / 6.71   n/a: ImageNet ResNets take weeks on one Mac; ../alexnet has the ImageNet data pipeline
+Table 3  ResNet-101             ImageNet val top-1 / top-5, 10-crop       21.75 / 6.05   n/a: ImageNet ResNets take weeks on one Mac; ../alexnet has the ImageNet data pipeline
+Table 3  ResNet-152             ImageNet val top-1 / top-5, 10-crop       21.43 / 5.71   n/a: ImageNet ResNets take weeks on one Mac; ../alexnet has the ImageNet data pipeline
+Table 4  VGG (ILSVRC'14)        ImageNet test top-5, single model         8.43           n/a: another method
+Table 4  GoogLeNet (ILSVRC'14)  ImageNet val top-5, single model          7.89           n/a: another method
+Table 4  VGG (v5)               ImageNet val top-1 / top-5, single model  24.4 / 7.1     n/a: another method
+Table 4  PReLU-net              ImageNet val top-1 / top-5, single model  21.59 / 5.71   n/a: another method
+Table 4  BN-inception           ImageNet val top-1 / top-5, single model  21.99 / 5.81   n/a: another method
+Table 4  ResNet-34 B            ImageNet val top-1 / top-5, single model  21.84 / 5.71   n/a: ImageNet ResNets take weeks on one Mac; ../alexnet has the ImageNet data pipeline
+Table 4  ResNet-34 C            ImageNet val top-1 / top-5, single model  21.53 / 5.60   n/a: ImageNet ResNets take weeks on one Mac; ../alexnet has the ImageNet data pipeline
+Table 4  ResNet-50              ImageNet val top-1 / top-5, single model  20.74 / 5.25   n/a: ImageNet ResNets take weeks on one Mac; ../alexnet has the ImageNet data pipeline
+Table 4  ResNet-101             ImageNet val top-1 / top-5, single model  19.87 / 4.60   n/a: ImageNet ResNets take weeks on one Mac; ../alexnet has the ImageNet data pipeline
+Table 4  ResNet-152             ImageNet val top-1 / top-5, single model  19.38 / 4.49   n/a: ImageNet ResNets take weeks on one Mac; ../alexnet has the ImageNet data pipeline
+Table 5  VGG (ILSVRC'14)        ImageNet test top-5, ensemble             7.32           n/a: another method
+Table 5  GoogLeNet (ILSVRC'14)  ImageNet test top-5, ensemble             6.66           n/a: another method
+Table 5  VGG (v5)               ImageNet test top-5, ensemble             6.8            n/a: another method
+Table 5  PReLU-net              ImageNet test top-5, ensemble             4.94           n/a: another method
+Table 5  BN-inception           ImageNet test top-5, ensemble             4.82           n/a: another method
+Table 5  ResNet (ILSVRC'15)     ImageNet test top-5, ensemble             3.57           n/a: ImageNet ResNets take weeks on one Mac; ../alexnet has the ImageNet data pipeline
+Table 7  VGG-16 / ResNet-101    PASCAL VOC 07 test mAP                    73.2 / 76.4    n/a: needs a Faster R-CNN detection pipeline on PASCAL VOC / COCO
+Table 7  VGG-16 / ResNet-101    PASCAL VOC 12 test mAP                    70.4 / 73.8    n/a: needs a Faster R-CNN detection pipeline on PASCAL VOC / COCO
+Table 8  VGG-16 / ResNet-101    COCO val mAP@.5                           41.5 / 48.4    n/a: needs a Faster R-CNN detection pipeline on PASCAL VOC / COCO
+Table 8  VGG-16 / ResNet-101    COCO val mAP@[.5,.95]                     21.2 / 27.2    n/a: needs a Faster R-CNN detection pipeline on PASCAL VOC / COCO
+
+Experiment groups: fig1 (2 runs), fig6 (9 runs), table6 (10 runs), all (15 runs)

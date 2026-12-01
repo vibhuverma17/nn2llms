@@ -1,0 +1,87 @@
+ResNet CIFAR-10 replication report: /Users/vv/Desktop/nn2llms/experiments/resnet/runs/short
+Error rates in %. Training error: last 1,000 iterations (augmented batches). Test error: 10k test set.
+
+Table 6: CIFAR-10 test error
+Model                      Params (paper)  Params (ours)  Paper             Ours
+-------------------------  --------------  -------------  ----------------  ------------------------
+ResNet-20                  0.27M           0.27M          8.75              15.27
+ResNet-32                  0.46M           —              7.51              not run yet (resnet32)
+ResNet-44                  0.66M           —              7.17              not run yet (resnet44)
+ResNet-56                  0.85M           0.85M          6.97              15.90
+ResNet-110                 1.7M            —              6.43 (6.61±0.16)  not run yet (resnet110)
+ResNet-1202                19.4M           —              7.93              not run yet (resnet1202)
+Maxout                                                    9.38              n/a: another method
+NIN                                                       8.81              n/a: another method
+DSN                                                       8.22              n/a: another method
+FitNet, 19 layers, 2.5M                                   8.39              n/a: another method
+Highway, 19 layers, 2.3M                                  7.54 (7.72±0.16)  n/a: another method
+Highway, 32 layers, 1.25M                                 8.80              n/a: another method
+
+Figs. 1 and 6: plain vs residual at equal depth and parameters (train / test error, ours; the paper gives these only as curves)
+Depth  Plain          ResNet
+-----  -------------  -------------
+20     14.05 / 19.11  11.46 / 15.27
+32     not run yet    not run yet
+44     not run yet    not run yet
+56     42.89 / 44.57  11.16 / 15.90
+110    not run yet    not run yet
+
+Claims in the paper
+Source    Claim                                                  Ours
+--------  -----------------------------------------------------  -------------------------------------------
+Fig. 1    plain-56 has higher training error than plain-20       REPRODUCED
+Fig. 1    plain-56 has higher test error than plain-20           REPRODUCED
+Fig. 6    plain nets: training error rises with depth 20 -> 56   not run yet (plain32, plain44)
+Fig. 6    ResNets: test error falls with depth 20 -> 110         not run yet (resnet32, resnet44, resnet110)
+Sec. 4.2  ResNet-56 has lower training error than plain-56       REPRODUCED
+Fig. 6    plain-110 error is above 60%                           not run yet (plain110)
+Sec. 4.2  ResNet-1202 reaches training error below 0.1%          not run yet (resnet1202)
+Sec. 4.2  ResNet-1202 tests worse than ResNet-110 (overfitting)  not run yet (resnet110, resnet1202)
+Fig. 7    ResNets have smaller layer responses than plain nets   REPRODUCED
+Fig. 7    deeper ResNets have smaller responses (20 > 56 > 110)  not run yet (resnet110)
+
+Fig. 7: std of layer responses (after BN, before ReLU/addition), test set
+Run       Mean std  Max std
+--------  --------  -------
+plain20   0.931     1.161
+plain56   1.488     12.841
+resnet20  0.825     1.163
+resnet56  0.557     1.585
+
+ImageNet and detection results (paper only)
+Source   Model                  Metric                                    Paper          Ours
+-------  ---------------------  ----------------------------------------  -------------  --------------------------------------------------------------------------------------
+Table 2  plain-18 / ResNet-18   ImageNet val top-1, 10-crop               27.94 / 27.88  n/a: ImageNet ResNets take weeks on one Mac; ../alexnet has the ImageNet data pipeline
+Table 2  plain-34 / ResNet-34   ImageNet val top-1, 10-crop               28.54 / 25.03  n/a: ImageNet ResNets take weeks on one Mac; ../alexnet has the ImageNet data pipeline
+Table 3  VGG-16                 ImageNet val top-1 / top-5, 10-crop       28.07 / 9.33   n/a: another method
+Table 3  GoogLeNet              ImageNet val top-5, 10-crop               9.15           n/a: another method
+Table 3  PReLU-net              ImageNet val top-1 / top-5, 10-crop       24.27 / 7.38   n/a: another method
+Table 3  plain-34               ImageNet val top-1 / top-5, 10-crop       28.54 / 10.02  n/a: ImageNet ResNets take weeks on one Mac; ../alexnet has the ImageNet data pipeline
+Table 3  ResNet-34 A            ImageNet val top-1 / top-5, 10-crop       25.03 / 7.76   n/a: ImageNet ResNets take weeks on one Mac; ../alexnet has the ImageNet data pipeline
+Table 3  ResNet-34 B            ImageNet val top-1 / top-5, 10-crop       24.52 / 7.46   n/a: ImageNet ResNets take weeks on one Mac; ../alexnet has the ImageNet data pipeline
+Table 3  ResNet-34 C            ImageNet val top-1 / top-5, 10-crop       24.19 / 7.40   n/a: ImageNet ResNets take weeks on one Mac; ../alexnet has the ImageNet data pipeline
+Table 3  ResNet-50              ImageNet val top-1 / top-5, 10-crop       22.85 / 6.71   n/a: ImageNet ResNets take weeks on one Mac; ../alexnet has the ImageNet data pipeline
+Table 3  ResNet-101             ImageNet val top-1 / top-5, 10-crop       21.75 / 6.05   n/a: ImageNet ResNets take weeks on one Mac; ../alexnet has the ImageNet data pipeline
+Table 3  ResNet-152             ImageNet val top-1 / top-5, 10-crop       21.43 / 5.71   n/a: ImageNet ResNets take weeks on one Mac; ../alexnet has the ImageNet data pipeline
+Table 4  VGG (ILSVRC'14)        ImageNet test top-5, single model         8.43           n/a: another method
+Table 4  GoogLeNet (ILSVRC'14)  ImageNet val top-5, single model          7.89           n/a: another method
+Table 4  VGG (v5)               ImageNet val top-1 / top-5, single model  24.4 / 7.1     n/a: another method
+Table 4  PReLU-net              ImageNet val top-1 / top-5, single model  21.59 / 5.71   n/a: another method
+Table 4  BN-inception           ImageNet val top-1 / top-5, single model  21.99 / 5.81   n/a: another method
+Table 4  ResNet-34 B            ImageNet val top-1 / top-5, single model  21.84 / 5.71   n/a: ImageNet ResNets take weeks on one Mac; ../alexnet has the ImageNet data pipeline
+Table 4  ResNet-34 C            ImageNet val top-1 / top-5, single model  21.53 / 5.60   n/a: ImageNet ResNets take weeks on one Mac; ../alexnet has the ImageNet data pipeline
+Table 4  ResNet-50              ImageNet val top-1 / top-5, single model  20.74 / 5.25   n/a: ImageNet ResNets take weeks on one Mac; ../alexnet has the ImageNet data pipeline
+Table 4  ResNet-101             ImageNet val top-1 / top-5, single model  19.87 / 4.60   n/a: ImageNet ResNets take weeks on one Mac; ../alexnet has the ImageNet data pipeline
+Table 4  ResNet-152             ImageNet val top-1 / top-5, single model  19.38 / 4.49   n/a: ImageNet ResNets take weeks on one Mac; ../alexnet has the ImageNet data pipeline
+Table 5  VGG (ILSVRC'14)        ImageNet test top-5, ensemble             7.32           n/a: another method
+Table 5  GoogLeNet (ILSVRC'14)  ImageNet test top-5, ensemble             6.66           n/a: another method
+Table 5  VGG (v5)               ImageNet test top-5, ensemble             6.8            n/a: another method
+Table 5  PReLU-net              ImageNet test top-5, ensemble             4.94           n/a: another method
+Table 5  BN-inception           ImageNet test top-5, ensemble             4.82           n/a: another method
+Table 5  ResNet (ILSVRC'15)     ImageNet test top-5, ensemble             3.57           n/a: ImageNet ResNets take weeks on one Mac; ../alexnet has the ImageNet data pipeline
+Table 7  VGG-16 / ResNet-101    PASCAL VOC 07 test mAP                    73.2 / 76.4    n/a: needs a Faster R-CNN detection pipeline on PASCAL VOC / COCO
+Table 7  VGG-16 / ResNet-101    PASCAL VOC 12 test mAP                    70.4 / 73.8    n/a: needs a Faster R-CNN detection pipeline on PASCAL VOC / COCO
+Table 8  VGG-16 / ResNet-101    COCO val mAP@.5                           41.5 / 48.4    n/a: needs a Faster R-CNN detection pipeline on PASCAL VOC / COCO
+Table 8  VGG-16 / ResNet-101    COCO val mAP@[.5,.95]                     21.2 / 27.2    n/a: needs a Faster R-CNN detection pipeline on PASCAL VOC / COCO
+
+Experiment groups: fig1 (2 runs), fig6 (9 runs), table6 (10 runs), all (15 runs)

@@ -19,20 +19,23 @@ def _history(runs: Path) -> dict[str, list[dict]]:
 
 
 def _curves(ax, hist: dict, names: list[str], title: str, train: bool = True, test: bool = True) -> bool:
-    drawn = False
+    drawn, top = False, 20.0
     for name in names:
         if name not in hist:
             continue
         depth = int("".join(c for c in name.split("_")[0] if c.isdigit()))
         x = [h["iter"] / 1e4 for h in hist[name]]
         color = COLORS.get(depth, "#000000")
-        if train:
-            ax.plot(x, [h["train_err"] for h in hist[name]], "--", color=color, linewidth=1,
-                    label=None if test else name)
-        if test:
-            ax.plot(x, [h["test_err"] for h in hist[name]], "-", color=color, linewidth=2, label=name)
+        series = [k for k, on in (("train_err", train), ("test_err", test)) if on]
+        for key in series:
+            values = [h[key] for h in hist[name]]
+            top = max(top, max(values[len(values) // 4:]))
+            ax.plot(x, values, "--" if key == "train_err" else "-", color=color,
+                    linewidth=1 if key == "train_err" else 2,
+                    label=name if key == series[-1] else None)
         drawn = True
-    ax.set(title=title, xlabel="iter. (1e4)", ylabel="error (%)", ylim=(0, 20))
+    # The paper's figures use 0-20%; widen only when a curve would be cut off.
+    ax.set(title=title, xlabel="iter. (1e4)", ylabel="error (%)", ylim=(0, min(100, top * 1.05)))
     ax.grid(alpha=0.3)
     if drawn:
         ax.legend(fontsize=8)
@@ -52,14 +55,15 @@ def plot_all(runs: Path) -> list[Path]:
         _curves(b, hist, ["plain20", "plain56"], "Fig. 1: test error (plain)", train=False)
         saved.append(_save(fig, figdir / "fig1.png"))
 
-    fig, axes = plt.subplots(1, 3, figsize=(15, 4))
-    drawn = [_curves(axes[0], hist, [f"plain{d}" for d in (20, 32, 44, 56)], "Fig. 6 left: plain"),
-             _curves(axes[1], hist, [f"resnet{d}" for d in (20, 32, 44, 56, 110)], "Fig. 6 middle: ResNet"),
-             _curves(axes[2], hist, ["resnet110", "resnet1202"], "Fig. 6 right: 110 vs 1202 layers")]
-    if any(drawn):
+    panels = [(n, t) for n, t in (
+        ([f"plain{d}" for d in (20, 32, 44, 56)], "Fig. 6 left: plain"),
+        ([f"resnet{d}" for d in (20, 32, 44, 56, 110)], "Fig. 6 middle: ResNet"),
+        (["resnet110", "resnet1202"], "Fig. 6 right: 110 vs 1202 layers")) if any(x in hist for x in n)]
+    if panels:
+        fig, axes = plt.subplots(1, len(panels), figsize=(5 * len(panels), 4), squeeze=False)
+        for ax, (names, title) in zip(axes[0], panels):
+            _curves(ax, hist, names, title)
         saved.append(_save(fig, figdir / "fig6.png"))
-    else:
-        plt.close(fig)
 
     results = {p.parent.name: json.loads(p.read_text()) for p in runs.glob("*/results.json")}
     names = [n for n in ("plain20", "plain56", "resnet20", "resnet56", "resnet110") if n in results]
