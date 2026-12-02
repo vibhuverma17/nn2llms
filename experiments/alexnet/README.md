@@ -24,6 +24,13 @@ absolute errors are not comparable with the paper's, so we compare differences:
 - **The paper's initialisation sometimes never starts learning:** 3 of 12 AlexNet starts stayed at
   chance, something the paper does not mention.
 
+**Setup:** Mac mini (Apple M6, 32 GB, MPS). Imagenette, the paper's architecture and recipe, 55
+epochs instead of 90, one run per ablation (plus 4 seeds of the main recipe), 40–100 minutes per run.
+
+**In short:** scale plus a few tricks wins. A big ReLU CNN with dropout beats the CNN that came
+before it by 31 points. Dropout and overlapping pooling clearly help, while LRN and PCA colour noise
+are too small to show at this scale.
+
 ## Quick start
 
 ```bash

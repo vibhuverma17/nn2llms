@@ -13,6 +13,12 @@ error* than a 20-layer one. This is the degradation problem. With identity short
 
 **Results so far:** [10k-iteration run of plain vs ResNet at 20 and 56 layers](results/short-10k/). The degradation problem is reproduced: plain-56 has 3× plain-20's training error, while ResNet-56 trains as well as ResNet-20.
 
+**Setup:** Mac mini (Apple M6, 32 GB, MPS). Full CIFAR-10 and the paper's networks, but 10k of the
+64k iterations (learning rate never drops), one run per network, 3–10 minutes per run.
+
+**In short:** adding layers can make a network *harder to train*, not just harder to generalise.
+Identity shortcuts remove the problem at no extra parameter cost.
+
 ## Quick start
 
 ```bash
