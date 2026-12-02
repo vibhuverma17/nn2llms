@@ -1,0 +1,127 @@
+== chunking / senna / lstm
+    lstm epoch 1: valid F1 88.04
+    lstm epoch 2: valid F1 88.57
+    lstm epoch 3: valid F1 89.59
+    lstm epoch 4: valid F1 90.24
+    lstm epoch 5: valid F1 90.08
+    lstm epoch 6: valid F1 90.15
+    lstm epoch 7: valid F1 90.00
+    lstm epoch 8: valid F1 90.28
+    lstm epoch 9: valid F1 90.35
+    lstm epoch 10: valid F1 90.53
+== chunking / senna / bilstm
+    bilstm epoch 1: valid F1 91.11
+    bilstm epoch 2: valid F1 93.16
+    bilstm epoch 3: valid F1 93.31
+    bilstm epoch 4: valid F1 93.99
+    bilstm epoch 5: valid F1 94.02
+    bilstm epoch 6: valid F1 93.82
+    bilstm epoch 7: valid F1 94.08
+    bilstm epoch 8: valid F1 94.12
+    bilstm epoch 9: valid F1 94.46
+    bilstm epoch 10: valid F1 93.89
+== chunking / senna / crf
+    crf epoch 1: valid F1 82.97
+    crf epoch 2: valid F1 84.26
+    crf epoch 3: valid F1 85.23
+    crf epoch 4: valid F1 86.19
+    crf epoch 5: valid F1 83.45
+    crf epoch 6: valid F1 84.27
+    crf epoch 7: valid F1 85.24
+    crf epoch 8: valid F1 86.05
+    crf epoch 9: valid F1 85.51
+    crf epoch 10: valid F1 85.40
+== chunking / senna / lstm-crf
+    lstm-crf epoch 1: valid F1 91.58
+    lstm-crf epoch 2: valid F1 93.12
+    lstm-crf epoch 3: valid F1 93.71
+    lstm-crf epoch 4: valid F1 93.83
+    lstm-crf epoch 5: valid F1 93.38
+    lstm-crf epoch 6: valid F1 93.64
+    lstm-crf epoch 7: valid F1 93.82
+    lstm-crf epoch 8: valid F1 93.64
+    lstm-crf epoch 9: valid F1 93.47
+    lstm-crf epoch 10: valid F1 93.58
+== chunking / senna / bilstm-crf
+    bilstm-crf epoch 1: valid F1 92.11
+    bilstm-crf epoch 2: valid F1 93.97
+    bilstm-crf epoch 3: valid F1 94.28
+    bilstm-crf epoch 4: valid F1 94.66
+    bilstm-crf epoch 5: valid F1 94.19
+    bilstm-crf epoch 6: valid F1 94.47
+    bilstm-crf epoch 7: valid F1 94.92
+    bilstm-crf epoch 8: valid F1 94.55
+    bilstm-crf epoch 9: valid F1 94.94
+    bilstm-crf epoch 10: valid F1 94.77
+== ner / senna / lstm
+    lstm epoch 1: valid F1 80.37
+    lstm epoch 2: valid F1 82.84
+    lstm epoch 3: valid F1 82.95
+    lstm epoch 4: valid F1 83.27
+    lstm epoch 5: valid F1 83.50
+    lstm epoch 6: valid F1 83.43
+    lstm epoch 7: valid F1 82.86
+    lstm epoch 8: valid F1 82.86
+    lstm epoch 9: valid F1 82.79
+    lstm epoch 10: valid F1 83.23
+== ner / senna / bilstm
+    bilstm epoch 1: valid F1 85.49
+    bilstm epoch 2: valid F1 87.09
+    bilstm epoch 3: valid F1 88.11
+    bilstm epoch 4: valid F1 88.73
+    bilstm epoch 5: valid F1 88.90
+    bilstm epoch 6: valid F1 88.99
+    bilstm epoch 7: valid F1 89.01
+    bilstm epoch 8: valid F1 88.73
+    bilstm epoch 9: valid F1 89.38
+    bilstm epoch 10: valid F1 89.39
+== ner / senna / crf
+    crf epoch 1: valid F1 77.07
+    crf epoch 2: valid F1 79.64
+    crf epoch 3: valid F1 80.93
+    crf epoch 4: valid F1 80.77
+    crf epoch 5: valid F1 81.66
+    crf epoch 6: valid F1 82.30
+    crf epoch 7: valid F1 82.28
+    crf epoch 8: valid F1 80.41
+    crf epoch 9: valid F1 82.29
+    crf epoch 10: valid F1 81.88
+== ner / senna / lstm-crf
+    lstm-crf epoch 1: valid F1 85.88
+    lstm-crf epoch 2: valid F1 88.20
+    lstm-crf epoch 3: valid F1 88.47
+    lstm-crf epoch 4: valid F1 88.47
+    lstm-crf epoch 5: valid F1 89.12
+    lstm-crf epoch 6: valid F1 88.50
+    lstm-crf epoch 7: valid F1 88.54
+    lstm-crf epoch 8: valid F1 88.61
+    lstm-crf epoch 9: valid F1 89.01
+    lstm-crf epoch 10: valid F1 88.53
+== ner / senna / bilstm-crf
+    bilstm-crf epoch 1: valid F1 88.01
+    bilstm-crf epoch 2: valid F1 89.99
+    bilstm-crf epoch 3: valid F1 89.33
+    bilstm-crf epoch 4: valid F1 90.42
+    bilstm-crf epoch 5: valid F1 90.88
+    bilstm-crf epoch 6: valid F1 90.79
+    bilstm-crf epoch 7: valid F1 91.03
+    bilstm-crf epoch 8: valid F1 90.81
+    bilstm-crf epoch 9: valid F1 91.05
+    bilstm-crf epoch 10: valid F1 90.87
+Huang et al. (2015) replication report
+
+Table 3 (Senna embeddings, word features only): F1
+Model        Chunking paper    ours    NER paper    ours
+lstm                  90.11   89.29        75.31   77.18
+bilstm                93.80   93.15        83.52   84.57
+crf                   85.34   86.52        77.41   74.74
+lstm-crf              93.13   93.02        81.45   83.36
+bilstm-crf            94.40   93.83        84.74   86.05
+
+Paper's claim: BI-LSTM-CRF is best on both tasks, and BI-LSTM beats LSTM.
+  chunking: best bilstm-crf, BI-LSTM 93.15 vs LSTM 89.29  REPRODUCED
+  ner: best bilstm-crf, BI-LSTM 84.57 vs LSTM 77.18  REPRODUCED
+
+Not reproduced here:
+  Table 2 (all rows): needs the paper's 76K/341K engineered spelling and context features
+  POS tagging (all tables): Penn Treebank WSJ is licensed by the LDC

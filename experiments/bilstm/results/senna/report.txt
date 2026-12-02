@@ -1,0 +1,17 @@
+Huang et al. (2015) replication report
+
+Table 3 (Senna embeddings, word features only): F1
+Model        Chunking paper    ours    NER paper    ours
+lstm                  90.11   89.29        75.31   77.18
+bilstm                93.80   93.15        83.52   84.57
+crf                   85.34   86.52        77.41   74.74
+lstm-crf              93.13   93.02        81.45   83.36
+bilstm-crf            94.40   93.83        84.74   86.05
+
+Paper's claim: BI-LSTM-CRF is best on both tasks, and BI-LSTM beats LSTM.
+  chunking: best bilstm-crf, BI-LSTM 93.15 vs LSTM 89.29  REPRODUCED
+  ner: best bilstm-crf, BI-LSTM 84.57 vs LSTM 77.18  REPRODUCED
+
+Not reproduced here:
+  Table 2 (all rows): needs the paper's 76K/341K engineered spelling and context features
+  POS tagging (all tables): Penn Treebank WSJ is licensed by the LDC
