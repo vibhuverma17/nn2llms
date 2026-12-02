@@ -1,0 +1,14 @@
+Elman (1990), Finding Structure in Time: replication report
+
+Simulation                               Paper                                                                    Ours               Verdict
+---------------------------------------  -----------------------------------------------------------------------  -----------------  ---------------------------------------------------------------
+Temporal XOR (Fig. 3)                    error low when predicting each XOR bit, high otherwise                   0.385 vs 0.498     REPRODUCED
+Letter sequences (Fig. 4)                error high predicting consonants, low predicting vowels                  0.278 vs 0.005     REPRODUCED
+Letter sequences (Fig. 5)                at consonants, the Consonant bit is predictable but the High bit is not  0.004 vs 0.505     REPRODUCED
+Letters in words (Fig. 6)                error peaks at word onsets and falls inside words                        0.351 vs 0.182     REPRODUCED
+Sentences: error vs actual next word     0.88                                                                     0.892              compare (paper's error measure is ambiguous; ours is Euclidean)
+Sentences: RMS vs likelihood vectors     0.053 (SD 0.100)                                                         0.034 (SD 0.015)   compare
+Sentences: cosine vs likelihood vectors  0.916 (SD 0.123)                                                         0.875 (SD 0.125)   compare
+Clusters (Fig. 7)                        top split separates nouns from verbs                                     purity 0.66        NOT reproduced
+Clusters (Fig. 7)                        nouns split into animate and inanimate                                   purity 0.83        NOT reproduced
+Novel word ZOG (Fig. 8)                  ZOG, used where MAN was, groups with the human nouns                     nearest word: dog  NOT reproduced

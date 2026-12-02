@@ -1,0 +1,56 @@
+== xor
+  pass    1/600  mean squared error 0.2519
+  pass   60/600  mean squared error 0.2499
+  pass  120/600  mean squared error 0.2320
+  pass  180/600  mean squared error 0.2302
+  pass  240/600  mean squared error 0.2317
+  pass  300/600  mean squared error 0.2294
+  pass  360/600  mean squared error 0.2289
+  pass  420/600  mean squared error 0.2289
+  pass  480/600  mean squared error 0.2298
+  pass  540/600  mean squared error 0.2323
+  pass  600/600  mean squared error 0.2310
+== letters
+  pass    1/200  mean squared error 0.8782
+  pass   20/200  mean squared error 0.1626
+  pass   40/200  mean squared error 0.1680
+  pass   60/200  mean squared error 0.1521
+  pass   80/200  mean squared error 0.1508
+  pass  100/200  mean squared error 0.1505
+  pass  120/200  mean squared error 0.1503
+  pass  140/200  mean squared error 0.1502
+  pass  160/200  mean squared error 0.1501
+  pass  180/200  mean squared error 0.1501
+  pass  200/200  mean squared error 0.1500
+== words
+  pass    1/10  mean squared error 1.0907
+  pass    2/10  mean squared error 0.9880
+  pass    3/10  mean squared error 0.9106
+  pass    4/10  mean squared error 0.8367
+  pass    5/10  mean squared error 0.7588
+  pass    6/10  mean squared error 0.6782
+  pass    7/10  mean squared error 0.5984
+  pass    8/10  mean squared error 0.5273
+  pass    9/10  mean squared error 0.4683
+  pass   10/10  mean squared error 0.4185
+== sentences
+  pass    1/6  mean squared error 0.9160
+  pass    2/6  mean squared error 0.8666
+  pass    3/6  mean squared error 0.8508
+  pass    4/6  mean squared error 0.8430
+  pass    5/6  mean squared error 0.8381
+  pass    6/6  mean squared error 0.8346
+Elman (1990), Finding Structure in Time: replication report
+
+Simulation                               Paper                                                                    Ours               Verdict
+---------------------------------------  -----------------------------------------------------------------------  -----------------  ---------------------------------------------------------------
+Temporal XOR (Fig. 3)                    error low when predicting each XOR bit, high otherwise                   0.385 vs 0.498     REPRODUCED
+Letter sequences (Fig. 4)                error high predicting consonants, low predicting vowels                  0.278 vs 0.005     REPRODUCED
+Letter sequences (Fig. 5)                at consonants, the Consonant bit is predictable but the High bit is not  0.004 vs 0.505     REPRODUCED
+Letters in words (Fig. 6)                error peaks at word onsets and falls inside words                        0.351 vs 0.182     REPRODUCED
+Sentences: error vs actual next word     0.88                                                                     0.892              compare (paper's error measure is ambiguous; ours is Euclidean)
+Sentences: RMS vs likelihood vectors     0.053 (SD 0.100)                                                         0.034 (SD 0.015)   compare
+Sentences: cosine vs likelihood vectors  0.916 (SD 0.123)                                                         0.875 (SD 0.125)   compare
+Clusters (Fig. 7)                        top split separates nouns from verbs                                     purity 0.66        NOT reproduced
+Clusters (Fig. 7)                        nouns split into animate and inanimate                                   purity 0.83        NOT reproduced
+Novel word ZOG (Fig. 8)                  ZOG, used where MAN was, groups with the human nouns                     nearest word: dog  NOT reproduced

@@ -1,0 +1,48 @@
+{
+  "xor": {
+    "error_by_target_position": {
+      "0": 0.49938040200046824,
+      "1": 0.4967572378079067,
+      "2": 0.38467289486084744
+    },
+    "predictable_error": 0.38467289486084744,
+    "unpredictable_error": 0.4980688199041875,
+    "figure": "fig3_xor.png"
+  },
+  "letters": {
+    "error_predicting_consonants": 0.2782951878600717,
+    "error_predicting_vowels": 0.004988976753721928,
+    "bit1_consonant_error_at_consonants": 0.0038756983587478954,
+    "bit4_high_error_at_consonants": 0.5045140592729447,
+    "figure": "fig4_5_letters.png"
+  },
+  "words": {
+    "words": 1340,
+    "letters": 4905,
+    "lexicon_size": 15,
+    "error_at_word_onsets": 0.3511430404555732,
+    "error_inside_words": 0.1819534462709773,
+    "figure": "fig6_words.png"
+  },
+  "sentences": {
+    "words_in_stream": 27480,
+    "error_vs_actual_successor": 0.8924474994566989,
+    "error_vs_likelihood_vector": 0.188045064018347,
+    "rms_vs_likelihood_vector": [
+      0.03377389051765944,
+      0.015002759871319686
+    ],
+    "cosine_vs_likelihood_vector": [
+      0.8753952804476196,
+      0.12532740296115977
+    ],
+    "noun_verb_split_purity": 0.6551724137931034,
+    "animate_inanimate_split_purity": 0.8333333333333334,
+    "zog_nearest_word": "dog",
+    "zog_nearest_is_human": false,
+    "figures": [
+      "fig7_clusters.png",
+      "fig8_zog.png"
+    ]
+  }
+}
