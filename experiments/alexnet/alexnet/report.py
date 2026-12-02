@@ -12,8 +12,8 @@ from alexnet.paper import ABLATIONS, BASELINES, ENSEMBLE, REPORTED
 
 def load_results(runs: Path) -> dict[str, dict]:
     results = {p.parent.name: json.loads(p.read_text()) for p in runs.glob("*/results.json")}
-    if (runs / "ensemble5.json").exists():
-        results["ensemble5"] = json.loads((runs / "ensemble5.json").read_text())
+    for p in runs.glob("ensemble*.json"):
+        results[p.stem] = json.loads(p.read_text())
     return results
 
 

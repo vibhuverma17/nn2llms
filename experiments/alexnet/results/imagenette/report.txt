@@ -22,13 +22,13 @@ Sec. 3.3    4-layer CNN with LRN (13% without)                CIFAR-10 test     
 Fig. 1      ReLU reaches 25% train error 6x faster than tanh  CIFAR-10 train        —   /   —    n/a: the four-layer CIFAR-10 network is not specified in the paper
 
 Ablations: error reduction from each feature (error without it minus error with it)
-Source    Feature                                           Paper          Ours                            Note
---------  ------------------------------------------------  -------------  ------------------------------  -------------------------------------------
+Source    Feature                                           Paper          Ours           Note
+--------  ------------------------------------------------  -------------  -------------  -------------------------------------------
 Sec. 3.2  Two-GPU net vs one-GPU net with half the kernels    1.7 /   1.2    3.1 /   0.3
 Sec. 3.3  Local response normalization                        1.4 /   1.2    1.0 /   0.4
 Sec. 3.4  Overlapping pooling (z=3) vs z=2                    0.4 /   0.3    3.6 /   0.7
-Sec. 4.1  PCA colour augmentation                             1.0 /   —      0.5 /   0.1                   paper: 'over 1%' top-1
-Sec. 4.2  Dropout                                             —   /   —    not run yet (main, no_dropout)  paper: 'substantial overfitting' without it
+Sec. 4.1  PCA colour augmentation                             1.0 /   —      0.5 /   0.1  paper: 'over 1%' top-1
+Sec. 4.2  Dropout                                             —   /   —      2.3 /   0.4  paper: 'substantial overfitting' without it
 
 Baselines (not in the paper): error, and how much higher it is than AlexNet's (main)
 Baseline                                                                         Error          Minus AlexNet
@@ -38,8 +38,10 @@ LeNet-5 (LeCun et al., 1998): 2 conv layers, tanh, average pooling, 32x32 input 
 All runs: centre patch vs 10 patches (paper, ILSVRC-2010 test: 39.0/18.3 vs 37.5/17.0)
 Run         Centre         10-patch
 ----------  -------------  -------------
+ensemble4    18.1 /   2.0   17.6 /   1.8
 lenet5       50.9 /  13.0   49.6 /  11.1
 main         19.1 /   2.4   18.2 /   2.2
+no_dropout   22.2 /   3.4   20.5 /   2.6
 no_lrn       20.6 /   2.6   19.2 /   2.6
 no_overlap   22.4 /   3.4   21.8 /   2.9
 no_pca       20.1 /   2.5   18.7 /   2.2

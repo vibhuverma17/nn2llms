@@ -16,12 +16,13 @@ absolute errors are not comparable with the paper's, so we compare differences:
 
 - **The recipe beats LeNet-5 by a wide margin:** 18.2% top-1 error against 49.6% for LeNet-5 trained
   on the same images with the same optimizer. LeNet-5 is too small to even fit the training set.
-- **Holds:** the two-GPU layout (+2.6 points without it), overlapping pooling (+3.2) and the 10-patch
-  test (0.6–1.7 points better than the centre patch alone).
+- **Holds:** the two-GPU layout (+2.6 points without it), overlapping pooling (+3.2), dropout
+  (+1.9; without it the net reaches 99% training accuracy but only 78% on validation), averaging
+  networks (4 nets: 17.6%, 1.0 below a single one) and the 10-patch test (0.6–1.7 points better).
 - **Not resolved:** LRN helps by 0.6, inside run-to-run noise (±0.4). PCA colour noise shows no
   effect (0.1).
 - **The paper's initialisation sometimes never starts learning:** 3 of 12 AlexNet starts stayed at
-  chance. Dropout and the 5-CNN ensemble are being rerun because of this.
+  chance, something the paper does not mention.
 
 ## Quick start
 
