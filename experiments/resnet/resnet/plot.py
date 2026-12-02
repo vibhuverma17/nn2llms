@@ -32,7 +32,7 @@ def _curves(ax, hist: dict, names: list[str], title: str, train: bool = True, te
             top = max(top, max(values[len(values) // 4:]))
             ax.plot(x, values, "--" if key == "train_err" else "-", color=color,
                     linewidth=1 if key == "train_err" else 2,
-                    label=name if key == series[-1] else None)
+                    label=f"{name} {'train' if key == 'train_err' else 'test'}")
         drawn = True
     # The paper's figures use 0-20%; widen only when a curve would be cut off.
     ax.set(title=title, xlabel="iter. (1e4)", ylabel="error (%)", ylim=(0, min(100, top * 1.05)))
