@@ -11,6 +11,7 @@ import yaml
 
 @dataclass
 class ModelConfig:
+    arch: str = "alexnet"         # "alexnet", or "lenet5": the pre-AlexNet baseline (LeCun et al., 1998)
     num_classes: int = 1000
     conv_channels: list[int] = field(default_factory=lambda: [96, 256, 384, 384, 256])
     groups: int = 2               # Sec. 3.2: conv2/4/5 only see kernel maps on their own GPU

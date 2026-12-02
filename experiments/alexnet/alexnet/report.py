@@ -7,7 +7,7 @@ from pathlib import Path
 
 import yaml
 
-from alexnet.paper import ABLATIONS, ENSEMBLE, REPORTED
+from alexnet.paper import ABLATIONS, BASELINES, ENSEMBLE, REPORTED
 
 
 def load_results(runs: Path) -> dict[str, dict]:
@@ -68,6 +68,17 @@ def format_report(runs: Path) -> str:
         rows.append([a.source, a.feature, _pair(a.top1_reduction, a.top5_reduction), ours, a.note])
     out += ["", "Ablations: error reduction from each feature (error without it minus error with it)",
             _table(["Source", "Feature", "Paper", "Ours", "Note"], rows)]
+
+    rows = []
+    for name, desc in BASELINES:
+        base, other = ten.get("main"), ten.get(name)
+        if base and other:
+            ours = _pair(other["top1_err"] - base["top1_err"], other["top5_err"] - base["top5_err"])
+            rows.append([desc, _pair(other["top1_err"], other["top5_err"]), ours])
+        else:
+            rows.append([desc, f"not run yet (main, {name})", ""])
+    out += ["", "Baselines (not in the paper): error, and how much higher it is than AlexNet's (main)",
+            _table(["Baseline", "Error", "Minus AlexNet"], rows)]
 
     rows = [[name, _pair(r["centre"]["top1_err"], r["centre"]["top5_err"]),
              _pair(r["ten_crop"]["top1_err"], r["ten_crop"]["top5_err"])]

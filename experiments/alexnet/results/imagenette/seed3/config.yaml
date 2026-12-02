@@ -1,0 +1,47 @@
+model:
+  arch: alexnet
+  num_classes: 10
+  conv_channels:
+  - 96
+  - 256
+  - 384
+  - 384
+  - 256
+  groups: 2
+  use_lrn: true
+  pool_kernel: 3
+  dropout: 0.5
+  conv1_padding: 2
+  init: paper
+data:
+  dataset: imagefolder
+  root: data/imagenette2-320
+  train_dir: train
+  val_dir: val
+  resize: 256
+  crop: 224
+  pca_std: 0.1
+  normalization: paper
+  stats_file: data/imagenette2-320/stats.pt
+  num_workers: 8
+  fake_size: 512
+optim:
+  lr: 0.01
+  momentum: 0.9
+  weight_decay: 0.0005
+  scheduler: step
+  plateau_patience: 5
+  step_milestones:
+  - 30
+  - 45
+  lr_factor: 0.1
+train:
+  epochs: 55
+  batch_size: 128
+  device: auto
+  amp: true
+  channels_last: true
+  seed: 3
+  log_every: 20
+  max_steps_per_epoch: null
+  output_dir: runs/imagenette/seed3

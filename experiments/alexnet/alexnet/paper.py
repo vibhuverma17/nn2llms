@@ -73,4 +73,9 @@ EXPERIMENTS: dict[str, list[str]] = {
     "no_overlap": ["model.pool_kernel=2"],
     "no_pca": ["data.pca_std=0"],
     "no_dropout": ["model.dropout=0"],
+    # Not in the paper: the pre-AlexNet CNN, trained on the same data with the same optimizer.
+    "lenet5": ["model.arch=lenet5"],
 }
+
+# Baselines that AlexNet is compared against: (run name, description).
+BASELINES = [("lenet5", "LeNet-5 (LeCun et al., 1998): 2 conv layers, tanh, average pooling, 32x32 input")]

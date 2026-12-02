@@ -1,0 +1,49 @@
+AlexNet replication report: results/imagenette
+Error rates in %, top-1 / top-5. Ours: validation set, 10-patch test (Sec. 4.1).
+!! Not ILSVRC-2012: our numbers are on a different dataset and not comparable.
+
+Reported results
+Source      Model                                             Split               Paper          Ours
+----------  ------------------------------------------------  ------------------  -------------  ---------------------------------------------------------------------------------------------
+Table 2     1 CNN                                             ILSVRC-2012 val      40.7 /  18.2   18.2 /   2.2
+Table 2     5 CNNs (averaged)                                 ILSVRC-2012 val      38.1 /  16.4  not run yet (main + seed1 + seed2 + seed3 + seed4)
+Table 2     5 CNNs (averaged)                                 ILSVRC-2012 test      —   /  16.4  n/a: ILSVRC-2012 test labels were never released
+Table 2     1 CNN*                                            ILSVRC-2012 val      39.0 /  16.6  n/a: needs pre-training on ImageNet Fall 2011 (15M images, 22k classes) plus a 6th conv layer
+Table 2     7 CNNs*                                           ILSVRC-2012 val      36.7 /  15.4  n/a: needs pre-training on ImageNet Fall 2011 (15M images, 22k classes) plus a 6th conv layer
+Table 2     7 CNNs* (competition entry)                       ILSVRC-2012 test      —   /  15.3  n/a: ILSVRC-2012 test labels were never released
+Table 2     SIFT + FVs (runner-up)                            ILSVRC-2012 test      —   /  26.2  n/a: another team's method
+Table 1     CNN                                               ILSVRC-2010 test     37.5 /  17.0  n/a: ILSVRC-2010 data; point data.root at it to run the same pipeline
+Footnote 5  CNN, single centre patch                          ILSVRC-2010 test     39.0 /  18.3  n/a: ILSVRC-2010 data; point data.root at it to run the same pipeline
+Table 1     Sparse coding (ILSVRC-2010 winner)                ILSVRC-2010 test     47.1 /  28.2  n/a: another team's method
+Table 1     SIFT + FVs                                        ILSVRC-2010 test     45.7 /  25.7  n/a: another team's method
+Sec. 6      CNN + 6th conv layer                              ImageNet Fall 2009   67.4 /  40.9  n/a: 10,184-class Fall 2009 release with the authors' own 50/50 split
+Sec. 6      Best prior result                                 ImageNet Fall 2009   78.1 /  60.9  n/a: another team's method
+Sec. 3.3    4-layer CNN with LRN (13% without)                CIFAR-10 test        11.0 /   —    n/a: the four-layer CIFAR-10 network is not specified in the paper
+Fig. 1      ReLU reaches 25% train error 6x faster than tanh  CIFAR-10 train        —   /   —    n/a: the four-layer CIFAR-10 network is not specified in the paper
+
+Ablations: error reduction from each feature (error without it minus error with it)
+Source    Feature                                           Paper          Ours                            Note
+--------  ------------------------------------------------  -------------  ------------------------------  -------------------------------------------
+Sec. 3.2  Two-GPU net vs one-GPU net with half the kernels    1.7 /   1.2    3.1 /   0.3
+Sec. 3.3  Local response normalization                        1.4 /   1.2    1.0 /   0.4
+Sec. 3.4  Overlapping pooling (z=3) vs z=2                    0.4 /   0.3    3.6 /   0.7
+Sec. 4.1  PCA colour augmentation                             1.0 /   —      0.5 /   0.1                   paper: 'over 1%' top-1
+Sec. 4.2  Dropout                                             —   /   —    not run yet (main, no_dropout)  paper: 'substantial overfitting' without it
+
+Baselines (not in the paper): error, and how much higher it is than AlexNet's (main)
+Baseline                                                                         Error          Minus AlexNet
+-------------------------------------------------------------------------------  -------------  -------------
+LeNet-5 (LeCun et al., 1998): 2 conv layers, tanh, average pooling, 32x32 input   49.6 /  11.1   31.4 /   8.9
+
+All runs: centre patch vs 10 patches (paper, ILSVRC-2010 test: 39.0/18.3 vs 37.5/17.0)
+Run         Centre         10-patch
+----------  -------------  -------------
+lenet5       50.9 /  13.0   49.6 /  11.1
+main         19.1 /   2.4   18.2 /   2.2
+no_lrn       20.6 /   2.6   19.2 /   2.6
+no_overlap   22.4 /   3.4   21.8 /   2.9
+no_pca       20.1 /   2.5   18.7 /   2.2
+one_gpu      22.1 /   2.7   21.2 /   2.5
+seed1        19.5 /   2.3   18.5 /   1.9
+seed3        19.9 /   2.8   19.0 /   2.3
+seed4        20.4 /   2.3   18.7 /   2.2

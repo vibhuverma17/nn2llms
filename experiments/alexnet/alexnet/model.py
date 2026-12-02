@@ -76,7 +76,7 @@ class AlexNet(nn.Module):
 
     @classmethod
     def from_config(cls, cfg: ModelConfig) -> "AlexNet":
-        return cls(**asdict(cfg))
+        return cls(**{k: v for k, v in asdict(cfg).items() if k != "arch"})
 
     def reset_parameters(self, init: str = "paper") -> None:
         if init not in ("paper", "kaiming"):
@@ -97,8 +97,47 @@ class AlexNet(nn.Module):
         return self.classifier(torch.flatten(self.features(x), 1))
 
 
-def build_model(cfg: Config, device: torch.device) -> AlexNet:
-    model = AlexNet.from_config(cfg.model).to(device)
+class LeNet5(nn.Module):
+    """LeNet-5 (LeCun et al., 1998), the CNN AlexNet scaled up, with RGB input and a C-way output.
+
+    The image is averaged down to LeNet's 32x32 input (224 / 7 = 32), then
+        conv1 6 x 5x5 -> tanh -> avgpool 2   32 -> 28 -> 14
+        conv2 16 x 5x5 -> tanh -> avgpool 2  14 -> 10 -> 5
+        fc 120 -> tanh -> fc 84 -> tanh -> fc C
+    No ReLU, no dropout, no LRN, no overlapping pooling: the pieces AlexNet added are all absent.
+    """
+
+    def __init__(self, num_classes: int = 1000) -> None:
+        super().__init__()
+        self.features = nn.Sequential(OrderedDict([
+            ("resize", nn.AdaptiveAvgPool2d(32)),
+            ("conv1", nn.Conv2d(3, 6, kernel_size=5)),
+            ("tanh1", nn.Tanh()),
+            ("pool1", nn.AvgPool2d(2)),
+            ("conv2", nn.Conv2d(6, 16, kernel_size=5)),
+            ("tanh2", nn.Tanh()),
+            ("pool2", nn.AvgPool2d(2)),
+        ]))
+        self.classifier = nn.Sequential(OrderedDict([
+            ("fc3", nn.Linear(16 * 5 * 5, 120)),
+            ("tanh3", nn.Tanh()),
+            ("fc4", nn.Linear(120, 84)),
+            ("tanh4", nn.Tanh()),
+            ("fc5", nn.Linear(84, num_classes)),
+        ]))
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        return self.classifier(torch.flatten(self.features(x), 1))
+
+
+def build_model(cfg: Config, device: torch.device) -> nn.Module:
+    if cfg.model.arch == "lenet5":
+        model = LeNet5(cfg.model.num_classes).to(device)
+    elif cfg.model.arch == "alexnet":
+        params = {k: v for k, v in asdict(cfg.model).items() if k != "arch"}
+        model = AlexNet(**params).to(device)
+    else:
+        raise ValueError(f"Unknown model.arch {cfg.model.arch!r}; expected 'alexnet' or 'lenet5'")
     if cfg.train.channels_last:
         model = model.to(memory_format=torch.channels_last)
     return model
