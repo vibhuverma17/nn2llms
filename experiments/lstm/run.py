@@ -43,6 +43,7 @@ def main() -> None:
     sp.add_argument("names", nargs="+")
     sp.add_argument("--trials", type=int, help="default: the paper's trial count for each experiment")
     sp.add_argument("--batch", type=int, help="sequences per update (paper: 1)")
+    sp.add_argument("--budget", type=int, help="sequences before a trial counts as failed (default: per experiment)")
     sub.add_parser("report")
     args = p.parse_args()
 
@@ -54,7 +55,7 @@ def main() -> None:
         out.parent.mkdir(parents=True, exist_ok=True)
         for name in args.names:
             print(f"== {name}: {SPECS[name].name}")
-            results[name] = run(name, args.trials, args.batch)
+            results[name] = run(name, args.trials, args.batch, args.budget)
             out.write_text(json.dumps(results, indent=2))
     print(report(results))
 

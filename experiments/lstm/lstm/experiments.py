@@ -115,6 +115,15 @@ def sequence_end_trial(spec: Spec, seed: int, log) -> dict:
     generator = tasks.adding if spec.task == "adding" else tasks.temporal_order
     sample = lambda b: generator(spec.arg, b, rng)
     recent, err_avg, seen = [], 1.0, 0
+
+    def test_wrong() -> int:
+        wrong = 0
+        with torch.no_grad():
+            for _ in range(2560 // 64):
+                x, target = sample(64)
+                wrong += int((~((model(x)[-1] - target).abs() < tol).all(dim=1)).sum())
+        return wrong
+
     while seen < spec.budget:
         x, target = sample(spec.batch)
         y = model(x)[-1]
@@ -126,21 +135,21 @@ def sequence_end_trial(spec: Spec, seed: int, log) -> dict:
             err_avg = 0.999 * err_avg + 0.001 * ((y - target) ** 2).mean().item()
         recent = (recent + ok)[-2000:]
         if len(recent) == 2000 and all(recent) and err_avg < stop_err:
-            wrong = 0
-            with torch.no_grad():
-                for _ in range(2560 // 64):
-                    x, target = sample(64)
-                    wrong += int((~((model(x)[-1] - target).abs() < tol).all(dim=1)).sum())
-            return {"success": True, "sequences": seen, "wrong_of_2560": wrong}
+            return {"success": True, "sequences": seen, "wrong_of_2560": test_wrong()}
         if seen % 50_000 < spec.batch:
             log(f"    {seen:,} sequences, running error {err_avg:.4f}")
-    return {"success": False, "sequences": seen}
+    # Not stopped within the budget: still test it, to tell "nearly solved" from "never learned".
+    return {"success": False, "sequences": seen, "wrong_of_2560": test_wrong(),
+            "running_error": round(err_avg, 5)}
 
 
-def run(name: str, trials: int | None = None, batch: int | None = None, log=print) -> dict:
+def run(name: str, trials: int | None = None, batch: int | None = None, budget: int | None = None,
+        log=print) -> dict:
     spec = SPECS[name]
     if batch:
         spec.batch = batch
+    if budget:
+        spec.budget = budget
     trial_fn = reber_trial if spec.task == "reber" else sequence_end_trial
     results = []
     for k in range(trials or spec.trials):
@@ -151,6 +160,7 @@ def run(name: str, trials: int | None = None, batch: int | None = None, log=prin
         results.append(r)
     ok = [r for r in results if r["success"]]
     return {"name": spec.name, "weights": n_weights(build(spec)), "batch": spec.batch, "lr": spec.lr,
+            "budget": spec.budget,
             "trials": len(results), "successes": len(ok),
             "mean_sequences_to_success": sum(r["sequences"] for r in ok) / len(ok) if ok else None,
             "mean_wrong_of_2560": (sum(r["wrong_of_2560"] for r in ok) / len(ok)) if ok and "wrong_of_2560" in ok[0] else None,

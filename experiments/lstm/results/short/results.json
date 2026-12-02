@@ -1,0 +1,148 @@
+{
+  "reber": {
+    "name": "Exp. 1: embedded Reber grammar, LSTM 3 blocks x 2 cells, lr 0.5",
+    "weights": 276,
+    "batch": 1,
+    "lr": 0.5,
+    "trials": 3,
+    "successes": 0,
+    "mean_sequences_to_success": null,
+    "mean_wrong_of_2560": null,
+    "paper": {
+      "weights": 276,
+      "success": "100%",
+      "sequences": "8,440"
+    },
+    "runs": [
+      {
+        "success": false,
+        "sequences": 100000,
+        "seconds": 80.5
+      },
+      {
+        "success": false,
+        "sequences": 100000,
+        "seconds": 79.9
+      },
+      {
+        "success": false,
+        "sequences": 100000,
+        "seconds": 79.2
+      }
+    ]
+  },
+  "adding-100": {
+    "name": "Exp. 4: adding problem, T = 100",
+    "weights": 93,
+    "batch": 1,
+    "lr": 0.5,
+    "budget": 300000,
+    "trials": 2,
+    "successes": 0,
+    "mean_sequences_to_success": null,
+    "mean_wrong_of_2560": null,
+    "paper": {
+      "weights": 93,
+      "wrong": "1 of 2560",
+      "sequences": "74,000"
+    },
+    "runs": [
+      {
+        "success": false,
+        "sequences": 300000,
+        "wrong_of_2560": 8,
+        "running_error": 5e-05,
+        "seconds": 1702.0
+      },
+      {
+        "success": false,
+        "sequences": 300000,
+        "wrong_of_2560": 3,
+        "running_error": 6e-05,
+        "seconds": 1691.4
+      }
+    ]
+  },
+  "order-6a": {
+    "name": "Exp. 6a: temporal order, 2 relevant symbols",
+    "weights": 156,
+    "batch": 1,
+    "lr": 0.5,
+    "budget": 300000,
+    "trials": 3,
+    "successes": 3,
+    "mean_sequences_to_success": 27351.0,
+    "mean_wrong_of_2560": 0.0,
+    "paper": {
+      "weights": 156,
+      "wrong": "1 of 2560",
+      "sequences": "31,390"
+    },
+    "runs": [
+      {
+        "success": true,
+        "sequences": 17522,
+        "wrong_of_2560": 0,
+        "seconds": 98.8
+      },
+      {
+        "success": true,
+        "sequences": 25088,
+        "wrong_of_2560": 0,
+        "seconds": 141.4
+      },
+      {
+        "success": true,
+        "sequences": 39443,
+        "wrong_of_2560": 0,
+        "seconds": 223.1
+      }
+    ]
+  },
+  "adding-100-rnn": {
+    "name": "Exp. 4 control: plain tanh RNN (full BPTT), T = 100",
+    "weights": 105,
+    "batch": 1,
+    "lr": 0.05,
+    "budget": 300000,
+    "trials": 1,
+    "successes": 0,
+    "mean_sequences_to_success": null,
+    "mean_wrong_of_2560": null,
+    "paper": {
+      "note": "never solved"
+    },
+    "runs": [
+      {
+        "success": false,
+        "sequences": 300000,
+        "wrong_of_2560": 2157,
+        "running_error": 0.0395,
+        "seconds": 586.1
+      }
+    ]
+  },
+  "order-6a-rnn": {
+    "name": "Exp. 6a control: plain tanh RNN (full BPTT)",
+    "weights": 180,
+    "batch": 1,
+    "lr": 0.05,
+    "budget": 300000,
+    "trials": 1,
+    "successes": 0,
+    "mean_sequences_to_success": null,
+    "mean_wrong_of_2560": null,
+    "paper": {
+      "note": "never solved"
+    },
+    "runs": [
+      {
+        "success": false,
+        "sequences": 300000,
+        "wrong_of_2560": 2560,
+        "running_error": 0.18794,
+        "seconds": 587.4
+      }
+    ]
+  }
+}

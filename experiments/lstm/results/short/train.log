@@ -1,0 +1,61 @@
+== reber: Exp. 1: embedded Reber grammar, LSTM 3 blocks x 2 cells, lr 0.5
+  trial 1: {'success': False, 'sequences': 100000, 'seconds': 80.5}
+  trial 2: {'success': False, 'sequences': 100000, 'seconds': 79.9}
+  trial 3: {'success': False, 'sequences': 100000, 'seconds': 79.2}
+== adding-100: Exp. 4: adding problem, T = 100
+    50,000 sequences, running error 0.0005
+    100,000 sequences, running error 0.0001
+    150,000 sequences, running error 0.0001
+    200,000 sequences, running error 0.0001
+    250,000 sequences, running error 0.0001
+    300,000 sequences, running error 0.0001
+  trial 1: {'success': False, 'sequences': 300000, 'wrong_of_2560': 8, 'running_error': 5e-05, 'seconds': 1702.0}
+    50,000 sequences, running error 0.0003
+    100,000 sequences, running error 0.0001
+    150,000 sequences, running error 0.0001
+    200,000 sequences, running error 0.0001
+    250,000 sequences, running error 0.0001
+    300,000 sequences, running error 0.0001
+  trial 2: {'success': False, 'sequences': 300000, 'wrong_of_2560': 3, 'running_error': 6e-05, 'seconds': 1691.4}
+LSTM (1997) replication report
+
+Experiment                                                       Weights (paper/ours)  Solved (ours)               Sequences to success (paper / ours)  Wrong of 2560 (paper / ours)
+---------------------------------------------------------------  --------------------  --------------------------  -----------------------------------  ----------------------------
+Exp. 1: embedded Reber grammar, LSTM 3 blocks x 2 cells, lr 0.5  276 / 276             0 of 3 trials (paper 100%)  8,440 / —                            — / —
+Exp. 4: adding problem, T = 100                                  93 / 93               0 of 2 trials               74,000 / —                           1 of 2560 / —
+== order-6a: Exp. 6a: temporal order, 2 relevant symbols
+  trial 1: {'success': True, 'sequences': 17522, 'wrong_of_2560': 0, 'seconds': 98.8}
+  trial 2: {'success': True, 'sequences': 25088, 'wrong_of_2560': 0, 'seconds': 141.4}
+  trial 3: {'success': True, 'sequences': 39443, 'wrong_of_2560': 0, 'seconds': 223.1}
+LSTM (1997) replication report
+
+Experiment                                                       Weights (paper/ours)  Solved (ours)               Sequences to success (paper / ours)  Wrong of 2560 (paper / ours)
+---------------------------------------------------------------  --------------------  --------------------------  -----------------------------------  ----------------------------
+Exp. 1: embedded Reber grammar, LSTM 3 blocks x 2 cells, lr 0.5  276 / 276             0 of 3 trials (paper 100%)  8,440 / —                            — / —
+Exp. 4: adding problem, T = 100                                  93 / 93               0 of 2 trials               74,000 / —                           1 of 2560 / —
+Exp. 6a: temporal order, 2 relevant symbols                      156 / 156             3 of 3 trials               31,390 / 27,351                      1 of 2560 / 0.0
+== adding-100-rnn: Exp. 4 control: plain tanh RNN (full BPTT), T = 100
+    50,000 sequences, running error 0.0398
+    100,000 sequences, running error 0.0382
+    150,000 sequences, running error 0.0392
+    200,000 sequences, running error 0.0383
+    250,000 sequences, running error 0.0412
+    300,000 sequences, running error 0.0395
+  trial 1: {'success': False, 'sequences': 300000, 'wrong_of_2560': 2157, 'running_error': 0.0395, 'seconds': 586.1}
+== order-6a-rnn: Exp. 6a control: plain tanh RNN (full BPTT)
+    50,000 sequences, running error 0.1879
+    100,000 sequences, running error 0.1878
+    150,000 sequences, running error 0.1879
+    200,000 sequences, running error 0.1880
+    250,000 sequences, running error 0.1878
+    300,000 sequences, running error 0.1879
+  trial 1: {'success': False, 'sequences': 300000, 'wrong_of_2560': 2560, 'running_error': 0.18794, 'seconds': 587.4}
+LSTM (1997) replication report
+
+Experiment                                                       Weights (paper/ours)  Solved (ours)               Sequences to success (paper / ours)  Wrong of 2560 (paper / ours)
+---------------------------------------------------------------  --------------------  --------------------------  -----------------------------------  ----------------------------
+Exp. 1: embedded Reber grammar, LSTM 3 blocks x 2 cells, lr 0.5  276 / 276             0 of 3 trials (paper 100%)  8,440 / —                            — / —
+Exp. 4: adding problem, T = 100                                  93 / 93               0 of 2 trials               74,000 / —                           1 of 2560 / —
+Exp. 6a: temporal order, 2 relevant symbols                      156 / 156             3 of 3 trials               31,390 / 27,351                      1 of 2560 / 0.0
+Exp. 4 control: plain tanh RNN (full BPTT), T = 100              — / 105               0 of 1 trials               never solved / —                     — / —
+Exp. 6a control: plain tanh RNN (full BPTT)                      — / 180               0 of 1 trials               never solved / —                     — / —

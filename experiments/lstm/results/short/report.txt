@@ -1,0 +1,9 @@
+LSTM (1997) replication report
+
+Experiment                                                       Weights (paper/ours)  Solved (ours)               Sequences to success (paper / ours)  Wrong of 2560 (paper / ours)
+---------------------------------------------------------------  --------------------  --------------------------  -----------------------------------  ----------------------------
+Exp. 1: embedded Reber grammar, LSTM 3 blocks x 2 cells, lr 0.5  276 / 276             0 of 3 trials (paper 100%)  8,440 / —                            — / —
+Exp. 4: adding problem, T = 100                                  93 / 93               0 of 2 trials               74,000 / —                           1 of 2560 / —
+Exp. 6a: temporal order, 2 relevant symbols                      156 / 156             3 of 3 trials               31,390 / 27,351                      1 of 2560 / 0.0
+Exp. 4 control: plain tanh RNN (full BPTT), T = 100              — / 105               0 of 1 trials               never solved / —                     — / —
+Exp. 6a control: plain tanh RNN (full BPTT)                      — / 180               0 of 1 trials               never solved / —                     — / —
