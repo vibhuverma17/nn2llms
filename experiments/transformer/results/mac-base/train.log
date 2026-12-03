@@ -1,0 +1,395 @@
+== training base
+  train shard 0: Moses tokenization
+  train shard 1: Moses tokenization
+  train shard 2: Moses tokenization
+
+
+
+base: 980,656 pairs, 9.6M parameters, 30,000 steps, device mps
+base: step 100  lr 2.47e-05  train loss 9.631  25,142 target tokens/s
+base: step 200  lr 4.94e-05  train loss 8.779  32,760 target tokens/s
+base: step 300  lr 7.41e-05  train loss 8.089  32,360 target tokens/s
+base: step 400  lr 9.88e-05  train loss 7.763  32,649 target tokens/s
+base: step 500  lr 1.24e-04  train loss 7.653  31,817 target tokens/s
+base: step 600  lr 1.48e-04  train loss 7.511  28,971 target tokens/s
+base: step 700  lr 1.73e-04  train loss 7.400  29,766 target tokens/s
+base: step 800  lr 1.98e-04  train loss 7.222  29,737 target tokens/s
+base: step 900  lr 2.22e-04  train loss 7.071  28,658 target tokens/s
+base: step 1,000  lr 2.47e-04  train loss 6.884  29,765 target tokens/s
+base: step 1,000  dev perplexity 550.96
+base: step 1,100  lr 2.72e-04  train loss 6.779  27,845 target tokens/s
+base: step 1,200  lr 2.96e-04  train loss 6.647  30,767 target tokens/s
+base: step 1,300  lr 3.21e-04  train loss 6.534  30,181 target tokens/s
+base: step 1,400  lr 3.46e-04  train loss 6.388  30,511 target tokens/s
+base: step 1,500  lr 3.71e-04  train loss 6.301  27,012 target tokens/s
+base: step 1,600  lr 3.95e-04  train loss 6.151  29,594 target tokens/s
+base: step 1,700  lr 4.20e-04  train loss 6.017  30,606 target tokens/s
+base: step 1,800  lr 4.45e-04  train loss 5.915  25,758 target tokens/s
+base: step 1,900  lr 4.69e-04  train loss 5.800  26,585 target tokens/s
+base: step 2,000  lr 4.94e-04  train loss 5.715  27,315 target tokens/s
+base: step 2,000  dev perplexity 147.36
+base: step 2,100  lr 5.19e-04  train loss 5.680  23,638 target tokens/s
+base: step 2,200  lr 5.44e-04  train loss 5.589  27,518 target tokens/s
+base: step 2,300  lr 5.68e-04  train loss 5.481  26,543 target tokens/s
+base: step 2,400  lr 5.93e-04  train loss 5.481  25,027 target tokens/s
+base: step 2,500  lr 6.18e-04  train loss 5.368  27,300 target tokens/s
+base: step 2,600  lr 6.42e-04  train loss 5.319  28,526 target tokens/s
+base: step 2,700  lr 6.67e-04  train loss 5.278  27,114 target tokens/s
+base: step 2,800  lr 6.92e-04  train loss 5.214  26,778 target tokens/s
+base: step 2,900  lr 7.16e-04  train loss 5.145  27,346 target tokens/s
+base: step 3,000  lr 7.41e-04  train loss 5.050  27,454 target tokens/s
+base: step 3,000  dev perplexity 65.54
+base: step 3,100  lr 7.66e-04  train loss 5.103  24,610 target tokens/s
+base: step 3,200  lr 7.91e-04  train loss 5.017  27,476 target tokens/s
+base: step 3,300  lr 8.15e-04  train loss 4.998  26,005 target tokens/s
+base: step 3,400  lr 8.40e-04  train loss 4.936  27,207 target tokens/s
+base: step 3,500  lr 8.65e-04  train loss 4.886  27,228 target tokens/s
+base: step 3,600  lr 8.89e-04  train loss 4.825  28,123 target tokens/s
+base: step 3,700  lr 9.14e-04  train loss 4.802  27,159 target tokens/s
+base: step 3,800  lr 9.39e-04  train loss 4.747  26,985 target tokens/s
+base: step 3,900  lr 9.64e-04  train loss 4.713  26,622 target tokens/s
+base: step 4,000  lr 9.88e-04  train loss 4.673  26,367 target tokens/s
+base: step 4,000  dev perplexity 37.93
+base: step 4,100  lr 9.76e-04  train loss 4.596  26,304 target tokens/s
+base: step 4,200  lr 9.64e-04  train loss 4.598  25,557 target tokens/s
+base: step 4,300  lr 9.53e-04  train loss 4.533  26,504 target tokens/s
+base: step 4,400  lr 9.42e-04  train loss 4.531  27,478 target tokens/s
+base: step 4,500  lr 9.32e-04  train loss 4.444  27,612 target tokens/s
+base: step 4,600  lr 9.22e-04  train loss 4.450  27,006 target tokens/s
+base: step 4,700  lr 9.12e-04  train loss 4.428  29,646 target tokens/s
+base: step 4,800  lr 9.02e-04  train loss 4.343  33,893 target tokens/s
+base: step 4,900  lr 8.93e-04  train loss 4.302  33,842 target tokens/s
+base: step 5,000  lr 8.84e-04  train loss 4.221  33,219 target tokens/s
+base: step 5,000  dev perplexity 23.83
+base: step 5,100  lr 8.75e-04  train loss 4.308  31,349 target tokens/s
+base: step 5,200  lr 8.67e-04  train loss 4.174  33,194 target tokens/s
+base: step 5,300  lr 8.59e-04  train loss 4.215  33,461 target tokens/s
+base: step 5,400  lr 8.51e-04  train loss 4.188  32,730 target tokens/s
+base: step 5,500  lr 8.43e-04  train loss 4.213  32,563 target tokens/s
+base: step 5,600  lr 8.35e-04  train loss 4.211  32,570 target tokens/s
+base: step 5,700  lr 8.28e-04  train loss 4.126  31,853 target tokens/s
+base: step 5,800  lr 8.21e-04  train loss 4.139  32,843 target tokens/s
+base: step 5,900  lr 8.14e-04  train loss 4.130  32,608 target tokens/s
+base: step 6,000  lr 8.07e-04  train loss 4.094  33,340 target tokens/s
+base: step 6,000  dev perplexity 18.95
+base: step 6,100  lr 8.00e-04  train loss 4.076  31,495 target tokens/s
+base: step 6,200  lr 7.94e-04  train loss 4.057  31,953 target tokens/s
+base: step 6,300  lr 7.87e-04  train loss 4.063  33,145 target tokens/s
+base: step 6,400  lr 7.81e-04  train loss 4.021  33,453 target tokens/s
+base: step 6,500  lr 7.75e-04  train loss 4.014  33,593 target tokens/s
+base: step 6,600  lr 7.69e-04  train loss 4.053  33,896 target tokens/s
+base: step 6,700  lr 7.64e-04  train loss 3.991  32,836 target tokens/s
+base: step 6,800  lr 7.58e-04  train loss 4.092  32,630 target tokens/s
+base: step 6,900  lr 7.52e-04  train loss 3.880  34,218 target tokens/s
+base: step 7,000  lr 7.47e-04  train loss 3.959  32,494 target tokens/s
+base: step 7,000  dev perplexity 16.66
+base: step 7,100  lr 7.42e-04  train loss 3.947  31,336 target tokens/s
+base: step 7,200  lr 7.37e-04  train loss 3.959  31,998 target tokens/s
+base: step 7,300  lr 7.32e-04  train loss 3.964  32,385 target tokens/s
+base: step 7,400  lr 7.27e-04  train loss 3.988  32,113 target tokens/s
+base: step 7,500  lr 7.22e-04  train loss 3.934  34,083 target tokens/s
+base: step 7,600  lr 7.17e-04  train loss 3.924  32,690 target tokens/s
+base: step 7,700  lr 7.12e-04  train loss 3.876  33,132 target tokens/s
+base: step 7,800  lr 7.08e-04  train loss 3.855  33,457 target tokens/s
+base: step 7,900  lr 7.03e-04  train loss 3.903  33,479 target tokens/s
+base: step 8,000  lr 6.99e-04  train loss 3.863  32,788 target tokens/s
+base: step 8,000  dev perplexity 14.57
+base: step 8,100  lr 6.94e-04  train loss 3.960  29,940 target tokens/s
+base: step 8,200  lr 6.90e-04  train loss 3.845  32,549 target tokens/s
+base: step 8,300  lr 6.86e-04  train loss 3.911  32,350 target tokens/s
+base: step 8,400  lr 6.82e-04  train loss 3.842  32,760 target tokens/s
+base: step 8,500  lr 6.78e-04  train loss 3.751  33,500 target tokens/s
+base: step 8,600  lr 6.74e-04  train loss 3.860  33,076 target tokens/s
+base: step 8,700  lr 6.70e-04  train loss 3.828  33,266 target tokens/s
+base: step 8,800  lr 6.66e-04  train loss 3.761  33,152 target tokens/s
+base: step 8,900  lr 6.62e-04  train loss 3.782  32,839 target tokens/s
+base: step 9,000  lr 6.59e-04  train loss 3.750  33,812 target tokens/s
+base: step 9,000  dev perplexity 13.35
+base: step 9,100  lr 6.55e-04  train loss 3.806  30,114 target tokens/s
+base: step 9,200  lr 6.52e-04  train loss 3.772  32,152 target tokens/s
+base: step 9,300  lr 6.48e-04  train loss 3.873  30,998 target tokens/s
+base: step 9,400  lr 6.45e-04  train loss 3.755  33,524 target tokens/s
+base: step 9,500  lr 6.41e-04  train loss 3.809  33,348 target tokens/s
+base: step 9,600  lr 6.38e-04  train loss 3.768  33,287 target tokens/s
+base: step 9,700  lr 6.35e-04  train loss 3.751  32,891 target tokens/s
+base: step 9,800  lr 6.31e-04  train loss 3.783  33,351 target tokens/s
+base: step 9,900  lr 6.28e-04  train loss 3.803  33,324 target tokens/s
+base: step 10,000  lr 6.25e-04  train loss 3.774  32,727 target tokens/s
+base: step 10,000  dev perplexity 12.80
+base: step 10,100  lr 6.22e-04  train loss 3.785  31,153 target tokens/s
+base: step 10,200  lr 6.19e-04  train loss 3.736  33,676 target tokens/s
+base: step 10,300  lr 6.16e-04  train loss 3.792  32,810 target tokens/s
+base: step 10,400  lr 6.13e-04  train loss 3.618  33,484 target tokens/s
+base: step 10,500  lr 6.10e-04  train loss 3.824  32,056 target tokens/s
+base: step 10,600  lr 6.07e-04  train loss 3.698  33,332 target tokens/s
+base: step 10,700  lr 6.04e-04  train loss 3.745  32,547 target tokens/s
+base: step 10,800  lr 6.01e-04  train loss 3.803  32,717 target tokens/s
+base: step 10,900  lr 5.99e-04  train loss 3.704  33,799 target tokens/s
+base: step 11,000  lr 5.96e-04  train loss 3.765  33,015 target tokens/s
+base: step 11,000  dev perplexity 12.19
+base: step 11,100  lr 5.93e-04  train loss 3.704  31,207 target tokens/s
+base: step 11,200  lr 5.91e-04  train loss 3.732  32,505 target tokens/s
+base: step 11,300  lr 5.88e-04  train loss 3.694  32,865 target tokens/s
+base: step 11,400  lr 5.85e-04  train loss 3.709  33,374 target tokens/s
+base: step 11,500  lr 5.83e-04  train loss 3.743  33,282 target tokens/s
+base: step 11,600  lr 5.80e-04  train loss 3.720  33,002 target tokens/s
+base: step 11,700  lr 5.78e-04  train loss 3.779  33,495 target tokens/s
+base: step 11,800  lr 5.75e-04  train loss 3.709  32,867 target tokens/s
+base: step 11,900  lr 5.73e-04  train loss 3.636  33,945 target tokens/s
+base: step 12,000  lr 5.71e-04  train loss 3.683  33,245 target tokens/s
+base: step 12,000  dev perplexity 11.58
+base: step 12,100  lr 5.68e-04  train loss 3.606  30,876 target tokens/s
+base: step 12,200  lr 5.66e-04  train loss 3.631  33,949 target tokens/s
+base: step 12,300  lr 5.64e-04  train loss 3.655  33,385 target tokens/s
+base: step 12,400  lr 5.61e-04  train loss 3.684  34,069 target tokens/s
+base: step 12,500  lr 5.59e-04  train loss 3.648  33,689 target tokens/s
+base: step 12,600  lr 5.57e-04  train loss 3.696  32,502 target tokens/s
+base: step 12,700  lr 5.55e-04  train loss 3.675  32,961 target tokens/s
+base: step 12,800  lr 5.52e-04  train loss 3.701  32,315 target tokens/s
+base: step 12,900  lr 5.50e-04  train loss 3.661  33,415 target tokens/s
+base: step 13,000  lr 5.48e-04  train loss 3.697  33,258 target tokens/s
+base: step 13,000  dev perplexity 11.31
+base: step 13,100  lr 5.46e-04  train loss 3.695  30,763 target tokens/s
+base: step 13,200  lr 5.44e-04  train loss 3.626  32,472 target tokens/s
+base: step 13,300  lr 5.42e-04  train loss 3.652  32,336 target tokens/s
+base: step 13,400  lr 5.40e-04  train loss 3.699  32,182 target tokens/s
+base: step 13,500  lr 5.38e-04  train loss 3.584  33,193 target tokens/s
+base: step 13,600  lr 5.36e-04  train loss 3.702  32,983 target tokens/s
+base: step 13,700  lr 5.34e-04  train loss 3.752  33,142 target tokens/s
+base: step 13,800  lr 5.32e-04  train loss 3.651  32,594 target tokens/s
+base: step 13,900  lr 5.30e-04  train loss 3.631  32,701 target tokens/s
+base: step 14,000  lr 5.28e-04  train loss 3.576  31,392 target tokens/s
+base: step 14,000  dev perplexity 10.89
+base: step 14,100  lr 5.26e-04  train loss 3.594  32,288 target tokens/s
+base: step 14,200  lr 5.24e-04  train loss 3.589  33,764 target tokens/s
+base: step 14,300  lr 5.23e-04  train loss 3.602  33,928 target tokens/s
+base: step 14,400  lr 5.21e-04  train loss 3.649  33,580 target tokens/s
+base: step 14,500  lr 5.19e-04  train loss 3.627  33,220 target tokens/s
+base: step 14,600  lr 5.17e-04  train loss 3.648  33,136 target tokens/s
+base: step 14,700  lr 5.15e-04  train loss 3.586  33,150 target tokens/s
+base: step 14,800  lr 5.14e-04  train loss 3.731  32,979 target tokens/s
+base: step 14,900  lr 5.12e-04  train loss 3.627  33,270 target tokens/s
+base: step 15,000  lr 5.10e-04  train loss 3.633  32,615 target tokens/s
+base: step 15,000  dev perplexity 10.62
+base: step 15,100  lr 5.09e-04  train loss 3.642  31,870 target tokens/s
+base: step 15,200  lr 5.07e-04  train loss 3.642  33,047 target tokens/s
+base: step 15,300  lr 5.05e-04  train loss 3.648  33,013 target tokens/s
+base: step 15,400  lr 5.04e-04  train loss 3.605  33,136 target tokens/s
+base: step 15,500  lr 5.02e-04  train loss 3.618  33,244 target tokens/s
+base: step 15,600  lr 5.00e-04  train loss 3.616  32,591 target tokens/s
+base: step 15,700  lr 4.99e-04  train loss 3.643  32,585 target tokens/s
+base: step 15,800  lr 4.97e-04  train loss 3.679  31,982 target tokens/s
+base: step 15,900  lr 4.96e-04  train loss 3.536  32,994 target tokens/s
+base: step 16,000  lr 4.94e-04  train loss 3.557  32,871 target tokens/s
+base: step 16,000  dev perplexity 10.45
+base: step 16,100  lr 4.93e-04  train loss 3.573  30,110 target tokens/s
+base: step 16,200  lr 4.91e-04  train loss 3.586  32,777 target tokens/s
+base: step 16,300  lr 4.90e-04  train loss 3.600  32,328 target tokens/s
+base: step 16,400  lr 4.88e-04  train loss 3.535  33,454 target tokens/s
+base: step 16,500  lr 4.87e-04  train loss 3.560  32,188 target tokens/s
+base: step 16,600  lr 4.85e-04  train loss 3.569  33,021 target tokens/s
+base: step 16,700  lr 4.84e-04  train loss 3.614  32,205 target tokens/s
+base: step 16,800  lr 4.82e-04  train loss 3.574  33,149 target tokens/s
+base: step 16,900  lr 4.81e-04  train loss 3.581  32,235 target tokens/s
+base: step 17,000  lr 4.79e-04  train loss 3.589  32,620 target tokens/s
+base: step 17,000  dev perplexity 10.22
+base: step 17,100  lr 4.78e-04  train loss 3.644  31,564 target tokens/s
+base: step 17,200  lr 4.77e-04  train loss 3.562  32,765 target tokens/s
+base: step 17,300  lr 4.75e-04  train loss 3.602  32,866 target tokens/s
+base: step 17,400  lr 4.74e-04  train loss 3.544  33,149 target tokens/s
+base: step 17,500  lr 4.72e-04  train loss 3.587  33,187 target tokens/s
+base: step 17,600  lr 4.71e-04  train loss 3.559  32,859 target tokens/s
+== resumed after the Claude Code session ended (Wed Dec  2 18:02:03 EST 2026)
+== training base
+base: resumed at step 17000
+base: 980,656 pairs, 9.6M parameters, 30,000 steps, device mps
+base: step 17,100  lr 4.78e-04  train loss 3.589  31,210 target tokens/s
+base: step 17,200  lr 4.77e-04  train loss 3.538  32,309 target tokens/s
+base: step 17,300  lr 4.75e-04  train loss 3.561  31,987 target tokens/s
+base: step 17,400  lr 4.74e-04  train loss 3.491  31,576 target tokens/s
+base: step 17,500  lr 4.72e-04  train loss 3.493  32,132 target tokens/s
+base: step 17,600  lr 4.71e-04  train loss 3.559  29,182 target tokens/s
+base: step 17,700  lr 4.70e-04  train loss 3.631  28,303 target tokens/s
+base: step 17,800  lr 4.68e-04  train loss 3.611  27,798 target tokens/s
+base: step 17,900  lr 4.67e-04  train loss 3.534  29,247 target tokens/s
+base: step 18,000  lr 4.66e-04  train loss 3.538  28,803 target tokens/s
+base: step 18,000  dev perplexity 10.00
+base: step 18,100  lr 4.65e-04  train loss 3.583  27,356 target tokens/s
+base: step 18,200  lr 4.63e-04  train loss 3.563  28,798 target tokens/s
+base: step 18,300  lr 4.62e-04  train loss 3.595  28,971 target tokens/s
+base: step 18,400  lr 4.61e-04  train loss 3.638  26,851 target tokens/s
+base: step 18,500  lr 4.60e-04  train loss 3.576  27,482 target tokens/s
+base: step 18,600  lr 4.58e-04  train loss 3.572  28,103 target tokens/s
+base: step 18,700  lr 4.57e-04  train loss 3.560  26,750 target tokens/s
+base: step 18,800  lr 4.56e-04  train loss 3.513  25,433 target tokens/s
+base: step 18,900  lr 4.55e-04  train loss 3.487  26,973 target tokens/s
+base: step 19,000  lr 4.53e-04  train loss 3.473  26,340 target tokens/s
+base: step 19,000  dev perplexity 9.91
+base: step 19,100  lr 4.52e-04  train loss 3.583  24,667 target tokens/s
+base: step 19,200  lr 4.51e-04  train loss 3.547  25,614 target tokens/s
+base: step 19,300  lr 4.50e-04  train loss 3.542  25,227 target tokens/s
+base: step 19,400  lr 4.49e-04  train loss 3.594  25,205 target tokens/s
+base: step 19,500  lr 4.48e-04  train loss 3.546  25,095 target tokens/s
+base: step 19,600  lr 4.46e-04  train loss 3.586  25,264 target tokens/s
+base: step 19,700  lr 4.45e-04  train loss 3.528  26,871 target tokens/s
+base: step 19,800  lr 4.44e-04  train loss 3.510  27,213 target tokens/s
+base: step 19,900  lr 4.43e-04  train loss 3.522  26,527 target tokens/s
+base: step 20,000  lr 4.42e-04  train loss 3.622  26,305 target tokens/s
+base: step 20,000  dev perplexity 9.68
+base: step 20,100  lr 4.41e-04  train loss 3.532  26,219 target tokens/s
+base: step 20,200  lr 4.40e-04  train loss 3.528  26,823 target tokens/s
+base: step 20,300  lr 4.39e-04  train loss 3.515  27,361 target tokens/s
+base: step 20,400  lr 4.38e-04  train loss 3.491  28,468 target tokens/s
+base: step 20,500  lr 4.37e-04  train loss 3.491  26,139 target tokens/s
+base: step 20,600  lr 4.35e-04  train loss 3.561  26,868 target tokens/s
+base: step 20,700  lr 4.34e-04  train loss 3.589  26,029 target tokens/s
+base: step 20,800  lr 4.33e-04  train loss 3.518  27,768 target tokens/s
+base: step 20,900  lr 4.32e-04  train loss 3.575  25,038 target tokens/s
+base: step 21,000  lr 4.31e-04  train loss 3.505  27,481 target tokens/s
+base: step 21,000  dev perplexity 9.57
+base: step 21,100  lr 4.30e-04  train loss 3.576  25,190 target tokens/s
+base: step 21,200  lr 4.29e-04  train loss 3.570  26,747 target tokens/s
+base: step 21,300  lr 4.28e-04  train loss 3.565  27,452 target tokens/s
+base: step 21,400  lr 4.27e-04  train loss 3.516  28,021 target tokens/s
+base: step 21,500  lr 4.26e-04  train loss 3.531  28,394 target tokens/s
+base: step 21,600  lr 4.25e-04  train loss 3.569  26,194 target tokens/s
+base: step 21,700  lr 4.24e-04  train loss 3.435  28,846 target tokens/s
+base: step 21,800  lr 4.23e-04  train loss 3.474  31,916 target tokens/s
+base: step 21,900  lr 4.22e-04  train loss 3.456  31,356 target tokens/s
+base: step 22,000  lr 4.21e-04  train loss 3.548  31,438 target tokens/s
+base: step 22,000  dev perplexity 9.40
+base: step 22,100  lr 4.20e-04  train loss 3.464  30,586 target tokens/s
+base: step 22,200  lr 4.19e-04  train loss 3.519  31,298 target tokens/s
+base: step 22,300  lr 4.19e-04  train loss 3.566  31,102 target tokens/s
+base: step 22,400  lr 4.18e-04  train loss 3.474  31,918 target tokens/s
+base: step 22,500  lr 4.17e-04  train loss 3.494  32,042 target tokens/s
+base: step 22,600  lr 4.16e-04  train loss 3.528  32,238 target tokens/s
+base: step 22,700  lr 4.15e-04  train loss 3.481  31,327 target tokens/s
+base: step 22,800  lr 4.14e-04  train loss 3.440  31,793 target tokens/s
+base: step 22,900  lr 4.13e-04  train loss 3.561  31,754 target tokens/s
+base: step 23,000  lr 4.12e-04  train loss 3.488  31,342 target tokens/s
+base: step 23,000  dev perplexity 9.45
+base: step 23,100  lr 4.11e-04  train loss 3.549  30,066 target tokens/s
+base: step 23,200  lr 4.10e-04  train loss 3.520  31,363 target tokens/s
+base: step 23,300  lr 4.09e-04  train loss 3.440  31,827 target tokens/s
+base: step 23,400  lr 4.09e-04  train loss 3.491  31,208 target tokens/s
+base: step 23,500  lr 4.08e-04  train loss 3.521  32,030 target tokens/s
+base: step 23,600  lr 4.07e-04  train loss 3.504  32,509 target tokens/s
+base: step 23,700  lr 4.06e-04  train loss 3.520  31,590 target tokens/s
+base: step 23,800  lr 4.05e-04  train loss 3.539  31,037 target tokens/s
+base: step 23,900  lr 4.04e-04  train loss 3.486  31,523 target tokens/s
+base: step 24,000  lr 4.03e-04  train loss 3.445  31,819 target tokens/s
+base: step 24,000  dev perplexity 9.18
+base: step 24,100  lr 4.03e-04  train loss 3.480  30,317 target tokens/s
+base: step 24,200  lr 4.02e-04  train loss 3.487  31,644 target tokens/s
+base: step 24,300  lr 4.01e-04  train loss 3.470  31,572 target tokens/s
+base: step 24,400  lr 4.00e-04  train loss 3.544  31,640 target tokens/s
+base: step 24,500  lr 3.99e-04  train loss 3.530  31,822 target tokens/s
+base: step 24,600  lr 3.98e-04  train loss 3.497  31,528 target tokens/s
+base: step 24,700  lr 3.98e-04  train loss 3.559  30,613 target tokens/s
+base: step 24,800  lr 3.97e-04  train loss 3.497  31,464 target tokens/s
+base: step 24,900  lr 3.96e-04  train loss 3.497  31,819 target tokens/s
+base: step 25,000  lr 3.95e-04  train loss 3.510  31,375 target tokens/s
+base: step 25,000  dev perplexity 9.21
+base: step 25,100  lr 3.94e-04  train loss 3.458  21,307 target tokens/s
+base: step 25,200  lr 3.94e-04  train loss 3.510  20,067 target tokens/s
+base: step 25,300  lr 3.93e-04  train loss 3.505  19,482 target tokens/s
+base: step 25,400  lr 3.92e-04  train loss 3.458  21,695 target tokens/s
+base: step 25,500  lr 3.91e-04  train loss 3.482  18,899 target tokens/s
+base: step 25,600  lr 3.91e-04  train loss 3.461  21,328 target tokens/s
+base: step 25,700  lr 3.90e-04  train loss 3.496  18,963 target tokens/s
+base: step 25,800  lr 3.89e-04  train loss 3.430  20,895 target tokens/s
+base: step 25,900  lr 3.88e-04  train loss 3.465  17,568 target tokens/s
+base: step 26,000  lr 3.88e-04  train loss 3.512  21,753 target tokens/s
+base: step 26,000  dev perplexity 9.06
+base: step 26,100  lr 3.87e-04  train loss 3.568  19,713 target tokens/s
+base: step 26,200  lr 3.86e-04  train loss 3.516  22,094 target tokens/s
+base: step 26,300  lr 3.85e-04  train loss 3.499  20,610 target tokens/s
+base: step 26,400  lr 3.85e-04  train loss 3.488  22,306 target tokens/s
+base: step 26,500  lr 3.84e-04  train loss 3.418  21,299 target tokens/s
+base: step 26,600  lr 3.83e-04  train loss 3.452  22,406 target tokens/s
+base: step 26,700  lr 3.82e-04  train loss 3.390  21,638 target tokens/s
+base: step 26,800  lr 3.82e-04  train loss 3.451  21,755 target tokens/s
+base: step 26,900  lr 3.81e-04  train loss 3.405  21,548 target tokens/s
+base: step 27,000  lr 3.80e-04  train loss 3.474  20,952 target tokens/s
+base: step 27,000  dev perplexity 8.94
+base: step 27,100  lr 3.80e-04  train loss 3.463  19,605 target tokens/s
+base: step 27,200  lr 3.79e-04  train loss 3.504  20,893 target tokens/s
+base: step 27,300  lr 3.78e-04  train loss 3.487  20,773 target tokens/s
+base: step 27,400  lr 3.78e-04  train loss 3.439  21,869 target tokens/s
+base: step 27,500  lr 3.77e-04  train loss 3.465  21,643 target tokens/s
+base: step 27,600  lr 3.76e-04  train loss 3.524  21,375 target tokens/s
+base: step 27,700  lr 3.76e-04  train loss 3.438  20,834 target tokens/s
+base: step 27,800  lr 3.75e-04  train loss 3.472  21,364 target tokens/s
+base: step 27,900  lr 3.74e-04  train loss 3.435  21,231 target tokens/s
+base: step 28,000  lr 3.74e-04  train loss 3.457  20,962 target tokens/s
+base: step 28,000  dev perplexity 8.91
+base: step 28,100  lr 3.73e-04  train loss 3.490  20,894 target tokens/s
+base: step 28,200  lr 3.72e-04  train loss 3.507  21,010 target tokens/s
+base: step 28,300  lr 3.72e-04  train loss 3.507  21,569 target tokens/s
+base: step 28,400  lr 3.71e-04  train loss 3.499  21,221 target tokens/s
+base: step 28,500  lr 3.70e-04  train loss 3.444  21,284 target tokens/s
+base: step 28,600  lr 3.70e-04  train loss 3.443  21,065 target tokens/s
+base: step 28,700  lr 3.69e-04  train loss 3.365  21,939 target tokens/s
+base: step 28,800  lr 3.68e-04  train loss 3.427  21,506 target tokens/s
+base: step 28,900  lr 3.68e-04  train loss 3.428  20,702 target tokens/s
+base: step 29,000  lr 3.67e-04  train loss 3.498  20,987 target tokens/s
+base: step 29,000  dev perplexity 8.92
+base: step 29,100  lr 3.66e-04  train loss 3.495  20,379 target tokens/s
+base: step 29,200  lr 3.66e-04  train loss 3.475  20,796 target tokens/s
+base: step 29,300  lr 3.65e-04  train loss 3.439  21,487 target tokens/s
+base: step 29,400  lr 3.65e-04  train loss 3.481  21,236 target tokens/s
+base: step 29,500  lr 3.64e-04  train loss 3.513  21,348 target tokens/s
+base: step 29,600  lr 3.63e-04  train loss 3.532  21,223 target tokens/s
+base: step 29,700  lr 3.63e-04  train loss 3.433  21,645 target tokens/s
+base: step 29,800  lr 3.62e-04  train loss 3.433  21,734 target tokens/s
+base: step 29,900  lr 3.61e-04  train loss 3.439  21,704 target tokens/s
+base: step 30,000  lr 3.61e-04  train loss 3.405  21,370 target tokens/s
+base: step 30,000  dev perplexity 8.70
+== evaluating base
+That's 100 lines that end in a tokenized period ('.')
+It looks like you forgot to detokenize your test data, which may hurt your score.
+If you insist your data is detokenized, or don't care, you can suppress this message with the `force` parameter.
+That's 100 lines that end in a tokenized period ('.')
+It looks like you forgot to detokenize your test data, which may hurt your score.
+If you insist your data is detokenized, or don't care, you can suppress this message with the `force` parameter.
+Vaswani et al. (2017) replication report (mac preset)
+
+Table 2: BLEU on newstest2014 (English->German; ours use averaged checkpoints)
+Model                          EN-DE   EN-FR      Cost (FLOPs)   Ours EN-DE (tokenized / sacreBLEU)
+ByteNet                        23.75                             n/a: another system
+Deep-Att + PosUnk                       39.2    1.0e20 (En-Fr)   n/a: another system
+GNMT + RL                       24.6   39.92   2.3e19 / 1.4e20   n/a: another system
+ConvS2S                        25.16   40.46   9.6e18 / 1.5e20   n/a: another system
+MoE                            26.03   40.56   2.0e19 / 1.2e20   n/a: another system
+Deep-Att + PosUnk Ensemble              40.4    8.0e20 (En-Fr)   n/a: another system
+GNMT + RL Ensemble             26.30   41.16   1.8e20 / 1.1e21   n/a: another system
+ConvS2S Ensemble               26.36   41.29   7.7e19 / 1.2e21   n/a: another system
+Transformer (base)              27.3    38.1            3.3e18   18.48 / 18.17
+Transformer (big)               28.4    41.8            2.3e19   not run yet
+
+Table 3: variations, on newstest2013 (dev), no checkpoint averaging
+Row        Paper PPL   BLEU  Params   Ours PPL   BLEU  Params
+base            4.92   25.8     65M       8.70   18.5     10M
+A-h1            5.29   24.9       —          —      —       —
+A-h4            5.00   25.5       —          —      —       —
+A-h16           4.91   25.8       —          —      —       —
+A-h32           5.01   25.4       —          —      —       —
+B-dk16          5.16   25.1     58M          —      —       —
+B-dk32          5.01   25.4     60M          —      —       —
+C-N2            6.11   23.7     36M          —      —       —
+C-N4            5.19   25.3     50M          —      —       —
+C-N8            4.88   25.5     80M          —      —       —
+C-d256          5.75   24.5     28M          —      —       —
+C-d1024         4.66   26.0    168M          —      —       —
+C-ff1024        5.12   25.4     53M          —      —       —
+C-ff4096        4.75   26.2     90M          —      —       —
+D-drop0         5.77   24.6       —          —      —       —
+D-drop2         4.95   25.5       —          —      —       —
+D-ls0           4.67   25.3       —          —      —       —
+D-ls2           5.47   25.7       —          —      —       —
+E-learned       4.92   25.7       —          —      —       —
+big             4.33   26.4    213M          —      —       —
+
+Not reproduced: English-French (36M pairs, 32k word-pieces; same code with a different dataset) and English constituency parsing (Table 4: Penn Treebank WSJ is licensed by the LDC).
+Note: the mac preset shrinks model, data and steps; compare directions, not exact numbers.

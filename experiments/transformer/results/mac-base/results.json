@@ -1,0 +1,31 @@
+{
+  "base": {
+    "params": 9.6256,
+    "dev_ppl": 8.695354370586506,
+    "dev_bleu": 18.4881540578894,
+    "test_bleu": 18.478853576357334,
+    "test_sacrebleu": 18.169881839082425,
+    "samples": [
+      {
+        "ref": "Gutach : Noch mehr Sicherheit f\u00fcr Fu\u00dfg\u00e4nger",
+        "out": "Gutach : Verringerung der Sicherheit f\u00fcr Fu\u00dfg\u00e4nger"
+      },
+      {
+        "ref": "Sie stehen keine 100 Meter voneinander entfernt : Am Dienstag ist in Gutach die neue B 33-Fu\u00dfg\u00e4ngerampel am Dorfparkplatz in Betrieb genommen worden - in Sichtweite der \u00e4lteren Rathausampel .",
+        "out": "Sie sind nicht einmal 100 Meter apart : Am Dienstag wurde die neue B 33 Fu\u00dfg\u00e4ngerleuchte im Dorfparkplatz in Gutach in Betrieb - unter Blick auf die bestehende Town Hall Verkehrsleuchten ."
+      },
+      {
+        "ref": "Zwei Anlagen so nah beieinander : Absicht oder Schildb\u00fcrgerstreich ?",
+        "out": "Zwei Lichts\u00e4tze so nah wie in einer anderen : intentional oder nur ein silberer Fehler ?"
+      },
+      {
+        "ref": "Diese Frage hat Gutachs B\u00fcrgermeister gestern klar beantwortet .",
+        "out": "Gestern gab Gutacht ' s Mayor eine klare Antwort auf diese Frage ."
+      },
+      {
+        "ref": "\" Die Rathausampel ist damals installiert worden , weil diese den Schulweg sichert \" , erl\u00e4uterte Eckert gestern .",
+        "out": "\" Zu der Zeit wurden die Town Hall Ampel installiert , weil dies eine Schulroute war , die gestern erkl\u00e4rt Eckert ."
+      }
+    ]
+  }
+}

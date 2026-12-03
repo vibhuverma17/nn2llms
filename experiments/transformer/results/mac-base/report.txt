@@ -1,0 +1,40 @@
+Vaswani et al. (2017) replication report (mac preset)
+
+Table 2: BLEU on newstest2014 (English->German; ours use averaged checkpoints)
+Model                          EN-DE   EN-FR      Cost (FLOPs)   Ours EN-DE (tokenized / sacreBLEU)
+ByteNet                        23.75                             n/a: another system
+Deep-Att + PosUnk                       39.2    1.0e20 (En-Fr)   n/a: another system
+GNMT + RL                       24.6   39.92   2.3e19 / 1.4e20   n/a: another system
+ConvS2S                        25.16   40.46   9.6e18 / 1.5e20   n/a: another system
+MoE                            26.03   40.56   2.0e19 / 1.2e20   n/a: another system
+Deep-Att + PosUnk Ensemble              40.4    8.0e20 (En-Fr)   n/a: another system
+GNMT + RL Ensemble             26.30   41.16   1.8e20 / 1.1e21   n/a: another system
+ConvS2S Ensemble               26.36   41.29   7.7e19 / 1.2e21   n/a: another system
+Transformer (base)              27.3    38.1            3.3e18   18.48 / 18.17
+Transformer (big)               28.4    41.8            2.3e19   not run yet
+
+Table 3: variations, on newstest2013 (dev), no checkpoint averaging
+Row        Paper PPL   BLEU  Params   Ours PPL   BLEU  Params
+base            4.92   25.8     65M       8.70   18.5     10M
+A-h1            5.29   24.9       —          —      —       —
+A-h4            5.00   25.5       —          —      —       —
+A-h16           4.91   25.8       —          —      —       —
+A-h32           5.01   25.4       —          —      —       —
+B-dk16          5.16   25.1     58M          —      —       —
+B-dk32          5.01   25.4     60M          —      —       —
+C-N2            6.11   23.7     36M          —      —       —
+C-N4            5.19   25.3     50M          —      —       —
+C-N8            4.88   25.5     80M          —      —       —
+C-d256          5.75   24.5     28M          —      —       —
+C-d1024         4.66   26.0    168M          —      —       —
+C-ff1024        5.12   25.4     53M          —      —       —
+C-ff4096        4.75   26.2     90M          —      —       —
+D-drop0         5.77   24.6       —          —      —       —
+D-drop2         4.95   25.5       —          —      —       —
+D-ls0           4.67   25.3       —          —      —       —
+D-ls2           5.47   25.7       —          —      —       —
+E-learned       4.92   25.7       —          —      —       —
+big             4.33   26.4    213M          —      —       —
+
+Not reproduced: English-French (36M pairs, 32k word-pieces; same code with a different dataset) and English constituency parsing (Table 4: Penn Treebank WSJ is licensed by the LDC).
+Note: the mac preset shrinks model, data and steps; compare directions, not exact numbers.
