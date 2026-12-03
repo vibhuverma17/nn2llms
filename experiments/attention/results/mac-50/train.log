@@ -1,0 +1,192 @@
+== started Wed Dec  2 23:46:01 EST 2026
+== training rnnencdec-50
+  shard 00: tokenizing
+  shard 14: tokenizing
+  shard 29: tokenizing
+rnnencdec-50: 1,000,000 training pairs, 16.9M parameters, device mps, budget 6 h
+rnnencdec-50: update 2,000  0.06 h  train NLL 5.553  valid NLL 5.641
+rnnencdec-50: update 4,000  0.13 h  train NLL 5.102  valid NLL 5.284
+rnnencdec-50: update 6,000  0.19 h  train NLL 4.825  valid NLL 5.058
+rnnencdec-50: update 8,000  0.25 h  train NLL 4.594  valid NLL 4.889
+rnnencdec-50: update 10,000  0.31 h  train NLL 4.441  valid NLL 4.785
+rnnencdec-50: update 12,000  0.38 h  train NLL 4.312  valid NLL 4.674
+rnnencdec-50: update 14,000  0.44 h  train NLL 4.192  valid NLL 4.594
+rnnencdec-50: update 16,000  0.50 h  train NLL 4.079  valid NLL 4.509
+rnnencdec-50: update 18,000  0.56 h  train NLL 3.985  valid NLL 4.494
+rnnencdec-50: update 20,000  0.63 h  train NLL 3.904  valid NLL 4.403
+rnnencdec-50: update 22,000  0.69 h  train NLL 3.830  valid NLL 4.293
+rnnencdec-50: update 24,000  0.75 h  train NLL 3.753  valid NLL 4.260
+rnnencdec-50: update 26,000  0.82 h  train NLL 3.691  valid NLL 4.215
+rnnencdec-50: update 28,000  0.88 h  train NLL 3.620  valid NLL 4.230
+rnnencdec-50: update 30,000  0.94 h  train NLL 3.549  valid NLL 4.203
+rnnencdec-50: update 32,000  1.00 h  train NLL 3.505  valid NLL 4.084
+rnnencdec-50: update 34,000  1.07 h  train NLL 3.447  valid NLL 4.066
+rnnencdec-50: update 36,000  1.13 h  train NLL 3.403  valid NLL 4.004
+rnnencdec-50: update 38,000  1.19 h  train NLL 3.372  valid NLL 3.892
+rnnencdec-50: update 40,000  1.26 h  train NLL 3.305  valid NLL 3.911
+rnnencdec-50: update 42,000  1.32 h  train NLL 3.274  valid NLL 3.810
+rnnencdec-50: update 44,000  1.38 h  train NLL 3.238  valid NLL 3.777
+rnnencdec-50: update 46,000  1.44 h  train NLL 3.185  valid NLL 3.759
+rnnencdec-50: update 48,000  1.51 h  train NLL 3.156  valid NLL 3.736
+rnnencdec-50: update 50,000  1.57 h  train NLL 3.129  valid NLL 3.804
+rnnencdec-50: update 52,000  1.63 h  train NLL 3.082  valid NLL 3.647
+rnnencdec-50: update 54,000  1.69 h  train NLL 3.065  valid NLL 3.727
+rnnencdec-50: update 56,000  1.75 h  train NLL 3.018  valid NLL 3.666
+rnnencdec-50: update 58,000  1.81 h  train NLL 2.999  valid NLL 3.593
+rnnencdec-50: update 60,000  1.88 h  train NLL 2.978  valid NLL 3.582
+rnnencdec-50: update 62,000  1.94 h  train NLL 2.947  valid NLL 3.585
+rnnencdec-50: update 64,000  2.00 h  train NLL 2.921  valid NLL 3.637
+rnnencdec-50: update 66,000  2.06 h  train NLL 2.903  valid NLL 3.519
+rnnencdec-50: update 68,000  2.12 h  train NLL 2.876  valid NLL 3.582
+rnnencdec-50: update 70,000  2.18 h  train NLL 2.860  valid NLL 3.554
+rnnencdec-50: update 72,000  2.24 h  train NLL 2.833  valid NLL 3.597
+rnnencdec-50: update 74,000  2.30 h  train NLL 2.809  valid NLL 3.477
+rnnencdec-50: update 76,000  2.36 h  train NLL 2.798  valid NLL 3.376
+rnnencdec-50: update 78,000  2.42 h  train NLL 2.776  valid NLL 3.442
+rnnencdec-50: update 80,000  2.49 h  train NLL 2.740  valid NLL 3.427
+rnnencdec-50: update 82,000  2.55 h  train NLL 2.741  valid NLL 3.530
+rnnencdec-50: update 84,000  2.61 h  train NLL 2.709  valid NLL 3.479
+rnnencdec-50: update 86,000  2.67 h  train NLL 2.701  valid NLL 3.444
+rnnencdec-50: update 88,000  2.73 h  train NLL 2.691  valid NLL 3.517
+rnnencdec-50: update 90,000  2.79 h  train NLL 2.660  valid NLL 3.328
+rnnencdec-50: update 92,000  2.85 h  train NLL 2.655  valid NLL 3.266
+rnnencdec-50: update 94,000  2.91 h  train NLL 2.647  valid NLL 3.232
+rnnencdec-50: update 96,000  2.97 h  train NLL 2.616  valid NLL 3.234
+rnnencdec-50: update 98,000  3.03 h  train NLL 2.610  valid NLL 3.282
+rnnencdec-50: update 100,000  3.10 h  train NLL 2.601  valid NLL 3.386
+rnnencdec-50: update 102,000  3.16 h  train NLL 2.575  valid NLL 3.223
+rnnencdec-50: update 104,000  3.22 h  train NLL 2.574  valid NLL 3.217
+rnnencdec-50: update 106,000  3.28 h  train NLL 2.546  valid NLL 3.197
+rnnencdec-50: update 108,000  3.34 h  train NLL 2.540  valid NLL 3.285
+rnnencdec-50: update 110,000  3.40 h  train NLL 2.540  valid NLL 3.198
+rnnencdec-50: update 112,000  3.46 h  train NLL 2.528  valid NLL 3.207
+rnnencdec-50: update 114,000  3.52 h  train NLL 2.512  valid NLL 3.302
+rnnencdec-50: update 116,000  3.58 h  train NLL 2.507  valid NLL 3.328
+rnnencdec-50: update 118,000  3.64 h  train NLL 2.492  valid NLL 3.180
+rnnencdec-50: update 120,000  3.70 h  train NLL 2.483  valid NLL 3.174
+rnnencdec-50: update 122,000  3.76 h  train NLL 2.469  valid NLL 3.134
+rnnencdec-50: update 124,000  3.83 h  train NLL 2.459  valid NLL 3.192
+rnnencdec-50: update 126,000  3.89 h  train NLL 2.456  valid NLL 3.188
+rnnencdec-50: update 128,000  3.95 h  train NLL 2.449  valid NLL 3.170
+rnnencdec-50: update 130,000  4.01 h  train NLL 2.421  valid NLL 3.174
+rnnencdec-50: update 132,000  4.07 h  train NLL 2.431  valid NLL 3.304
+rnnencdec-50: update 134,000  4.13 h  train NLL 2.410  valid NLL 3.247
+rnnencdec-50: update 136,000  4.19 h  train NLL 2.408  valid NLL 3.107
+rnnencdec-50: update 138,000  4.25 h  train NLL 2.408  valid NLL 3.254
+rnnencdec-50: update 140,000  4.31 h  train NLL 2.388  valid NLL 3.077
+rnnencdec-50: update 142,000  4.37 h  train NLL 2.386  valid NLL 3.118
+rnnencdec-50: update 144,000  4.43 h  train NLL 2.383  valid NLL 3.039
+rnnencdec-50: update 146,000  4.50 h  train NLL 2.363  valid NLL 3.046
+rnnencdec-50: update 148,000  4.56 h  train NLL 2.364  valid NLL 3.191
+rnnencdec-50: update 150,000  4.62 h  train NLL 2.359  valid NLL 3.217
+rnnencdec-50: update 152,000  4.68 h  train NLL 2.338  valid NLL 3.061
+rnnencdec-50: update 154,000  4.74 h  train NLL 2.345  valid NLL 3.196
+rnnencdec-50: update 156,000  4.80 h  train NLL 2.322  valid NLL 3.053
+rnnencdec-50: update 158,000  4.86 h  train NLL 2.318  valid NLL 3.182
+rnnencdec-50: update 160,000  4.92 h  train NLL 2.327  valid NLL 3.039
+rnnencdec-50: update 162,000  4.98 h  train NLL 2.320  valid NLL 3.038
+rnnencdec-50: update 164,000  5.04 h  train NLL 2.304  valid NLL 3.120
+rnnencdec-50: update 166,000  5.11 h  train NLL 2.311  valid NLL 3.054
+rnnencdec-50: update 168,000  5.17 h  train NLL 2.293  valid NLL 3.068
+rnnencdec-50: update 170,000  5.23 h  train NLL 2.295  valid NLL 3.137
+rnnencdec-50: update 172,000  5.29 h  train NLL 2.280  valid NLL 3.146
+rnnencdec-50: update 174,000  5.35 h  train NLL 2.276  valid NLL 3.209
+rnnencdec-50: update 176,000  5.41 h  train NLL 2.277  valid NLL 3.139
+rnnencdec-50: update 178,000  5.47 h  train NLL 2.276  valid NLL 3.193
+rnnencdec-50: update 180,000  5.53 h  train NLL 2.249  valid NLL 3.177
+rnnencdec-50: update 182,000  5.59 h  train NLL 2.264  valid NLL 3.180
+rnnencdec-50: update 184,000  5.65 h  train NLL 2.241  valid NLL 3.007
+rnnencdec-50: update 186,000  5.72 h  train NLL 2.247  valid NLL 3.085
+rnnencdec-50: update 188,000  5.78 h  train NLL 2.248  valid NLL 3.136
+rnnencdec-50: update 190,000  5.84 h  train NLL 2.232  valid NLL 3.166
+rnnencdec-50: update 192,000  5.90 h  train NLL 2.232  valid NLL 2.971
+rnnencdec-50: update 194,000  5.96 h  train NLL 2.231  valid NLL 2.972
+rnnencdec-50: update 196,000  6.02 h  train NLL 2.218  valid NLL 2.967
+== evaluating rnnencdec-50
+== training rnnsearch-50
+rnnsearch-50: 1,000,000 training pairs, 17.7M parameters, device mps, budget 6 h
+rnnsearch-50: update 2,000  0.09 h  train NLL 5.513  valid NLL 5.619
+rnnsearch-50: update 4,000  0.18 h  train NLL 4.962  valid NLL 5.205
+rnnsearch-50: update 6,000  0.27 h  train NLL 4.613  valid NLL 4.910
+rnnsearch-50: update 8,000  0.36 h  train NLL 4.337  valid NLL 4.671
+rnnsearch-50: update 10,000  0.45 h  train NLL 4.122  valid NLL 4.429
+rnnsearch-50: update 12,000  0.54 h  train NLL 3.921  valid NLL 4.282
+rnnsearch-50: update 14,000  0.63 h  train NLL 3.707  valid NLL 4.207
+rnnsearch-50: update 16,000  0.72 h  train NLL 3.505  valid NLL 3.953
+rnnsearch-50: update 18,000  0.81 h  train NLL 3.329  valid NLL 3.756
+rnnsearch-50: update 20,000  0.90 h  train NLL 3.173  valid NLL 3.730
+rnnsearch-50: update 22,000  0.98 h  train NLL 3.046  valid NLL 3.668
+rnnsearch-50: update 24,000  1.07 h  train NLL 2.937  valid NLL 3.337
+rnnsearch-50: update 26,000  1.16 h  train NLL 2.848  valid NLL 3.287
+rnnsearch-50: update 28,000  1.25 h  train NLL 2.766  valid NLL 3.204
+rnnsearch-50: update 30,000  1.34 h  train NLL 2.676  valid NLL 3.081
+rnnsearch-50: update 32,000  1.43 h  train NLL 2.640  valid NLL 3.103
+rnnsearch-50: update 34,000  1.52 h  train NLL 2.569  valid NLL 3.033
+rnnsearch-50: update 36,000  1.61 h  train NLL 2.531  valid NLL 3.099
+rnnsearch-50: update 38,000  1.70 h  train NLL 2.493  valid NLL 3.043
+rnnsearch-50: update 40,000  1.79 h  train NLL 2.432  valid NLL 2.986
+rnnsearch-50: update 42,000  1.88 h  train NLL 2.409  valid NLL 2.852
+rnnsearch-50: update 44,000  1.97 h  train NLL 2.378  valid NLL 2.833
+rnnsearch-50: update 46,000  2.06 h  train NLL 2.336  valid NLL 2.789
+rnnsearch-50: update 48,000  2.15 h  train NLL 2.322  valid NLL 2.802
+rnnsearch-50: update 50,000  2.24 h  train NLL 2.298  valid NLL 2.896
+rnnsearch-50: update 52,000  2.33 h  train NLL 2.256  valid NLL 2.734
+rnnsearch-50: update 54,000  2.42 h  train NLL 2.257  valid NLL 2.721
+rnnsearch-50: update 56,000  2.51 h  train NLL 2.212  valid NLL 2.726
+rnnsearch-50: update 58,000  2.60 h  train NLL 2.197  valid NLL 2.719
+rnnsearch-50: update 60,000  2.69 h  train NLL 2.191  valid NLL 2.800
+rnnsearch-50: update 62,000  2.78 h  train NLL 2.178  valid NLL 2.655
+rnnsearch-50: update 64,000  2.87 h  train NLL 2.144  valid NLL 2.735
+rnnsearch-50: update 66,000  2.96 h  train NLL 2.142  valid NLL 2.679
+rnnsearch-50: update 68,000  3.04 h  train NLL 2.122  valid NLL 2.702
+rnnsearch-50: update 70,000  3.13 h  train NLL 2.105  valid NLL 2.674
+rnnsearch-50: update 72,000  3.22 h  train NLL 2.090  valid NLL 2.623
+rnnsearch-50: update 74,000  3.31 h  train NLL 2.072  valid NLL 2.592
+rnnsearch-50: update 76,000  3.40 h  train NLL 2.069  valid NLL 2.584
+rnnsearch-50: update 78,000  3.49 h  train NLL 2.062  valid NLL 2.598
+rnnsearch-50: update 80,000  3.58 h  train NLL 2.025  valid NLL 2.695
+rnnsearch-50: update 82,000  3.67 h  train NLL 2.035  valid NLL 2.535
+rnnsearch-50: update 84,000  3.76 h  train NLL 2.016  valid NLL 2.545
+rnnsearch-50: update 86,000  3.85 h  train NLL 2.015  valid NLL 2.590
+rnnsearch-50: update 88,000  3.94 h  train NLL 2.006  valid NLL 2.578
+rnnsearch-50: update 90,000  4.03 h  train NLL 1.979  valid NLL 2.520
+rnnsearch-50: update 92,000  4.12 h  train NLL 1.982  valid NLL 2.526
+rnnsearch-50: update 94,000  4.21 h  train NLL 1.975  valid NLL 2.510
+rnnsearch-50: update 96,000  4.30 h  train NLL 1.961  valid NLL 2.499
+rnnsearch-50: update 98,000  4.39 h  train NLL 1.959  valid NLL 2.528
+rnnsearch-50: update 100,000  4.48 h  train NLL 1.953  valid NLL 2.529
+rnnsearch-50: update 102,000  4.57 h  train NLL 1.928  valid NLL 2.517
+rnnsearch-50: update 104,000  4.66 h  train NLL 1.944  valid NLL 2.512
+rnnsearch-50: update 106,000  4.75 h  train NLL 1.911  valid NLL 2.531
+rnnsearch-50: update 108,000  4.84 h  train NLL 1.908  valid NLL 2.466
+rnnsearch-50: update 110,000  4.93 h  train NLL 1.918  valid NLL 2.488
+rnnsearch-50: update 112,000  5.02 h  train NLL 1.912  valid NLL 2.457
+rnnsearch-50: update 114,000  5.10 h  train NLL 1.887  valid NLL 2.520
+rnnsearch-50: update 116,000  5.19 h  train NLL 1.901  valid NLL 2.562
+rnnsearch-50: update 118,000  5.28 h  train NLL 1.884  valid NLL 2.505
+rnnsearch-50: update 120,000  5.37 h  train NLL 1.878  valid NLL 2.510
+rnnsearch-50: update 122,000  5.46 h  train NLL 1.871  valid NLL 2.463
+rnnsearch-50: update 124,000  5.55 h  train NLL 1.858  valid NLL 2.484
+rnnsearch-50: update 126,000  5.64 h  train NLL 1.866  valid NLL 2.462
+rnnsearch-50: update 128,000  5.73 h  train NLL 1.862  valid NLL 2.504
+rnnsearch-50: update 130,000  5.82 h  train NLL 1.835  valid NLL 2.496
+rnnsearch-50: update 132,000  5.91 h  train NLL 1.848  valid NLL 2.455
+rnnsearch-50: update 134,000  6.00 h  train NLL 1.834  valid NLL 2.443
+== evaluating rnnsearch-50
+figure: runs/mac/fig2_bleu_by_length.png
+figure: runs/mac/fig3_alignments.png
+Bahdanau et al. (2014) replication report (mac preset)
+
+Model            Paper All  Ours All    Paper No UNK  Ours No UNK
+rnnencdec-30         13.93         —           24.19            —
+rnnsearch-30         21.50         —           31.44            —
+rnnencdec-50         17.82      4.82           26.71         8.36
+rnnsearch-50         26.75     17.33           34.16        24.76
+rnnsearch-50*        28.45   n/a           36.15   (trained until dev BLEU stopped improving; use --set hours=...)
+moses                33.30   n/a           35.63   (phrase-based SMT baseline, not a neural model)
+
+Paper's main claim, Table 1:
+  RNNsearch-50 beats RNNencdec-50: 17.33 vs 4.82  REPRODUCED
+
+Laptop-size models on a fraction of the data: expect lower BLEU than the paper, and look at the relative order and Fig. 2's shape (RNNencdec falling with length, RNNsearch holding up).
+== finished Thu Dec  3 12:02:52 EST 2026, exit 0

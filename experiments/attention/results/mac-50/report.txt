@@ -1,0 +1,14 @@
+Bahdanau et al. (2014) replication report (mac preset)
+
+Model            Paper All  Ours All    Paper No UNK  Ours No UNK
+rnnencdec-30         13.93         —           24.19            —
+rnnsearch-30         21.50         —           31.44            —
+rnnencdec-50         17.82      4.82           26.71         8.36
+rnnsearch-50         26.75     17.33           34.16        24.76
+rnnsearch-50*        28.45   n/a           36.15   (trained until dev BLEU stopped improving; use --set hours=...)
+moses                33.30   n/a           35.63   (phrase-based SMT baseline, not a neural model)
+
+Paper's main claim, Table 1:
+  RNNsearch-50 beats RNNencdec-50: 17.33 vs 4.82  REPRODUCED
+
+Laptop-size models on a fraction of the data: expect lower BLEU than the paper, and look at the relative order and Fig. 2's shape (RNNencdec falling with length, RNNsearch holding up).
