@@ -6,6 +6,10 @@ From neural networks to LLMs: replications of the papers along the way.
 
 - **Part I:** AlexNet → Transformer, the papers below and how each one led to the next.
 - **Part II:** embeddings in depth: word2vec, BERT, sentence embeddings and LLM embedding tables.
+- **Part III:** Transformer → LLMs: pre-training, scale and scaling laws, the modern block, generating
+  text, post-training (RLHF, DPO), reasoning, and how models are judged.
+
+The projects below replicate Part I's papers. Experiments for Parts II and III aren't here yet.
 
 ## Projects
 
