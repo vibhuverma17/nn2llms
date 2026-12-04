@@ -5,7 +5,7 @@ The paper is in `paper/hochreiter_schmidhuber_1997.pdf`. The original LSTM: memo
 is updated by addition (the "constant error carousel"), so error can flow back over 1,000 steps
 without vanishing.
 
-![An LSTM cell's gates acting in turn on the cell state](../../gifs/lstm.gif)
+![An LSTM cell's gates acting in turn on the cell state](../../../gifs/lstm.gif)
 
 **The question it tests:** can a recurrent network learn to connect events more than 1,000 steps
 apart? A plain RNN trained by backpropagation through time cannot: its error signal vanishes on the

@@ -8,7 +8,7 @@ This paper stands in for Cho et al. (2014), the paper that introduced the GRU: C
 experiments are statistical machine translation scored with Moses, which cannot be replicated
 from the paper alone.
 
-![A GRU cell: reset gate, candidate, update gate, then the blended new state](../../gifs/gru.gif)
+![A GRU cell: reset gate, candidate, update gate, then the blended new state](../../../gifs/gru.gif)
 
 **The question it tests:** do gated units beat the plain tanh RNN at the same number of parameters,
 and is the simpler GRU (two gates, no cell state) as good as the LSTM?

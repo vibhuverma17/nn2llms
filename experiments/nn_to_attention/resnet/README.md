@@ -5,7 +5,7 @@ He, Zhang, Ren & Sun, *Deep Residual Learning for Image Recognition*, 2015
 (Sec. 4.2, Table 6, Figs. 1, 6 and 7). The ImageNet and detection results are printed for
 reference only, because they would take weeks on one Mac.
 
-![A residual block: x goes through F and around it on a skip path](../../gifs/residual.gif)
+![A residual block: x goes through F and around it on a skip path](../../../gifs/residual.gif)
 
 **The question it tests:** on CIFAR-10, a plain 56-layer network ends up with *higher training
 error* than a 20-layer one. This is the degradation problem. With identity shortcuts

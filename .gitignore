@@ -1,8 +1,8 @@
 # Datasets downloaded by any experiment (ImageNet, Imagenette, CIFAR-10, partial downloads)
-experiments/*/data/
+experiments/*/*/data/
 
 # Training outputs: checkpoints, metrics, results, figures
-experiments/*/runs/
+experiments/*/*/runs/
 *.pt
 *.pth
 *.ckpt
@@ -18,4 +18,4 @@ __pycache__/
 .DS_Store
 
 # Curated results to publish, copied out of runs/ on purpose
-!experiments/*/results/**
+!experiments/*/*/results/**

@@ -4,7 +4,7 @@ The only path back in time is the cell state s. Each step uses a fresh leaf copy
 so backprop of the step's error through the s-chain gives, for every past step k, the derivative
 w.r.t. the weights used at step k; summing them is exactly the paper's truncated RTRL gradient.
 
-From experiments/lstm:  uv run python results/short/diagnostics/reber_online.py LR SEED BUDGET
+From experiments/nn_to_attention/lstm:  uv run python results/short/diagnostics/reber_online.py LR SEED BUDGET
 e.g. `... 0.5 0 30000`. Prints whether the trial solved the task and after how many strings."""
 import random, sys, time, torch
 sys.path.insert(0, ".")

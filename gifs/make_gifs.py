@@ -737,7 +737,7 @@ def reason():
     return frames
 
 
-# ---------------------------------------------------------------- GRU (Cho et al. 2014; experiments/gru)
+# ---------------------------------------------------------------- GRU (Cho et al. 2014; experiments/nn_to_attention/gru)
 
 def gru():
     steps = [

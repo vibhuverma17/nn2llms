@@ -5,7 +5,7 @@ ICLR 2015 (arXiv 2014). The paper is in `paper/bahdanau_2014.pdf`. It introduced
 of squeezing a source sentence into one vector, the decoder takes a fresh weighted average of all
 the encoder's states at every step.
 
-![Attention weights over the source words changing for each output word](../../gifs/attention.gif)
+![Attention weights over the source words changing for each output word](../../../gifs/attention.gif)
 
 **The question it tests:** an encoder–decoder that squeezes the whole sentence into one vector
 collapses on long sentences. Does letting the decoder look back at every source word fix that?
