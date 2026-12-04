@@ -5,7 +5,7 @@ NeurIPS 2017. The paper is in `paper/vaswani_2017.pdf`. It removed recurrence en
 and decoder are stacks of multi-head self-attention and feed-forward layers, so every position is
 processed in parallel and any two tokens are one attention step apart.
 
-![The Transformer's encoder and decoder sub-layers lighting up in order](../../../gifs/transformer.gif)
+![The Transformer's encoder and decoder sub-layers lighting up in order](../../../gifs/nn_to_attention/transformer.gif)
 
 **The question it tests:** can a translation model built only from attention, with no recurrence and
 no convolution, beat the best RNN and CNN systems, and train in a fraction of their time?

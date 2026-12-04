@@ -3,7 +3,7 @@
 Krizhevsky, Sutskever & Hinton, *ImageNet Classification with Deep Convolutional Neural
 Networks*, NeurIPS 2012. The paper is in `paper/alexnet_krizhevsky_2012.pdf`.
 
-![AlexNet architecture, animated layer by layer](../../../gifs/alexnet.gif)
+![AlexNet architecture, animated layer by layer](../../../gifs/nn_to_attention/alexnet.gif)
 
 For where AlexNet sits in the story that leads to LLMs, see
 [Before and after the Transformer](https://vibhuverma17.github.io/nn2llms/alexnet-to-llms.html).

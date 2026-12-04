@@ -1,5 +1,8 @@
 """Draw the animated GIF for every part of alexnet-to-llms.html, and embed each one in the page.
 
+GIFs are written into one folder per part of the page, matching experiments/:
+gifs/nn_to_attention/ (Part I), gifs/embeddings/ (Part II) and gifs/attention_to_llms/ (Part III).
+
     uv run --with pillow python gifs/make_gifs.py              # all GIFs
     uv run --with pillow python gifs/make_gifs.py attention    # just one
 
@@ -806,24 +809,33 @@ GIFS = {
 }
 
 
+LLM_GIFS = {"pretrain", "scale", "laws", "block", "llm", "post", "reason"}
+
+
+def folder(name: str) -> str:
+    """The part folder a GIF lives in, the same names as experiments/."""
+    return "attention_to_llms" if name in LLM_GIFS else "nn_to_attention"
+
+
 def save(name: str, frames: list[tuple[Image.Image, int]]) -> Path:
     sheet = Image.new("RGB", (W, H * len(frames)))
     for i, (img, _) in enumerate(frames):
         sheet.paste(img, (0, H * i))
     palette = sheet.quantize(colors=128, method=Image.Quantize.MEDIANCUT)
     images = [img.quantize(palette=palette, dither=Image.Dither.NONE) for img, _ in frames]
-    out = HERE / f"{name}.gif"
+    out = HERE / folder(name) / f"{name}.gif"
+    out.parent.mkdir(exist_ok=True)
     images[0].save(out, save_all=True, append_images=images[1:], duration=[d for _, d in frames], loop=0, optimize=True)
     return out
 
 
 def embed(name: str, section: str, alt: str, html: str) -> str:
-    if f'src="gifs/{name}.gif"' in html:
+    if f'src="gifs/{folder(name)}/{name}.gif"' in html:
         return html
     head = re.search(rf'<section[^>]*id="{section}"[^>]*>.*?</header>', html, re.S)
     if not head:
         raise SystemExit(f"Section {section!r} not found in {PAGE.name}")
-    figure = (f'\n<figure class="gif"><img src="gifs/{name}.gif" alt="{alt}" width="{W}" height="{H}" loading="lazy" '
+    figure = (f'\n<figure class="gif"><img src="gifs/{folder(name)}/{name}.gif" alt="{alt}" width="{W}" height="{H}" loading="lazy" '
               f'style="display:block;width:100%;max-width:680px;height:auto;margin:0 auto;border-radius:10px;'
               f'border:1px solid var(--border)"></figure>')
     return html[:head.end()] + figure + html[head.end():]

@@ -8,7 +8,7 @@ sequences.
 This paper stands in for Schuster & Paliwal (1997) and Graves & Schmidhuber (2005), the original
 bidirectional RNN papers. Both test only on the TIMIT speech corpus, which is sold by the LDC.
 
-![Forward and backward LSTMs reading a sentence, then concatenated](../../../gifs/bilstm.gif)
+![Forward and backward LSTMs reading a sentence, then concatenated](../../../gifs/nn_to_attention/bilstm.gif)
 
 **The question it tests:** when labelling every word in a sentence, does reading in both directions
 help, and does a CRF that scores the whole tag sequence help further?

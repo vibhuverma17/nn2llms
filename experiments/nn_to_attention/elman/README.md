@@ -4,7 +4,7 @@ Jeffrey L. Elman, *Finding Structure in Time*, Cognitive Science 14, 179–211, 
 `paper/elman_1990.pdf`. It introduced the simple recurrent network: the hidden state is copied into
 "context units" and fed back in at the next step, so the network carries a memory of the past.
 
-![An RNN unrolled over four words, passing its hidden state forward](../../../gifs/rnn.gif)
+![An RNN unrolled over four words, passing its hidden state forward](../../../gifs/nn_to_attention/rnn.gif)
 
 **The question it tests:** can a network discover the structure of a sequence (where words begin,
 which words are nouns or verbs) from nothing but the task of predicting the next item?
