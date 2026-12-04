@@ -1,8 +1,3 @@
-"""Every quantitative result in the paper, and the experiments that reproduce them.
-
-All numbers are error rates in percent, as the paper reports them.
-"""
-
 from __future__ import annotations
 
 from dataclasses import dataclass
@@ -67,15 +62,12 @@ ENSEMBLE = ["main", "seed1", "seed2", "seed3", "seed4"]
 EXPERIMENTS: dict[str, list[str]] = {
     "main": [],
     **{name: [f"train.seed={i}"] for i, name in enumerate(ENSEMBLE[1:], start=1)},
-    # Footnote 2: the one-GPU net keeps 256 kernels in conv5.
     "one_gpu": ["model.groups=1", "model.conv_channels=[48,128,192,192,256]"],
     "no_lrn": ["model.use_lrn=false"],
     "no_overlap": ["model.pool_kernel=2"],
     "no_pca": ["data.pca_std=0"],
     "no_dropout": ["model.dropout=0"],
-    # Not in the paper: the pre-AlexNet CNN, trained on the same data with the same optimizer.
     "lenet5": ["model.arch=lenet5"],
 }
 
-# Baselines that AlexNet is compared against: (run name, description).
 BASELINES = [("lenet5", "LeNet-5 (LeCun et al., 1998): 2 conv layers, tanh, average pooling, 32x32 input")]

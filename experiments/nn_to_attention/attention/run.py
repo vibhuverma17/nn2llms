@@ -21,7 +21,6 @@ from attention.evaluate import evaluate, plot
 from attention.train import select_device, train
 
 MODELS = ["encdec-30", "search-30", "encdec-50", "search-50"]
-# Table 1: BLEU on newstest2014, all sentences / sentences without unknown words.
 PAPER = {"rnnencdec-30": (13.93, 24.19), "rnnsearch-30": (21.50, 31.44), "rnnencdec-50": (17.82, 26.71),
          "rnnsearch-50": (26.75, 34.16), "rnnsearch-50*": (28.45, 36.15), "moses": (33.30, 35.63)}
 

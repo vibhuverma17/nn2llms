@@ -45,8 +45,6 @@ def shade(color: str, f: float) -> str:
 
 
 class Frame:
-    """One animation frame: a title, a drawing area (y 50-290), and a caption bar."""
-
     def __init__(self, title: str, part: str, caption: str) -> None:
         self.img = Image.new("RGB", (W * S, H * S), BG)
         self.d = ImageDraw.Draw(self.img)
@@ -113,11 +111,8 @@ class Frame:
 
 
 def hot(on: bool, base: str = IDLE) -> tuple[str, str, str]:
-    """(fill, edge, text colour) for a box that is active or not."""
     return (ACTIVE, shade(ACTIVE, 0.8), "#ffffff") if on else (base, IDLE_EDGE, INK)
 
-
-# ---------------------------------------------------------------- Part 1: AlexNet
 
 ALEXNET_LAYERS = [
     ("input", 224, 3, False, "Input: 224×224 RGB patch, training-set mean subtracted"),
@@ -181,8 +176,6 @@ def alexnet():
     return frames
 
 
-# ---------------------------------------------------------------- Part 2: residuals and normalization
-
 def residual():
     steps = [
         ("x", "x enters the block"),
@@ -224,8 +217,6 @@ def residual():
         frames.append((f.image(), 2400))
     return frames
 
-
-# ---------------------------------------------------------------- Part 3: tokens and embeddings
 
 def tokens():
     pieces = ['"un"', '"believ"', '"ably"', '" good"']
@@ -270,8 +261,6 @@ def tokens():
     return frames
 
 
-# ---------------------------------------------------------------- Part 4: RNN
-
 def rnn():
     words = ["the", "cat", "sat", "down"]
     xs = [170, 345, 520, 695]
@@ -301,8 +290,6 @@ def rnn():
         frames.append((f.image(), 2200))
     return frames
 
-
-# ---------------------------------------------------------------- Part 5: LSTM
 
 def lstm():
     steps = [
@@ -350,8 +337,6 @@ def lstm():
     return frames
 
 
-# ---------------------------------------------------------------- Part 6: bidirectional LSTM
-
 def bilstm():
     words = ["the", "bank", "was", "flooded"]
     xs = [180, 360, 540, 720]
@@ -389,8 +374,6 @@ def bilstm():
         frames.append((f.image(), 1500 if mode in ("fwd", "bwd") else 2800))
     return frames
 
-
-# ---------------------------------------------------------------- Part 7: sequence to sequence
 
 def seq2seq():
     src = ["the", "black", "cat"]
@@ -440,8 +423,6 @@ def seq2seq():
     return frames
 
 
-# ---------------------------------------------------------------- Part 8: attention
-
 def attention():
     src = ["the", "black", "cat"]
     xs = [140, 300, 460]
@@ -473,8 +454,6 @@ def attention():
             frames.append((f.image(), 2400))
     return frames
 
-
-# ---------------------------------------------------------------- Part 9: the Transformer
 
 def transformer():
     enc = [("emb", "Embedding + positional enc.", 268), ("self", "Multi-head self-attention", 210),
@@ -516,8 +495,6 @@ def transformer():
     return frames
 
 
-# ---------------------------------------------------------------- Part 10: decoder-only LLM with KV cache
-
 def llm():
     prompt, generated = ["The", "cat", "sat"], ["on", "the", "mat"]
     xs = [110 + 105 * i for i in range(6)]
@@ -553,8 +530,6 @@ def llm():
         frames.append((f.image(), 2600))
     return frames
 
-
-# ---------------------------------------------------------------- Part 10: pre-training objectives
 
 def pretrain():
     toks = ["The", "cat", "sat", "on", "the", "mat"]
@@ -596,8 +571,6 @@ def pretrain():
     return frames
 
 
-# ---------------------------------------------------------------- Part 11: in-context learning
-
 def scale():
     lines = ["Translate English to French:", "sea otter => loutre de mer", "peppermint => menthe poivrée", "cheese =>"]
     steps = [(0, "Zero-shot: only a task description and the query"),
@@ -624,8 +597,6 @@ def scale():
     return frames
 
 
-# ---------------------------------------------------------------- Part 12: scaling laws
-
 def laws():
     frames = []
     curves = [(70, 0), (160, 1), (260, 2), (380, 3), (500, 4)]
@@ -649,8 +620,6 @@ def laws():
         frames.append((f.image(), 1300 if k < len(curves) else 3000))
     return frames
 
-
-# ---------------------------------------------------------------- Part 13: grouped-query attention
 
 def block():
     variants = [("Multi-head attention (2017)", 8, "Every query head has its own K/V head: 8 K/V heads in the cache"),
@@ -676,8 +645,6 @@ def block():
         frames.append((f.image(), 2600))
     return frames
 
-
-# ---------------------------------------------------------------- Part 15: post-training
 
 def post():
     stages = [("SFT", "demonstrations"), ("Reward model", "rank 4–9 answers"), ("PPO", "reward − β·KL")]
@@ -706,8 +673,6 @@ def post():
         frames.append((f.image(), 2800))
     return frames
 
-
-# ---------------------------------------------------------------- Part 16: reasoning
 
 def reason():
     question = "5 balls + 2 cans × 3 balls. How many?"
@@ -740,8 +705,6 @@ def reason():
     return frames
 
 
-# ---------------------------------------------------------------- GRU (Cho et al. 2014; experiments/nn_to_attention/gru)
-
 def gru():
     steps = [
         ("in", "Inputs: the previous state h(t-1) and the current input x(t). There is no separate memory cell"),
@@ -760,21 +723,18 @@ def gru():
         f.text(50, top - 18, "h(t-1)", 13, MUTED, "lm")
         f.text(800, top - 18, "h(t)", 13, MUTED, "rm")
         f.box(110, 250, 120, 40, "h(t-1), x(t)", ACTIVE if on("in") else IDLE, IDLE_EDGE, 13, "#ffffff" if on("in") else INK)
-        # update gate z: (1 - z) scales the old state; z scales the candidate
         f.box(300, 250, 74, 40, "z", ACTIVE if on("z") else IDLE, IDLE_EDGE, 16, "#ffffff" if on("z") else INK, sub="σ")
         f.box(300, 168, 60, 28, "1 − z", ACTIVE if on("z", "out") else IDLE, IDLE_EDGE, 12, "#ffffff" if on("z", "out") else INK)
         f.arrow([(300, 229), (300, 184)], col("z"), 1.5)
         f.circle(300, top, 16, "×", ACTIVE if on("out") else IDLE)
         f.arrow([(300, 153), (300, 112)], col("z", "out"), 1.5)
         f.arrow([(300, 271), (300, 286), (775, 286), (775, 187)], col("z"), 1.5)
-        # reset gate r and the candidate h~
         f.box(480, 250, 74, 40, "r", ACTIVE if on("r") else IDLE, IDLE_EDGE, 16, "#ffffff" if on("r") else INK, sub="σ")
         f.circle(480, 170, 16, "×", ACTIVE if on("r", "c") else IDLE)
         f.arrow([(480, 112), (480, 153)], EDGE, 1)
         f.arrow([(480, 229), (480, 187)], col("r"), 1.5)
         f.box(620, 250, 74, 40, "h~", ACTIVE if on("c") else IDLE, IDLE_EDGE, 16, "#ffffff" if on("c") else INK, sub="tanh")
         f.arrow([(496, 170), (620, 170), (620, 229)], col("c"), 1.5)
-        # blend: z * h~ joins (1 - z) * h(t-1)
         f.circle(760, 170, 16, "×", ACTIVE if on("out") else IDLE)
         f.arrow([(657, 250), (745, 250), (752, 186)], col("c", "out"), 1.5)
         f.circle(760, top, 16, "+", ACTIVE if on("out") else IDLE)
@@ -785,9 +745,6 @@ def gru():
     return frames
 
 
-# ---------------------------------------------------------------- output
-
-# name -> (draw function, section id in the page or None for README-only, alt text)
 GIFS = {
     "alexnet": (alexnet, "p-alexnet", "AlexNet's layers lighting up one by one, with each layer's shape"),
     "residual": (residual, "p-deep", "A residual block: x goes through F and around it on a skip path, then LayerNorm"),
@@ -813,7 +770,6 @@ LLM_GIFS = {"pretrain", "scale", "laws", "block", "llm", "post", "reason"}
 
 
 def folder(name: str) -> str:
-    """The part folder a GIF lives in, the same names as experiments/."""
     return "attention_to_llms" if name in LLM_GIFS else "nn_to_attention"
 
 

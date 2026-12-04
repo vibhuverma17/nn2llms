@@ -21,7 +21,6 @@ from gru.data import load_jsb  # noqa: E402
 from gru.model import UNITS  # noqa: E402
 from gru.train import lr_candidates, train  # noqa: E402
 
-# Table 2: average negative log-probability per time step (train, test).
 PAPER = {
     "Nottingham": {"tanh": (3.22, 3.13), "gru": (2.79, 3.23), "lstm": (3.08, 3.20)},
     "JSB Chorales": {"tanh": (8.82, 9.10), "gru": (6.94, 8.54), "lstm": (8.15, 8.67)},

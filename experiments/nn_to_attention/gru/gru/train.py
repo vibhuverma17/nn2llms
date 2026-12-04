@@ -1,6 +1,3 @@
-"""Training as in Sec. 4: RMSProp, weight noise (std 0.075), gradient norm clipped to 1, learning
-rate chosen from 10 log-uniform candidates exp(U(-12, -6)) by validation NLL, early stopping."""
-
 from __future__ import annotations
 
 import math
@@ -14,7 +11,6 @@ from gru.model import MusicRNN
 
 
 def nll_per_step(model: MusicRNN, seqs: list[torch.Tensor]) -> float:
-    """Average negative log-likelihood per time step (sum over the 88 notes), as in Table 2."""
     total, steps = 0.0, 0
     with torch.no_grad():
         for roll in seqs:

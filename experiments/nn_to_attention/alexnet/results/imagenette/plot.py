@@ -17,7 +17,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 
 HERE = Path(__file__).parent
-RUNS = [  # (run, label, colour)
+RUNS = [
     ("main", "AlexNet (paper recipe)", "#0969da"),
     ("one_gpu", "one-GPU net, half the kernels", "#8250df"),
     ("no_overlap", "no overlapping pooling", "#cf222e"),

@@ -1,5 +1,3 @@
-"""Train one network end to end and evaluate it the way the paper does."""
-
 from __future__ import annotations
 
 import json
@@ -17,7 +15,6 @@ from alexnet.runtime import seed_everything, select_device
 
 
 def final_eval(models, cfg: Config, device) -> dict:
-    """Centre-patch and 10-patch (Sec. 4.1) error on the validation set."""
     centre = build_loader(build_dataset(cfg, "val"), cfg, train=False)
     ten = build_loader(build_dataset(cfg, "val", ten_crop=True), cfg, train=False,
                        batch_size=max(cfg.train.batch_size // 10, 1))
@@ -26,8 +23,6 @@ def final_eval(models, cfg: Config, device) -> dict:
 
 
 def train(cfg: Config, resume: Path | None = None, log=print) -> dict:
-    """Writes config.yaml, metrics.jsonl, last.pt, best.pt and results.json to
-    cfg.train.output_dir. Resumes from last.pt there if it exists."""
     seed_everything(cfg.train.seed)
     device = select_device(cfg.train.device)
     out = Path(cfg.train.output_dir)

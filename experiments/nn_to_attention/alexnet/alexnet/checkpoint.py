@@ -1,5 +1,3 @@
-"""Saving and loading training state."""
-
 from __future__ import annotations
 
 from pathlib import Path

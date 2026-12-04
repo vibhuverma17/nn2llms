@@ -28,8 +28,8 @@ Average negative log-likelihood per time step on the test set (lower is better):
 
 **1. GRU comes out best, as in the paper, but the three units are effectively tied.** Test NLL is
 8.49 (GRU), 8.53 (LSTM) and 8.54 (tanh): a spread of 0.05. Within each unit, the two best learning
-rates already differ by 0.01–0.04, so one run can't separate the three. The report marks the
-ranking as reproduced; the honest reading is "no clear winner on JSB".
+rates already differ by 0.01–0.04, so one run can't separate the three. The report marks the ranking
+as reproduced, but the honest reading is "no clear winner on JSB".
 
 **2. Our tanh RNN is much stronger than the paper's** (8.54 vs 9.10 test NLL), and that is what
 closes the gap. The gated units land close to the paper (LSTM 8.53 vs 8.67, GRU 8.49 vs 8.54).
@@ -37,7 +37,7 @@ The likeliest reason is size: with the paper's 100 units on an 88-note roll, our
 27.8k parameters, not the paper's ≈20.1k, so it has about 25% more than the gated units. The
 paper's counts don't fit any obvious way of counting a 100-unit tanh RNN on 88 inputs and outputs.
 JSB chorales are also short (a few dozen steps), so the long-range memory that gates provide
-matters less here. We use the paper's training (RMSProp, weight noise, gradient norm clipped to 1).
+matters less here.
 
 The paper itself found JSB to be the dataset where the units were closest. Its large gaps appear
 on the Ubisoft speech data, which was never released.

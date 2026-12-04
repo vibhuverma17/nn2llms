@@ -1,10 +1,3 @@
-"""Beam search, BLEU and the paper's figures (Sec. 5).
-
-BLEU is computed on Moses-tokenized text without further tokenization, like multi-bleu.perl.
-"All" scores every test sentence; "No UNK" scores only sentences with no unknown word in the
-source or reference, and forbids the model from generating [UNK] (Table 1's footnote).
-"""
-
 from __future__ import annotations
 
 import json
@@ -25,9 +18,6 @@ from attention.model import Seq2Seq  # noqa: E402
 @torch.no_grad()
 def beam_search(model: Seq2Seq, src_ids: list[int], tgt: Vocab, beam: int, device, ban_unk: bool = False,
                 max_len: int = 100) -> tuple[list[int], torch.Tensor]:
-    """Beam search with all live hypotheses decoded as one batch. The final pick divides each
-    finished hypothesis's log-probability by its length (the paper does not say how it ranks them).
-    Returns the best target ids and its attention matrix (target x source)."""
     src = torch.tensor(src_ids, device=device)[:, None]
     mask = torch.ones_like(src, dtype=torch.bool)
     enc, s, keys = model.encode(src, mask)

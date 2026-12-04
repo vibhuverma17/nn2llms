@@ -5,11 +5,11 @@ From neural networks to LLMs: replications of the papers along the way.
 **Read the overview:** [Before and after the Transformer: from AlexNet to "Attention Is All You Need" to LLMs](https://vibhuverma17.github.io/nn2llms/alexnet-to-llms.html)
 
 - **Part I:** AlexNet → Transformer, the papers below and how each one led to the next.
-- **Part II:** embeddings in depth: word2vec, BERT, sentence embeddings and LLM embedding tables.
-- **Part III:** Transformer → LLMs: pre-training, scale and scaling laws, the modern block, generating
-  text, post-training (RLHF, DPO), reasoning, and how models are judged.
+- **Part II:** embeddings: word2vec, BERT, sentence embeddings and LLM embedding tables.
+- **Part III:** Transformer → LLMs: pre-training, scaling laws, the modern block, generation,
+  post-training (RLHF, DPO), reasoning and evaluation.
 
-The projects below replicate Part I's papers and live in [`experiments/nn_to_attention/`](experiments/nn_to_attention/). Experiments for Parts II and III will go in [`experiments/embeddings/`](experiments/embeddings/) and [`experiments/attention_to_llms/`](experiments/attention_to_llms/), and aren't there yet.
+The projects below replicate Part I's papers and live in [`experiments/nn_to_attention/`](experiments/nn_to_attention/). Parts II and III get [`experiments/embeddings/`](experiments/embeddings/) and [`experiments/attention_to_llms/`](experiments/attention_to_llms/), both empty so far.
 
 ## Projects
 
@@ -63,7 +63,6 @@ Recurrence isn't needed: attention alone translates better, trains in parallel, 
 
 ## GIFs
 
-Every animation on the page and in these READMEs is drawn by [`gifs/make_gifs.py`](gifs/make_gifs.py):
-`uv run --with pillow python gifs/make_gifs.py`.
-They're saved in one folder per part, the same as `experiments/`: `gifs/nn_to_attention/`, `gifs/embeddings/`
-(none yet) and `gifs/attention_to_llms/`.
+[`gifs/make_gifs.py`](gifs/make_gifs.py) draws every animation on the page and in these READMEs:
+`uv run --with pillow python gifs/make_gifs.py`. They go in one folder per part, as under
+`experiments/`: `gifs/nn_to_attention/`, `gifs/embeddings/` (none yet) and `gifs/attention_to_llms/`.

@@ -20,7 +20,6 @@ from transformer.data import PAD, load
 from transformer.evaluate import bleu, load_model
 from transformer.train import dev_perplexity, select_device, train
 
-# Table 2: BLEU on newstest2014, and training cost in FLOPs.
 TABLE2 = [("ByteNet", "23.75", "", ""), ("Deep-Att + PosUnk", "", "39.2", "1.0e20 (En-Fr)"),
           ("GNMT + RL", "24.6", "39.92", "2.3e19 / 1.4e20"), ("ConvS2S", "25.16", "40.46", "9.6e18 / 1.5e20"),
           ("MoE", "26.03", "40.56", "2.0e19 / 1.2e20"), ("Deep-Att + PosUnk Ensemble", "", "40.4", "8.0e20 (En-Fr)"),

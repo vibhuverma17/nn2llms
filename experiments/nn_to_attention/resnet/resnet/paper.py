@@ -1,6 +1,3 @@
-"""Every quantitative result in the paper, and the experiments that reproduce them.
-All numbers are error rates in percent."""
-
 from __future__ import annotations
 
 PLAIN_DEPTHS = (20, 32, 44, 56)
@@ -11,7 +8,6 @@ RESNET110_SEEDS = ("resnet110", "resnet110_s1", "resnet110_s2", "resnet110_s3", 
 def _net(depth: int, residual: bool, seed: int = 0) -> list[str]:
     overrides = [f"model.depth={depth}", f"model.residual={str(residual).lower()}"]
     if depth >= 110:
-        # Sec. 4.2: lr 0.01 until training error < 80% (about 400 iterations), then 0.1.
         overrides.append("optim.warmup_lr=0.01")
     if seed:
         overrides.append(f"train.seed={seed}")
@@ -31,7 +27,6 @@ GROUPS = {
 }
 GROUPS["all"] = list(dict.fromkeys([*GROUPS["fig6"], *GROUPS["table6"], "plain110"]))
 
-# Table 6: CIFAR-10 test error. (depth, params in millions, error)
 TABLE6_RESNET = [(20, 0.27, 8.75), (32, 0.46, 7.51), (44, 0.66, 7.17), (56, 0.85, 6.97),
                  (110, 1.7, 6.43), (1202, 19.4, 7.93)]
 TABLE6_RESNET110_MEAN_STD = (6.61, 0.16)
@@ -42,7 +37,6 @@ TABLE6_OTHERS = [("Maxout", "9.38"), ("NIN", "8.81"), ("DSN", "8.22"),
 _IMAGENET = "ImageNet ResNets take weeks on one Mac; ../alexnet has the ImageNet data pipeline"
 _DETECTION = "needs a Faster R-CNN detection pipeline on PASCAL VOC / COCO"
 
-# (source, model, metric, paper value, why it is not reproduced here)
 NOT_REPRODUCED = [
     ("Table 2", "plain-18 / ResNet-18", "ImageNet val top-1, 10-crop", "27.94 / 27.88", _IMAGENET),
     ("Table 2", "plain-34 / ResNet-34", "ImageNet val top-1, 10-crop", "28.54 / 25.03", _IMAGENET),

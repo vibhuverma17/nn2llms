@@ -1,14 +1,3 @@
-"""Download ILSVRC-2012 from Hugging Face (ILSVRC/imagenet-1k) straight into the paper's
-256x256 layout (Sec. 2): data/imagenet/{train,val}/<wnid>/*.JPEG.
-
-These are the same 1,281,167 training and 50,000 validation images that image-net.org
-distributes. Access is gated:
-    1. accept the terms at https://huggingface.co/datasets/ILSVRC/imagenet-1k
-    2. log in once:  uv run hf auth login
-Shards (~0.5 GB each) are fetched one ahead, converted, then deleted, so disk use peaks
-at about 40 GB of output plus two shards.
-"""
-
 from __future__ import annotations
 
 import ast
@@ -30,7 +19,6 @@ ACCESS_HELP = (f"No access to {REPO}. Accept the terms at https://huggingface.co
 
 
 def read_classes() -> list[tuple[str, str]]:
-    """(wnid, name) in label order, from the repo's classes.py, parsed rather than executed."""
     path = hf_hub_download(REPO, "classes.py", repo_type="dataset")
     for node in ast.walk(ast.parse(Path(path).read_text())):
         if isinstance(node, ast.Dict) and len(node.keys) == 1000:

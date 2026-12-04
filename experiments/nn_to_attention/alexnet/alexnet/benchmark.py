@@ -1,5 +1,3 @@
-"""Training throughput on this machine, on synthetic tensors already on the device."""
-
 from __future__ import annotations
 
 import time

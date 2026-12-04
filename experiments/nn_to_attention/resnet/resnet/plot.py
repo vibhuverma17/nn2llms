@@ -1,5 +1,3 @@
-"""Redraw Figs. 1, 6 and 7 from our runs: dashed lines are training error, solid lines test error."""
-
 from __future__ import annotations
 
 import json
@@ -34,7 +32,6 @@ def _curves(ax, hist: dict, names: list[str], title: str, train: bool = True, te
                     linewidth=1 if key == "train_err" else 2,
                     label=f"{name} {'train' if key == 'train_err' else 'test'}")
         drawn = True
-    # The paper's figures use 0-20%; widen only when a curve would be cut off.
     ax.set(title=title, xlabel="iter. (1e4)", ylabel="error (%)", ylim=(0, min(100, top * 1.05)))
     ax.grid(alpha=0.3)
     if drawn:

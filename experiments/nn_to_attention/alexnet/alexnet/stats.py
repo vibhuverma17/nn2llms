@@ -1,9 +1,3 @@
-"""Training-set statistics the paper's preprocessing needs.
-
-- mean image: "the mean activity over the training set" for each pixel (Sec. 2)
-- eigenvalues/eigenvectors of the 3x3 RGB covariance "throughout the ImageNet training set" (Sec. 4.1)
-"""
-
 from __future__ import annotations
 
 from pathlib import Path
@@ -38,11 +32,11 @@ def compute_stats(train_dir: Path, out: Path, size: int = 256, max_images: int |
 
     mean_rgb = sum_rgb / n_pixels
     cov = sum_outer / n_pixels - torch.outer(mean_rgb, mean_rgb)
-    eigval, eigvec = torch.linalg.eigh(cov)                 # ascending
+    eigval, eigvec = torch.linalg.eigh(cov)
     stats = {
-        "mean_image": (sum_image / n_images * 255).float(),  # 0-255 scale, (3, 256, 256)
-        "eigval": eigval.flip(0).float(),                    # [0, 1] pixel scale, descending
-        "eigvec": eigvec.flip(1).float(),                    # columns are p1, p2, p3
+        "mean_image": (sum_image / n_images * 255).float(),
+        "eigval": eigval.flip(0).float(),
+        "eigvec": eigvec.flip(1).float(),
         "num_images": n_images,
     }
     out = Path(out)

@@ -1,11 +1,3 @@
-"""Elman's simple recurrent network (Fig. 2 of the paper).
-
-Input and context units feed logistic hidden units; hidden units feed logistic output units, and
-are copied into the context units for the next step. The context units start at 0.5. Learning is
-plain back-propagation at every step: the context is treated as one more input, so no error flows
-back through time.
-"""
-
 from __future__ import annotations
 
 import numpy as np
@@ -28,7 +20,6 @@ class SRN:
         self.context = np.full(self.b_h.shape, 0.5)
 
     def step(self, x: np.ndarray, target: np.ndarray | None = None) -> tuple[np.ndarray, np.ndarray]:
-        """One time step; learns from `target` if given. Returns (hidden, output)."""
         context = self.context
         h = _sigmoid(self.W_in @ x + self.W_ctx @ context + self.b_h)
         y = _sigmoid(self.W_out @ h + self.b_out)
@@ -53,6 +44,5 @@ class SRN:
                 log(f"  pass {p + 1:4d}/{passes}  mean squared error {sq / len(inputs):.4f}")
 
     def run(self, inputs: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
-        """Present a sequence without learning; returns (hiddens, outputs), one row per step."""
         hs, ys = zip(*(self.step(x) for x in inputs))
         return np.array(hs), np.array(ys)

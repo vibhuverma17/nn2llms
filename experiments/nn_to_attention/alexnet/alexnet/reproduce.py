@@ -1,5 +1,3 @@
-"""Reproduce the paper end to end: data -> statistics -> every experiment -> ensemble -> report."""
-
 from __future__ import annotations
 
 import json

@@ -38,9 +38,9 @@ score all three clustering claims as not reproduced. The figure above shows what
 - **Nouns and verbs do separate.** Every verb except `eat` and `smash` forms one branch (red). The
   human, animal and inanimate nouns form another (brown, purple). The top-level split fails only
   because the food nouns (`sandwich`, `bread`, `cookie`), the fragile nouns (`plate`, `glass`), `eat`
-  and `smash` sit apart from everything. Those words only ever appear in a few templates
-  ("eat food", "smash fragile"), so their contexts are unlike those of any other word. This is why
-  the noun/verb purity is 0.66, not 1.
+  and `smash` sit apart from everything. Those words appear in a few templates only ("eat food",
+  "smash fragile"), so their contexts are unlike any other word's. Hence the noun/verb purity of
+  0.66 instead of 1.
 - **Animate vs inanimate is partial.** Humans group tightly (`man`, `boy`, `woman`, `girl`) and sit
   next to the small animals (`mouse`, `dog`, `cat`). But `rock`, `car` and `book` join that branch
   before the "monster" animals (`monster`, `dragon`, `lion`) do.
@@ -49,13 +49,12 @@ score all three clustering claims as not reproduced. The figure above shows what
   nearest single word is `dog`.
 
 With one seed we can't tell whether the paper's cleaner tree comes from a different seed or
-learning rate (neither is given), more training, or the parts of the lexicon and grammar we had
-to reconstruct. What holds is the paper's main point: the hidden states sort the words by how they
-are used, with no word-class labels given.
+learning rate (neither is given), more training, or the lexicon and grammar we had to reconstruct.
+The paper's main point holds: the hidden states sort the words by how they are used, with no
+word-class labels given.
 
 ## Files
 
 - `report.txt`: `run.py report` output, every paper result next to ours
 - `results.json`: all the measured numbers
-- `train.log`: the training log
 - `figures/`: Figs. 3–8 (`fig3_xor.png`, `fig4_5_letters.png`, `fig6_words.png`, `fig7_clusters.png`, `fig8_zog.png`)

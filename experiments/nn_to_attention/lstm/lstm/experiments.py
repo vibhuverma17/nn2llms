@@ -1,10 +1,3 @@
-"""Experiments 1, 4 and 6 with the paper's architectures, learning rates, stopping rules and tests.
-
-Training is plain gradient descent on squared error, one weight update per sequence (the paper
-updates online). Long sequences can be batched with --set batch=N to save time; that changes the
-update rule, so results are then labelled as batched.
-"""
-
 from __future__ import annotations
 
 import random
@@ -20,14 +13,14 @@ from lstm.model import OriginalLSTM, PlainRNN, n_weights
 @dataclass
 class Spec:
     name: str
-    task: str                        # "reber", "adding" or "order"
-    arg: object                      # T for adding, "6a"/"6b" for order
+    task: str
+    arg: object
     model: dict
     lr: float
     init_range: float
     paper: dict
     batch: int = 1
-    budget: int = 1_000_000          # sequences before a trial counts as failed
+    budget: int = 1_000_000
     trials: int = 10
 
 
@@ -55,7 +48,6 @@ SPECS = {
     "order-6b": Spec("Exp. 6b: temporal order, 3 relevant symbols", "order", "6b", dict(n_in=8, n_out=8, blocks=3, block_size=2,
                      bias_all=True, in_gate_bias=(-2, -4, -6)), lr=0.1, init_range=0.1, budget=3_000_000,
                      paper={"weights": 308, "wrong": "2 of 2560", "sequences": "571,100"}),
-    # Same tasks for a plain RNN with full BPTT: the paper says no earlier recurrent net solved them.
     "adding-100-rnn": Spec("Exp. 4 control: plain tanh RNN (full BPTT), T = 100", "adding", 100, dict(rnn_hidden=8, n_in=2, n_out=1),
                            lr=0.05, init_range=0.1, budget=300_000, trials=3, paper={"note": "never solved"}),
     "order-6a-rnn": Spec("Exp. 6a control: plain tanh RNN (full BPTT)", "order", "6a", dict(rnn_hidden=8, n_in=8, n_out=4),
@@ -79,7 +71,6 @@ def _sgd(model, loss, lr):
 
 
 def _reber_correct(model, data) -> bool:
-    """Success: at every step, the outputs for the legal next symbols are the most active ones."""
     with torch.no_grad():
         for string, allowed in data:
             y = model(tasks.one_hot(string[:-1]))[:, 0]
@@ -93,7 +84,7 @@ def _reber_correct(model, data) -> bool:
 def reber_trial(spec: Spec, seed: int, log) -> dict:
     rng = random.Random(seed)
     torch.manual_seed(seed)
-    train, test = tasks.reber_sets(random.Random(seed // 10))  # 3 data sets x 10 initialisations
+    train, test = tasks.reber_sets(random.Random(seed // 10))
     model = build(spec)
     for seen in range(1, spec.budget + 1):
         string, _ = rng.choice(train)
@@ -106,8 +97,6 @@ def reber_trial(spec: Spec, seed: int, log) -> dict:
 
 
 def sequence_end_trial(spec: Spec, seed: int, log) -> dict:
-    """Adding and temporal order: error only at the sequence end; stop when the average training
-    error is below the threshold and the 2,000 most recent sequences were processed correctly."""
     rng = random.Random(seed)
     torch.manual_seed(seed)
     model = build(spec)
@@ -138,7 +127,6 @@ def sequence_end_trial(spec: Spec, seed: int, log) -> dict:
             return {"success": True, "sequences": seen, "wrong_of_2560": test_wrong()}
         if seen % 50_000 < spec.batch:
             log(f"    {seen:,} sequences, running error {err_avg:.4f}")
-    # Not stopped within the budget: still test it, to tell "nearly solved" from "never learned".
     return {"success": False, "sequences": seen, "wrong_of_2560": test_wrong(),
             "running_error": round(err_avg, 5)}
 

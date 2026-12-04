@@ -7,10 +7,6 @@ reference only, because they would take weeks on one Mac.
 
 ![A residual block: x goes through F and around it on a skip path](../../../gifs/nn_to_attention/residual.gif)
 
-**The question it tests:** on CIFAR-10, a plain 56-layer network ends up with *higher training
-error* than a 20-layer one. This is the degradation problem. With identity shortcuts
-(F(x) + x), and the same number of parameters, deeper networks become better instead.
-
 **Results so far:** [10k-iteration run of plain vs ResNet at 20 and 56 layers](results/short-10k/). The degradation problem is reproduced: plain-56 has 3× plain-20's training error, while ResNet-56 trains as well as ResNet-20.
 
 **Setup:** Mac mini (Apple M6, 32 GB, MPS). Full CIFAR-10 and the paper's networks, but 10k of the
@@ -30,9 +26,9 @@ uv run python run.py reproduce --experiments fig6       # Fig. 6: plain and ResN
 uv run python run.py report                             # every paper result vs ours
 ```
 
-CIFAR-10 (170 MB) downloads automatically into `data/` the first time; no account is needed.
-Runs resume from their last checkpoint (every 1,000 iterations) and finished runs are skipped,
-so you can stop and restart freely. To run it in the background:
+CIFAR-10 (170 MB) downloads into `data/` on first use, no account needed. Runs resume from their
+last checkpoint (every 1,000 iterations) and finished runs are skipped, so you can stop and restart
+freely. To run it in the background:
 
 ```bash
 PYTHONUNBUFFERED=1 nohup caffeinate -i uv run python run.py reproduce --experiments fig6 > train.log 2>&1 &
@@ -63,19 +59,15 @@ Measured with `run.py benchmark` on a Mac mini (Apple M6, 32 GB), batch 128, flo
 
 Testing every 1,000 iterations adds a few percent. Every network fits in 32 GB, including ResNet-1202.
 
-### Run Fig. 1 (~1.5 hours)
+Fig. 1 is the cheapest useful run, about 1.5 hours:
 
 ```bash
-cd resnet
-uv sync
-uv run python run.py reproduce --smoke     # 1-minute pipeline check on fake data
 PYTHONUNBUFFERED=1 nohup caffeinate -i uv run python run.py reproduce --experiments fig1 > fig1.log 2>&1 &
 tail -f fig1.log
 ```
 
-When it finishes, the log ends with the report, and the curves are in `runs/figures/fig1.png`.
-The claim checks in the report should say `REPRODUCED` for "plain-56 has higher training error
-than plain-20".
+The log ends with the report, the curves land in `runs/figures/fig1.png`, and the claim checks
+should say `REPRODUCED` for "plain-56 has higher training error than plain-20".
 
 ## Experiment groups
 
@@ -86,7 +78,7 @@ than plain-20".
 | `table6` | resnet20–110, ResNet-110 × 5 seeds, resnet1202 | Table 6, including "best (mean±std)" for ResNet-110 |
 | `all` | all of the above + plain110 | Fig. 6 right (110 vs 1202) and "plain-110 error is above 60%" |
 
-`run.py benchmark` prints the real time per network and per group on your machine. ResNet-1202
+`run.py benchmark` prints the time per network and per group on your machine. ResNet-1202
 (19.4M parameters) is by far the slowest, so check its time before including it.
 
 ## Outputs
@@ -114,7 +106,7 @@ than plain-20".
 **Remaining differences from the paper:**
 
 - **GPUs:** the paper splits each batch of 128 across two GPUs; here it runs on one.
-- **Training error:** the paper doesn't define exactly how its training-error curves were
-  measured. We average over the augmented training batches of the last 1,000 iterations.
+- **Training error:** the paper doesn't say how its training-error curves were measured. We average
+  over the augmented training batches of the last 1,000 iterations.
 - **Warm-up:** applied to every network of depth ≥ 110. The paper describes it for ResNet-110
   and says ResNet-1202 was "trained as described above".

@@ -1,6 +1,3 @@
-"""The paper's four simulations. Each trains an SRN, measures what the paper reports, saves its
-figure, and returns a JSON-able summary."""
-
 from __future__ import annotations
 
 from pathlib import Path
@@ -28,14 +25,12 @@ def _save(fig, path: Path) -> str:
 
 
 def xor(out: Path, rng: np.random.Generator, lr: float, log=print) -> dict:
-    """1 input, 2 hidden, 1 output; 600 passes over a 3,000-bit stream; predict the next bit."""
     bits = tasks.xor_stream(3000, rng)
     net = SRN(1, 2, 1, rng, lr=lr)
     net.train(bits[:-1, None], bits[1:, None], passes=600, log=log)
     test = tasks.xor_stream(3600, rng)
     _, y = net.run(test[:-1, None])
     err = np.abs(y[:, 0] - test[1:])
-    # The target at step t is bit t+1; it is predictable only when that bit is an XOR result.
     phase = (np.arange(len(err)) + 1) % 3
     by_phase = {int(p): float(err[phase == p].mean()) for p in range(3)}
     curve = err[:len(err) // 12 * 12].reshape(-1, 12).mean(axis=0)
@@ -47,7 +42,6 @@ def xor(out: Path, rng: np.random.Generator, lr: float, log=print) -> dict:
 
 
 def letters(out: Path, rng: np.random.Generator, lr: float, log=print) -> dict:
-    """6 input, 20 hidden, 6 output; 200 passes; tested on a new sequence with the same rules."""
     train = tasks.letter_stream(1000, rng)
     x = tasks.encode_letters(train)
     net = SRN(6, 20, 6, rng, lr=lr)
@@ -78,7 +72,6 @@ def letters(out: Path, rng: np.random.Generator, lr: float, log=print) -> dict:
 
 
 def words(out: Path, rng: np.random.Generator, lr: float, log=print) -> dict:
-    """5 input, 20 hidden, 5 output; 200 sentences of 4-9 words; 10 passes; predict the next letter."""
     sents = tasks.word_sentences(200, rng)
     stream = [w for s in sents for w in s]
     text = "".join(stream)
@@ -122,7 +115,6 @@ def _tree(vectors: dict[str, np.ndarray], title: str, path: Path) -> tuple[np.nd
 
 
 def _purity(z: np.ndarray, names: list[str], groups: list[set[str]]) -> float:
-    """How well the top 2-way split of the tree matches two known groups (1.0 = exactly)."""
     labels = fcluster(z, 2, criterion="maxclust")
     match = sum(max(sum(n in g for n, l in zip(names, labels) if l == k) for g in groups)
                 for k in set(labels))
@@ -130,7 +122,6 @@ def _purity(z: np.ndarray, names: list[str], groups: list[set[str]]) -> float:
 
 
 def sentences(out: Path, rng: np.random.Generator, lr: float, log=print) -> dict:
-    """31 input, 150 hidden, 31 output; 10,000 sentences; 6 passes; predict the next word."""
     sents = tasks.sentences(10_000, rng)
     stream = [w for s in sents for w in s]
     x = tasks.one_hot_words(stream)

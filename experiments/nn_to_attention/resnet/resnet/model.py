@@ -1,16 +1,3 @@
-"""The CIFAR-10 networks of Sec. 4.2.
-
-    3x3 conv, 16 filters                     32x32
-    n blocks of two 3x3 convs, 16 filters    32x32
-    n blocks of two 3x3 convs, 32 filters    16x16  (first conv has stride 2)
-    n blocks of two 3x3 convs, 64 filters     8x8   (first conv has stride 2)
-    global average pool -> 10-way fc -> softmax
-
-That is 6n+2 weighted layers. Every conv is followed by BN. The residual version adds an
-identity shortcut around each pair of 3x3 convs, zero-padding the extra channels when the
-width doubles (option A), so plain and residual nets have exactly the same parameters.
-"""
-
 from __future__ import annotations
 
 import torch
@@ -28,7 +15,6 @@ class Block(nn.Module):
         self.residual, self.stride, self.extra = residual, stride, cout - cin
 
     def shortcut(self, x: torch.Tensor) -> torch.Tensor:
-        # Option A: subsample and zero-pad the new channels; no parameters.
         if self.stride > 1:
             x = x[:, :, ::self.stride, ::self.stride]
         return F.pad(x, (0, 0, 0, 0, 0, self.extra)) if self.extra else x
@@ -57,7 +43,6 @@ class CifarNet(nn.Module):
         self.blocks = nn.Sequential(*blocks)
         self.fc = nn.Linear(64, num_classes)
 
-        # He et al. 2015 [13] initialization, as the paper specifies.
         for m in self.modules():
             if isinstance(m, (nn.Conv2d, nn.Linear)):
                 nn.init.kaiming_normal_(m.weight, mode="fan_in", nonlinearity="relu")

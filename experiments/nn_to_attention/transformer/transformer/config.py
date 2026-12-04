@@ -1,6 +1,3 @@
-"""Settings. `base` and `big` are the paper's (Sec. 5, Table 3); `mac` keeps the method and shrinks
-the scale. Each Table 3 row is a named variant: a set of overrides on top of the base model."""
-
 from __future__ import annotations
 
 from dataclasses import asdict, dataclass
@@ -10,26 +7,26 @@ import yaml
 
 @dataclass
 class Config:
-    layers: int = 6                  # N
+    layers: int = 6
     d_model: int = 512
     d_ff: int = 2048
-    heads: int = 8                   # h
-    d_k: int = 0                     # 0 = d_model / heads
+    heads: int = 8
+    d_k: int = 0
     d_v: int = 0
-    dropout: float = 0.1             # P_drop
-    label_smoothing: float = 0.1     # eps_ls
-    learned_positions: bool = False  # Table 3 (E)
-    vocab: int = 37_000              # shared BPE vocabulary (Sec. 5.1)
-    max_len: int = 256               # drop training pairs longer than this (tokens per side)
-    batch_tokens: int = 25_000       # per side, per optimizer step (Sec. 5.1)
-    micro_tokens: int = 25_000       # per forward pass; smaller values accumulate gradients
+    dropout: float = 0.1
+    label_smoothing: float = 0.1
+    learned_positions: bool = False
+    vocab: int = 37_000
+    max_len: int = 256
+    batch_tokens: int = 25_000
+    micro_tokens: int = 25_000
     warmup: int = 4000
     steps: int = 100_000
-    save_every: int = 1500           # "10-minute intervals" at 0.4 s/step
-    average_last: int = 5            # checkpoints averaged for the test set
+    save_every: int = 1500
+    average_last: int = 5
     beam: int = 4
-    length_penalty: float = 0.6      # alpha
-    max_pairs: int = 0               # 0 = all ~4.5M training pairs
+    length_penalty: float = 0.6
+    max_pairs: int = 0
     device: str = "auto"
     seed: int = 0
     data_dir: str = "data"
@@ -55,7 +52,6 @@ PRESETS = {
             "max_pairs": 1_000_000},
 }
 
-# Table 3, rows (A)-(E): overrides of the base model, and the paper's dev results (PPL, BLEU, params in M).
 TABLE3 = {
     "base":     ([], (4.92, 25.8, 65)),
     "A-h1":     (["heads=1", "d_k=512", "d_v=512"], (5.29, 24.9, None)),

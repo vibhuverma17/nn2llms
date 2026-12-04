@@ -1,10 +1,3 @@
-"""The five taggers of Sec. 2-3: LSTM, BI-LSTM, CRF, LSTM-CRF and BI-LSTM-CRF.
-
-All read 50-d word embeddings (Senna or random). The LSTM variants add a 300-unit LSTM (per
-direction); the CRF variants replace the per-word softmax with a linear-chain CRF, which scores
-whole tag sequences with learned tag-to-tag transitions and is decoded with Viterbi.
-"""
-
 from __future__ import annotations
 
 import torch
@@ -16,12 +9,11 @@ KINDS = ["lstm", "bilstm", "crf", "lstm-crf", "bilstm-crf"]
 class CRF(nn.Module):
     def __init__(self, n_tags: int) -> None:
         super().__init__()
-        self.trans = nn.Parameter(torch.zeros(n_tags, n_tags))   # trans[i, j]: score of tag i -> tag j
+        self.trans = nn.Parameter(torch.zeros(n_tags, n_tags))
         self.start = nn.Parameter(torch.zeros(n_tags))
         self.end = nn.Parameter(torch.zeros(n_tags))
 
     def nll(self, emissions: torch.Tensor, tags: torch.Tensor) -> torch.Tensor:
-        """emissions: (time, tags) for one sentence; returns -log p(tags | sentence)."""
         gold = self.start[tags[0]] + emissions[0, tags[0]] + self.end[tags[-1]]
         gold = gold + (self.trans[tags[:-1], tags[1:]] + emissions[torch.arange(1, len(tags)), tags[1:]]).sum()
         alpha = self.start + emissions[0]

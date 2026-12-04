@@ -1,8 +1,3 @@
-"""Training (Sec. 5.3-5.4): Adam (0.9, 0.98, 1e-9) with
-lrate = d_model^-0.5 * min(step^-0.5, step * warmup^-1.5), label-smoothed cross-entropy, ~25k source
-and ~25k target tokens per step (accumulated over smaller passes if needed). Checkpoints every
-`save_every` steps; the run resumes from the last one."""
-
 from __future__ import annotations
 
 import json
@@ -34,7 +29,6 @@ def lrate(step: int, cfg: Config) -> float:
 
 @torch.no_grad()
 def dev_perplexity(model: Transformer, pairs, pad: int, bos: int, device, max_tokens: int) -> float:
-    """Per-wordpiece perplexity without label smoothing, as in Table 3."""
     model.eval()
     nll, n = 0.0, 0
     for idx in token_batches(pairs, max_tokens, random.Random(0), shuffle=False):

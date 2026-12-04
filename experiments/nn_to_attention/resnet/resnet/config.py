@@ -1,5 +1,3 @@
-"""Experiment configuration. Defaults are the paper's CIFAR-10 settings (Sec. 4.2)."""
-
 from __future__ import annotations
 
 from dataclasses import asdict, dataclass, field
@@ -10,14 +8,14 @@ import yaml
 
 @dataclass
 class ModelConfig:
-    depth: int = 20               # 6n+2: 20, 32, 44, 56, 110, 1202
-    residual: bool = True         # False gives the plain counterpart
+    depth: int = 20
+    residual: bool = True
 
 
 @dataclass
 class DataConfig:
     root: str = "data"
-    fake: bool = False            # random tensors instead of CIFAR-10, for a pipeline check
+    fake: bool = False
 
 
 @dataclass
@@ -27,7 +25,7 @@ class OptimConfig:
     weight_decay: float = 1e-4
     milestones: list[int] = field(default_factory=lambda: [32_000, 48_000])
     gamma: float = 0.1
-    warmup_lr: float | None = None   # ResNet-110: 0.01 until training error < 80%
+    warmup_lr: float | None = None
     warmup_until_err: float = 80.0
 
 
@@ -55,7 +53,6 @@ class Config:
 
 
 def make_config(overrides: Iterable[str] = ()) -> Config:
-    """Paper defaults plus `section.key=value` overrides."""
     cfg = Config()
     for item in overrides:
         key, sep, value = item.partition("=")

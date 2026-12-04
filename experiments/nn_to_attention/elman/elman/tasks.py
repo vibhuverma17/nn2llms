@@ -1,18 +1,12 @@
-"""The four input streams of the paper, generated from its descriptions."""
-
 from __future__ import annotations
 
 import numpy as np
-
-# ---- Temporal XOR: pairs of random bits, each followed by their XOR.
 
 
 def xor_stream(n_bits: int, rng: np.random.Generator) -> np.ndarray:
     pairs = rng.integers(0, 2, (n_bits // 3, 2))
     return np.column_stack([pairs, pairs[:, 0] ^ pairs[:, 1]]).ravel().astype(float)
 
-
-# ---- Letter sequences (Table 1): consonants b, d, g replaced by ba, dii, guuu.
 
 LETTER_FEATURES = ["Consonant", "Vowel", "Interrupted", "High", "Back", "Voiced"]
 LETTER_CODES = {
@@ -29,10 +23,6 @@ def letter_stream(n_consonants: int, rng: np.random.Generator) -> str:
 def encode_letters(text: str) -> np.ndarray:
     return np.array([LETTER_CODES[c] for c in text], dtype=float)
 
-
-# ---- Letters in words: sentences from a 15-word lexicon, letters as 5-bit codes, no word breaks.
-# The paper gives the lexicon size and a sample ("many years ago a boy and girl lived by the sea
-# they played happily", Fig. 6) but not the generator, so this grammar is a reconstruction.
 
 WORD_GRAMMAR = {
     "S": [["TIME", "NP", "VP"], ["NP", "VP"], ["NP", "VP", "PLACE"], ["TIME", "NP", "VP", "PLACE"]],
@@ -61,12 +51,8 @@ def word_sentences(n_sentences: int, rng: np.random.Generator) -> list[list[str]
 
 
 def encode_alphabet(text: str) -> np.ndarray:
-    """Table 2's 5-bit codes: a letter's position in the alphabet, in binary (a = 00001)."""
     return np.array([[int(b) for b in format(ord(c) - 96, "05b")] for c in text], dtype=float)
 
-
-# ---- Sentences (Tables 3 and 4): 29 words, 16 templates, one bit per word in a 31-bit vector.
-# Table 3 lists only example words; the full 29-word lexicon is filled in from Fig. 7's leaves.
 
 CATEGORIES = {
     "NOUN-HUM": ["man", "woman", "boy", "girl"],
@@ -113,8 +99,6 @@ def one_hot_words(words: list[str]) -> np.ndarray:
 
 
 def successor_likelihoods(sents: list[list[str]]) -> np.ndarray:
-    """Sec. 'Simple Sentences': for each word, the empirical distribution of the next word among all
-    sentences identical up to that word. One 31-d probability vector per position in the stream."""
     stream = [w for s in sents for w in s]
     keys, pos = [], 0
     for s in sents:

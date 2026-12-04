@@ -1,7 +1,3 @@
-"""Training (Appendix B.2): Adadelta (rho 0.95, eps 1e-6), gradient L2 norm rescaled to at most 1,
-minibatches of 80, for a fixed wall-clock budget. Checkpoints the model with the best
-validation likelihood and resumes from the last checkpoint."""
-
 from __future__ import annotations
 
 import json
@@ -25,7 +21,6 @@ def select_device(name: str) -> torch.device:
 
 
 def pad(seqs: list[list[int]], device) -> tuple[torch.Tensor, torch.Tensor]:
-    """(time, batch) ids and mask."""
     width = max(map(len, seqs))
     ids = torch.tensor([s + [0] * (width - len(s)) for s in seqs], device=device).T
     mask = torch.tensor([[1] * len(s) + [0] * (width - len(s)) for s in seqs], device=device, dtype=torch.bool).T

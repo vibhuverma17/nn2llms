@@ -1,10 +1,3 @@
-"""JSB Chorales with Boulanger-Lewandowski's (2012) train/valid/test split, at quarter-note resolution.
-
-The original host (www-etud.iro.umontreal.ca/~boulanni) is offline; this is the same data and
-split, mirrored at github.com/czhuang/JSB-Chorales-dataset. Each sequence is a list of time steps,
-each a list of MIDI notes in 21..108, turned into an 88-dimensional binary piano roll.
-"""
-
 from __future__ import annotations
 
 import pickle

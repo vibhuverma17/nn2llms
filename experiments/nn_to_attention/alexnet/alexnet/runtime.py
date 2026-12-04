@@ -1,5 +1,3 @@
-"""Device selection, seeding and mixed precision."""
-
 from __future__ import annotations
 
 import contextlib

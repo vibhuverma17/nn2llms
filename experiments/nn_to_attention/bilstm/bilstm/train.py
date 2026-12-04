@@ -1,7 +1,3 @@
-"""Training and chunk-level F1 (Sec. 4.3): SGD with learning rate 0.1, one sentence per update,
-up to 10 epochs, keeping the epoch with the best validation F1. The gradient norm is clipped at 5,
-which the paper does not mention; it keeps plain SGD at 0.1 stable on whole-sentence losses."""
-
 from __future__ import annotations
 
 import random
@@ -14,7 +10,6 @@ from bilstm.model import Tagger
 
 
 def chunks(tags: list[str]) -> set[tuple[int, int, str]]:
-    """(start, end, type) spans from BIO tags, following conlleval: I-X after O or another type starts a chunk."""
     spans, start, kind = set(), None, None
     for i, t in enumerate(tags + ["O"]):
         boundary = t == "O" or t.startswith("B-") or (t.startswith("I-") and t[2:] != kind)

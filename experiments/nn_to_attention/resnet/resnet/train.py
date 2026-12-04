@@ -1,5 +1,3 @@
-"""Train one network for 64k iterations, logging training and test error as in Fig. 6."""
-
 from __future__ import annotations
 
 import contextlib
@@ -51,7 +49,6 @@ def evaluate(model: nn.Module, data: Cifar10, cfg: Config, device) -> tuple[floa
 
 @torch.no_grad()
 def layer_response_std(model: nn.Module, data: Cifar10) -> list[float]:
-    """Fig. 7: std of every 3x3 layer's output after BN, before ReLU/addition, over the test set."""
     bns = [m for m in model.modules() if isinstance(m, nn.BatchNorm2d)]
     sums = [[0.0, 0.0, 0] for _ in bns]
 
@@ -72,8 +69,6 @@ def layer_response_std(model: nn.Module, data: Cifar10) -> list[float]:
 
 
 def train(cfg: Config, name: str, log=print) -> dict:
-    """Writes config.yaml, history.jsonl, last.pt and results.json to <output_dir>/<name>,
-    resuming from last.pt if it exists."""
     torch.manual_seed(cfg.train.seed)
     device = select_device(cfg.train.device)
     out = Path(cfg.train.output_dir) / name

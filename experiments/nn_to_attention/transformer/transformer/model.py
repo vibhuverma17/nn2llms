@@ -1,14 +1,3 @@
-"""The Transformer of Sec. 3, exactly as described.
-
-- Scaled dot-product attention: softmax(Q K^T / sqrt(d_k)) V, with h heads of size d_k / d_v.
-- Each sub-layer is wrapped as LayerNorm(x + Dropout(Sublayer(x))) (post-norm, as in the paper).
-- Position-wise FFN: max(0, x W1 + b1) W2 + b2.
-- Sinusoidal positional encodings (or learned ones, Table 3 row E), added to the embeddings,
-  followed by dropout.
-- One weight matrix shared by the source embedding, the target embedding and the pre-softmax
-  projection; embeddings are multiplied by sqrt(d_model) (Sec. 3.4).
-"""
-
 from __future__ import annotations
 
 import math
@@ -30,7 +19,6 @@ class MultiHeadAttention(nn.Module):
         self.o = nn.Linear(self.h * self.dv, cfg.d_model)
 
     def forward(self, x: torch.Tensor, memory: torch.Tensor, mask: torch.Tensor) -> torch.Tensor:
-        """x: (B, Tq, d), memory: (B, Tk, d), mask: broadcastable to (B, 1, Tq, Tk), True = may attend."""
         B, Tq, _ = x.shape
         Tk = memory.shape[1]
         q = self.q(x).view(B, Tq, self.h, self.dk).transpose(1, 2)
@@ -77,7 +65,6 @@ class DecoderLayer(nn.Module):
 
 
 def sinusoids(length: int, d: int) -> torch.Tensor:
-    """PE(pos, 2i) = sin(pos / 10000^(2i/d)), PE(pos, 2i+1) = cos(pos / 10000^(2i/d))."""
     pos = torch.arange(length).float()[:, None]
     div = torch.exp(torch.arange(0, d, 2).float() * (-math.log(10000.0) / d))
     pe = torch.zeros(length, d)
@@ -115,7 +102,6 @@ class Transformer(nn.Module):
         return x, src_mask
 
     def decode(self, tgt_in: torch.Tensor, memory: torch.Tensor, src_mask: torch.Tensor) -> torch.Tensor:
-        """Logits over the shared vocabulary for every target position."""
         T = tgt_in.shape[1]
         causal = torch.ones(T, T, dtype=torch.bool, device=tgt_in.device).tril()
         tgt_mask = causal[None, None] & (tgt_in != self.pad)[:, None, None, :]

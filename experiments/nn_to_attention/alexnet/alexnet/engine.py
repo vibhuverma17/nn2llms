@@ -1,5 +1,3 @@
-"""Training and evaluation loops."""
-
 from __future__ import annotations
 
 import time
@@ -70,8 +68,6 @@ def train_one_epoch(model: nn.Module, loader, optimizer, device, epoch: int, cfg
 
 @torch.no_grad()
 def evaluate(models: list[nn.Module], loader, device, cfg: TrainConfig) -> dict:
-    """Error rates of the softmax averaged over `models` (Table 2's "5 CNNs") and, for
-    (B, 10, C, H, W) batches, over the ten test patches of Sec. 4.1."""
     for m in models:
         m.eval()
     nll, correct1, correct5, seen = 0.0, 0, 0, 0

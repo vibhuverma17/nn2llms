@@ -1,6 +1,3 @@
-"""The paper's results next to ours. Elman reports mostly patterns (error curves, cluster trees),
-so most rows are checks of a stated pattern; the sentence simulation also has numbers."""
-
 from __future__ import annotations
 
 import json

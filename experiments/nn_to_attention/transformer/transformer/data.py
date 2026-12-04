@@ -1,8 +1,3 @@
-"""WMT'14 English->German (Sec. 5.1): ~4.5M training pairs, newstest2013 for development and
-newstest2014 (3,003 sentences) for test, from Hugging Face's wmt/wmt14. Text is Moses-tokenized and
-split by one byte-pair encoding shared by both languages, then batched by approximate length so
-each batch holds about `batch_tokens` source and target tokens."""
-
 from __future__ import annotations
 
 import json
@@ -28,7 +23,6 @@ def _pairs(filename: str) -> list[tuple[str, str]]:
 
 
 def prepare(cfg: Config) -> Path:
-    """Moses-tokenize, learn the shared BPE, encode. Cached per (pairs, vocab, length) setting."""
     out = Path(cfg.data_dir) / f"wmt14-ende-p{cfg.max_pairs}-v{cfg.vocab}-l{cfg.max_len}"
     if (out / "train.pt").exists():
         return out
@@ -72,7 +66,6 @@ def load(cfg: Config):
 
 
 def token_batches(pairs: list, max_tokens: int, rng: random.Random, shuffle: bool = True):
-    """Group pairs of similar length so each batch holds about max_tokens per side (padding included)."""
     order = sorted(range(len(pairs)), key=lambda i: (len(pairs[i][1]), len(pairs[i][0])))
     batches, cur, width = [], [], 0
     for i in order:
@@ -90,7 +83,6 @@ def token_batches(pairs: list, max_tokens: int, rng: random.Random, shuffle: boo
 
 
 def collate(pairs: list, idx: list[int], pad: int, bos: int, device):
-    """(src, tgt_in, tgt_out) padded tensors; tgt_in starts with <s>, tgt_out ends with </s>."""
     src_len = max(len(pairs[i][0]) for i in idx)
     tgt_len = max(len(pairs[i][1]) for i in idx)
     src = torch.full((len(idx), src_len), pad, dtype=torch.long)

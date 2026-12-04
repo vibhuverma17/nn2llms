@@ -1,14 +1,3 @@
-"""Turn the official ILSVRC-2012 archives into the paper's 256x256 training data (Sec. 2).
-
-Every image is rescaled so its shorter side is 256 and the central 256x256 patch is kept,
-exactly as the paper does.
-
-Expected in the archive directory (from image-net.org, after accepting its terms):
-    ILSVRC2012_img_train.tar         138 GB, 1,281,167 images
-    ILSVRC2012_img_val.tar           6.3 GB, 50,000 images
-    ILSVRC2012_devkit_t12.tar.gz     validation labels and class names
-"""
-
 from __future__ import annotations
 
 import io
@@ -81,7 +70,7 @@ def _val_jobs(archive: Path, out: Path, labels: list[str], size: int, quality: i
         for member in tar:
             if not member.isfile():
                 continue
-            index = int(Path(member.name).stem.split("_")[-1]) - 1  # ILSVRC2012_val_00000001
+            index = int(Path(member.name).stem.split("_")[-1]) - 1
             items.append((Path(member.name).name, labels[index], tar.extractfile(member).read()))
             if len(items) == chunk:
                 yield _process_val, (items, out, size, quality)

@@ -1,8 +1,3 @@
-"""CIFAR-10 kept on the device, with the paper's preprocessing and augmentation (Sec. 4.2):
-per-pixel mean subtracted; for training, pad 4 pixels on each side, take a random 32x32 crop,
-and flip horizontally at random. Testing uses the original 32x32 image only.
-"""
-
 from __future__ import annotations
 
 import torch
@@ -24,12 +19,12 @@ class Cifar10:
             test_x, test_y = torch.from_numpy(test.data), torch.tensor(test.targets)
 
         def to_device(x):
-            return x.permute(0, 3, 1, 2).contiguous().to(device)  # uint8, NCHW
+            return x.permute(0, 3, 1, 2).contiguous().to(device)
 
         self.device = device
         self.train_x, self.train_y = to_device(train_x), train_y.to(device)
         self.test_x, self.test_y = to_device(test_x), test_y.to(device)
-        self.mean = self.train_x.float().mean(0) / 255  # the per-pixel mean image
+        self.mean = self.train_x.float().mean(0) / 255
 
     def _normalize(self, x: torch.Tensor) -> torch.Tensor:
         return x.float() / 255 - self.mean
@@ -47,7 +42,6 @@ class Cifar10:
         return torch.where(flip[:, None, None, None], out.flip(3), out)
 
     def train_batches(self, batch_size: int, generator: torch.Generator):
-        """Endless shuffled, augmented batches; each pass over the data is reshuffled."""
         n = self.train_x.size(0)
         while True:
             order = torch.randperm(n, generator=generator).to(self.device)

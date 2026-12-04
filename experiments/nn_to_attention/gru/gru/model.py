@@ -1,10 +1,3 @@
-"""The three recurrent units compared in Sec. 3, each driving a logistic output per note.
-
-tanh:  h_t = tanh(W x_t + U h_{t-1})
-LSTM:  Graves (2013) version, with diagonal peephole weights V from the cell to the gates
-GRU:   h_t = (1 - z) h_{t-1} + z tanh(W x_t + U (r * h_{t-1})),  z, r = sigmoid(W x_t + U h_{t-1})
-"""
-
 from __future__ import annotations
 
 import torch
@@ -57,19 +50,16 @@ class GRUCell(nn.Module):
 
 
 CELLS = {"tanh": TanhCell, "lstm": PeepholeLSTMCell, "gru": GRUCell}
-UNITS = {"tanh": 100, "lstm": 36, "gru": 46}   # Table 1, polyphonic music
+UNITS = {"tanh": 100, "lstm": 36, "gru": 46}
 
 
 class MusicRNN(nn.Module):
-    """Models p(x_t | x_<t) for binary piano-roll frames: one logistic output per note."""
-
     def __init__(self, kind: str, n_notes: int = 88, units: int | None = None) -> None:
         super().__init__()
         self.cell = CELLS[kind](n_notes, units or UNITS[kind])
         self.out = nn.Linear(self.cell.n, n_notes)
 
     def forward(self, frames: torch.Tensor) -> torch.Tensor:
-        """frames: (time, batch, notes) -> logits for each frame given only the frames before it."""
         T, B, N = frames.shape
         inputs = torch.cat([frames.new_zeros(1, B, N), frames[:-1]])
         state = frames.new_zeros(B, self.cell.state_size)

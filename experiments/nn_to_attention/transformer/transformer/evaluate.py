@@ -1,11 +1,3 @@
-"""Inference and BLEU (Sec. 6.1).
-
-Test set: the average of the last checkpoints (5 for base, 20 for big). Beam size 4, length penalty
-lp(Y) = ((5 + |Y|) / 6)^alpha with alpha = 0.6 (Wu et al., 2016), output length at most input + 50.
-BLEU is tokenized BLEU on Moses-tokenized text with hyphenated compounds split (the convention of
-the paper's tensor2tensor scripts); detokenized sacreBLEU is reported alongside.
-"""
-
 from __future__ import annotations
 
 import re

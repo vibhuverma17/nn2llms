@@ -1,16 +1,3 @@
-"""AlexNet as described in Section 3 of the paper.
-
-    conv1  96 x 11x11, stride 4, pad 2  -> ReLU -> LRN -> maxpool 3/2   224 -> 55 -> 27
-    conv2 256 x  5x5,  pad 2, groups 2  -> ReLU -> LRN -> maxpool 3/2    27 -> 13
-    conv3 384 x  3x3,  pad 1            -> ReLU                           13
-    conv4 384 x  3x3,  pad 1, groups 2  -> ReLU                           13
-    conv5 256 x  3x3,  pad 1, groups 2  -> ReLU -> maxpool 3/2           13 -> 6
-    dropout -> fc6 4096 -> ReLU -> dropout -> fc7 4096 -> ReLU -> fc8
-
-`groups=2` reproduces the two-GPU layout: conv2, conv4 and conv5 only see the kernel
-maps on their own GPU, while conv3 and the FC layers see all of them.
-"""
-
 from __future__ import annotations
 
 from collections import OrderedDict
@@ -23,7 +10,7 @@ from alexnet.config import Config, ModelConfig
 
 
 def paper_lrn() -> nn.LocalResponseNorm:
-    # Sec. 3.3: k=2, n=5, alpha=1e-4, beta=0.75. PyTorch divides alpha by n; the paper does not.
+    # PyTorch divides alpha by n; the paper does not.
     return nn.LocalResponseNorm(size=5, alpha=1e-4 * 5, beta=0.75, k=2.0)
 
 
@@ -81,7 +68,6 @@ class AlexNet(nn.Module):
     def reset_parameters(self, init: str = "paper") -> None:
         if init not in ("paper", "kaiming"):
             raise ValueError(f"Unknown init {init!r}; expected 'paper' or 'kaiming'")
-        # Sec. 5: biases of 1 give the ReLUs positive inputs early in training.
         ones = {"conv2", "conv4", "conv5", "fc6", "fc7"}
         for name, module in self.named_modules():
             if not isinstance(module, (nn.Conv2d, nn.Linear)):
@@ -98,15 +84,6 @@ class AlexNet(nn.Module):
 
 
 class LeNet5(nn.Module):
-    """LeNet-5 (LeCun et al., 1998), the CNN AlexNet scaled up, with RGB input and a C-way output.
-
-    The image is averaged down to LeNet's 32x32 input (224 / 7 = 32), then
-        conv1 6 x 5x5 -> tanh -> avgpool 2   32 -> 28 -> 14
-        conv2 16 x 5x5 -> tanh -> avgpool 2  14 -> 10 -> 5
-        fc 120 -> tanh -> fc 84 -> tanh -> fc C
-    No ReLU, no dropout, no LRN, no overlapping pooling: the pieces AlexNet added are all absent.
-    """
-
     def __init__(self, num_classes: int = 1000) -> None:
         super().__init__()
         self.features = nn.Sequential(OrderedDict([

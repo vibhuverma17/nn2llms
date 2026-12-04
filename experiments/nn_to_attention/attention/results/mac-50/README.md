@@ -38,8 +38,7 @@ RNNsearch can look up any source word when it needs it.
 
 **2. Fig. 2's shape reproduces.** The encoder–decoder falls steadily with length, from 8.4 BLEU on
 1–10-word sentences to 2.0 on 51–60 words, a 4× drop. RNNsearch stays flat at 16–18 and is even
-slightly better on long sentences. That is the paper's central claim: the fixed-length vector is the
-bottleneck, and attention removes it.
+slightly better on long sentences. That is the paper's central claim.
 
 **3. The model learns alignments with no alignment supervision.** Each row of Fig. 3 shows where the
 decoder looked while writing one French word.
@@ -65,10 +64,10 @@ NLL 2.97 and 2.44). From the first test sentences (all five are in `results.json
 - RNNencdec produces fluent French that drifts away from the source. It invents a bridge, an island
   and a year, and long sentences repeat ("l' autoroute de l' autoroute de l' autoroute").
 - RNNsearch stays with the source, word for word, but makes small grammar mistakes.
-- Names, rare words and numbers become `<unk>` because the vocabulary has 20k words. The paper had the
-  same problem, which is why it reports a no-UNK score, and the subword vocabularies of later systems fixed it.
+- Names, rare words and numbers become `<unk>` because the vocabulary has 20k words. The paper had
+  the same problem, which is why it reports a no-UNK score; later systems fixed it with subwords.
 - Some training text uses the typographic apostrophe (l ’) while the references use the straight one
-  (l'). Neither model knows which one the references use, so both lose a little BLEU on every elision.
+  (l'). Neither model knows which the references use, so both lose a little BLEU on every elision.
 
 Not run: the 30-word models, RNNsearch-50\* (trained until convergence), and Moses.
 
@@ -78,8 +77,8 @@ Not run: the 30-word models, RNNsearch-50\* (trained until convergence), and Mos
 - `results.json`: BLEU (all, no UNK, by length), five test translations per model, and the attention
   weights behind Fig. 3
 - `history-rnnencdec-50.jsonl`, `history-rnnsearch-50.jsonl`: training and validation NLL every 2,000 updates
-- `train.log`: the run's log, with repeated sacreBLEU warnings removed. The scoring is on purpose
-  tokenized, like the paper's multi-bleu.perl.
+- `train.log`: the run's log, with repeated sacreBLEU warnings removed (the scoring is tokenized on
+  purpose, like the paper's multi-bleu.perl)
 - `figures/`: Fig. 2 (BLEU by length) and Fig. 3 (alignments)
 
 Checkpoints and the dataset are not included.

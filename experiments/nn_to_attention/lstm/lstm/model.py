@@ -1,14 +1,3 @@
-"""The original 1997 LSTM (Sec. 4), and a plain recurrent net for comparison.
-
-Memory cell block j has an input gate in_j, an output gate out_j and `block_size` cells. For cell c:
-    s_c(t) = s_c(t-1) + y_in(t) * g(net_c(t))        no forget gate (added by Gers et al. 2000)
-    y_c(t) = y_out(t) * h(s_c(t))
-with g in [-2, 2] and h in [-1, 1], both scaled logistic functions. Gates and cells see the input
-and the previous activations of every cell and gate; the output layer sees only the cells.
-Truncated gradient: errors reaching the net inputs of cells and gates are not propagated back in
-time, so the only path through time is the cell state (the "constant error carousel").
-"""
-
 from __future__ import annotations
 
 import torch
@@ -24,7 +13,6 @@ class OriginalLSTM(nn.Module):
         hidden = self.cells + 2 * blocks
         self.W_x = nn.Parameter(torch.empty(hidden, n_in).uniform_(-init_range, init_range))
         self.W_r = nn.Parameter(torch.empty(hidden, hidden).uniform_(-init_range, init_range))
-        # Gates are always biased; cells and outputs only where the paper biases "all non-input units".
         self.b_gates = nn.Parameter(torch.empty(2 * blocks).uniform_(-init_range, init_range))
         self.b_cells = nn.Parameter(torch.empty(self.cells).uniform_(-init_range, init_range)) if bias_all else None
         self.out = nn.Linear(self.cells, n_out, bias=bias_all)
@@ -38,7 +26,6 @@ class OriginalLSTM(nn.Module):
                 self.b_gates[blocks + i] = b
 
     def forward(self, x: torch.Tensor) -> torch.Tensor:
-        """x: (time, batch, n_in) -> outputs (time, batch, n_out), logistic."""
         T, B, _ = x.shape
         y_c = x.new_zeros(B, self.cells)
         gates = x.new_zeros(B, 2 * self.blocks)
@@ -62,8 +49,6 @@ class OriginalLSTM(nn.Module):
 
 
 class PlainRNN(nn.Module):
-    """Fully recurrent logistic hidden layer trained with full back-propagation through time."""
-
     def __init__(self, n_in: int, n_out: int, hidden: int, init_range: float) -> None:
         super().__init__()
         self.cell = nn.RNNCell(n_in, hidden, nonlinearity="tanh")

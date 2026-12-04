@@ -1,16 +1,3 @@
-"""RNNencdec and RNNsearch exactly as in Appendix A.
-
-Both use Cho et al.'s gated units:  z, r = sigmoid(W x + U s [+ C c]);
-s_new = (1 - z) * s + z * tanh(W x + U (r * s) [+ C c]).
-
-RNNsearch: a bidirectional encoder gives annotations h_j = [fwd_j; bwd_j]. At decoder step i,
-    e_ij = v_a . tanh(W_a s_{i-1} + U_a h_j),  a_ij = softmax_j(e_ij),  c_i = sum_j a_ij h_j
-RNNencdec: c = tanh(V h_T) from the last encoder state, the same c at every step.
-Both decoders predict y_i from a single maxout layer over U_o s_{i-1} + V_o E y_{i-1} + C_o c_i.
-Initialization (B.1): recurrent matrices orthogonal; W_a, U_a ~ N(0, 0.001^2); v_a and biases 0;
-every other matrix ~ N(0, 0.01^2).
-"""
-
 from __future__ import annotations
 
 import torch
@@ -21,8 +8,6 @@ from attention.config import Config
 
 
 class GatedUnit(nn.Module):
-    """One step of Cho et al.'s gated recurrent unit, with an optional extra input c."""
-
     def __init__(self, n_in: int, n: int, n_ctx: int = 0) -> None:
         super().__init__()
         self.W = nn.Linear(n_in, 3 * n)
@@ -34,7 +19,6 @@ class GatedUnit(nn.Module):
                 nn.init.orthogonal_(block)
 
     def forward(self, x_proj: torch.Tensor, s: torch.Tensor, c: torch.Tensor | None = None) -> torch.Tensor:
-        """x_proj = self.W(x), precomputed for the whole sequence when possible."""
         if self.C is not None:
             x_proj = x_proj + self.C(c)
         w_z, w_r, w_h = x_proj.chunk(3, dim=-1)
@@ -44,7 +28,6 @@ class GatedUnit(nn.Module):
 
 
 def run_rnn(unit: GatedUnit, x: torch.Tensor, mask: torch.Tensor, reverse: bool = False) -> torch.Tensor:
-    """x: (time, batch, dim); padded steps keep the previous state. Returns states (time, batch, n)."""
     proj = unit.W(x)
     s = x.new_zeros(x.shape[1], unit.U.weight.shape[0])
     states = [None] * x.shape[0]
@@ -67,10 +50,10 @@ class Seq2Seq(nn.Module):
         if self.attend:
             self.W_a, self.U_a = nn.Linear(n, cfg.align, bias=False), nn.Linear(2 * n, cfg.align)
             self.v_a = nn.Linear(cfg.align, 1, bias=False)
-            self.W_s = nn.Linear(n, n)                     # s_0 = tanh(W_s bwd_1)
+            self.W_s = nn.Linear(n, n)
         else:
-            self.V = nn.Linear(n, n)                       # c = tanh(V h_T)
-            self.W_s = nn.Linear(n, n)                     # s_0 = tanh(W_s c)
+            self.V = nn.Linear(n, n)
+            self.W_s = nn.Linear(n, n)
         self.dec = GatedUnit(m, n, ctx)
         self.U_o, self.V_o, self.C_o = nn.Linear(n, 2 * l), nn.Linear(m, 2 * l, bias=False), nn.Linear(ctx, 2 * l, bias=False)
         self.W_o = nn.Linear(l, n_tgt)
@@ -99,25 +82,22 @@ class Seq2Seq(nn.Module):
         return c, torch.tanh(self.W_s(c)), None
 
     def context(self, enc, keys, s: torch.Tensor, src_mask: torch.Tensor):
-        """Returns (c_i, attention weights) for decoder state s = s_{i-1}."""
         if not self.attend:
             return enc, None
-        e = self.v_a(torch.tanh(keys + self.W_a(s)[None])).squeeze(-1)    # (src_len, batch)
+        e = self.v_a(torch.tanh(keys + self.W_a(s)[None])).squeeze(-1)
         a = torch.softmax(e.masked_fill(~src_mask, float("-inf")), dim=0)
         return (a[..., None] * enc).sum(0), a
 
     def step(self, y_prev: torch.Tensor, s: torch.Tensor, enc, keys, src_mask):
-        """One decoder step: logits for y_i, the new state s_i and the attention weights."""
         e_y = self.tgt_embed(y_prev)
         c, a = self.context(enc, keys, s, src_mask)
         t = self.U_o(s) + self.V_o(e_y) + self.C_o(c)
-        t = t.view(*t.shape[:-1], -1, 2).max(dim=-1).values          # maxout over pairs
+        t = t.view(*t.shape[:-1], -1, 2).max(dim=-1).values
         logits = self.W_o(t)
         s_new = self.dec(self.dec.W(e_y), s, c)
         return logits, s_new, a
 
     def forward(self, src, src_mask, tgt, tgt_mask, bos: int) -> torch.Tensor:
-        """Teacher-forced mean negative log-likelihood per target word."""
         enc, s, keys = self.encode(src, src_mask)
         y_prev = torch.full_like(tgt[0], bos)
         loss = 0.0

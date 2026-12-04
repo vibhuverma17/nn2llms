@@ -1,12 +1,3 @@
-"""WMT'14 English->French (Sec. 4.1).
-
-The paper trains on a 348M-word subset chosen by Axelrod et al.'s data selection; that subset was
-published on a LIUM page that is no longer online, so this uses the full WMT'14 fr-en training
-corpus from Hugging Face, sampled evenly across its 30 shards. Validation is newstest2013 (the
-paper concatenates newstest2012 and 2013); the test set is newstest2014, 3,003 sentences, as in
-the paper. Text is Moses-tokenized, case kept, and each side keeps its most frequent words.
-"""
-
 from __future__ import annotations
 
 import json
@@ -36,7 +27,6 @@ def _tokenize(pairs, tok_en, tok_fr) -> list[tuple[list[str], list[str]]]:
 
 
 def prepare(cfg: Config) -> Path:
-    """Tokenize and cache train/valid/test once per (shards, pairs, length) setting."""
     out = Path(cfg.data_dir) / f"wmt14-s{cfg.train_shards}-p{cfg.max_pairs}-l{cfg.max_len}.json"
     if out.exists():
         return out
@@ -83,8 +73,6 @@ def load(cfg: Config) -> tuple[dict, Vocab, Vocab]:
 
 
 def batches(pairs: list, src: Vocab, tgt: Vocab, cfg: Config, rng: random.Random):
-    """Appendix B.2: shuffle once, then repeatedly take 1,600 pairs, sort them by length and cut
-    them into 20 minibatches of 80, traversing the data in order."""
     order = list(range(len(pairs)))
     rng.shuffle(order)
     group = cfg.batch * 20

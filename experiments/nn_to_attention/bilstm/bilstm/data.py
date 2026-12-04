@@ -1,10 +1,3 @@
-"""CoNLL-2000 chunking, CoNLL-2003 NER and Senna embeddings (Sec. 4.1 and 4.2.3).
-
-CoNLL-2000 has no validation set; as in the paper, part of the training data is held out.
-CoNLL-2003 uses IOB1 tags; the paper uses BIO2, so they are converted.
-Senna embeddings (130K words x 50 dims) come under Senna's own non-commercial licence.
-"""
-
 from __future__ import annotations
 
 import io
@@ -68,7 +61,6 @@ def load(task: str, root: Path, holdout: int = 1000) -> dict[str, list[Sentence]
 
 
 def normalize(word: str) -> str:
-    """Senna's lookup form: lower case, digits replaced by 0."""
     return re.sub(r"\d", "0", word.lower())
 
 

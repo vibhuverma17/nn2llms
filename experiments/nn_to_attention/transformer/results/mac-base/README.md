@@ -18,9 +18,9 @@ Everything else is the paper's: post-norm residual blocks, sinusoidal positions,
 Adam (0.9, 0.98, 1e-9) with the warm-up schedule, dropout 0.1, label smoothing 0.1, the last 5
 checkpoints averaged, beam 4 with length penalty 0.6.
 
-The run was interrupted by a power cut at step 17,600 and resumed from the step-17,000 checkpoint
-(see the note in `train.log`). The Mac then slept between short wake-ups, so the remaining steps took
-about 5 hours of wall time instead of 1. Neither affects the result. Evaluation took another 70 minutes.
+A power cut stopped the run at step 17,600. It resumed from the step-17,000 checkpoint (see the note
+in `train.log`). The Mac then slept between short wake-ups, so the remaining steps took about 5
+hours of wall time instead of 1. Neither affects the result. Evaluation took another 70 minutes.
 
 ![Dev perplexity per wordpiece during training](perplexity.png)
 
@@ -35,9 +35,9 @@ about 5 hours of wall time instead of 1. Neither affects the result. Evaluation 
 
 **1. The method works at a fraction of the scale.** A 9.6M-parameter Transformer trained for about
 2.3 hours of compute on one Mac reaches 18.5 BLEU. That is about two-thirds of the paper's 27.3, with
-a model 7× smaller and a tenth of the training tokens. For scale: the best systems submitted to the
-WMT'14 English→German task scored around 20 BLEU. The attention-only design trains cleanly from scratch
-with the paper's recipe, and needs no recurrence at any point.
+a model 7× smaller and a tenth of the training tokens. For scale, the best systems submitted to the
+WMT'14 English→German task scored around 20 BLEU. The attention-only design trains cleanly from
+scratch with the paper's recipe.
 
 **2. It was still improving when it stopped.** Dev perplexity fell from 551 at step 1,000 to 8.70 at
 step 30,000, and was still dropping in the last few thousand steps (8.92 → 8.70). The gap to the
@@ -58,8 +58,8 @@ first test sentences (all five are in `results.json`):
 - Rare words are left in English ("apart", "Mayor", "Town Hall"). These come through as BPE pieces
   shared by both languages, so copying them is an easy fallback for a model that hasn't learned the
   translation.
-- Meaning can flip: "even more safety" became "reduced safety". BLEU still gives this sentence partial
-  credit for "Sicherheit für Fußgänger", which is one of the metric's known blind spots.
+- Meaning can flip: "even more safety" became "reduced safety". BLEU still gives that sentence partial
+  credit for "Sicherheit für Fußgänger", one of the metric's known blind spots.
 
 **4. Not tested here: Table 3's variations.** Each variant (heads, key size, depth, dropout, label
 smoothing, learned positions) is another full run of about 2.5 hours. `--experiments table3` runs

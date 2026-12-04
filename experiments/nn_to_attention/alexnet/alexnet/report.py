@@ -1,5 +1,3 @@
-"""Print every result in the paper next to ours."""
-
 from __future__ import annotations
 
 import json

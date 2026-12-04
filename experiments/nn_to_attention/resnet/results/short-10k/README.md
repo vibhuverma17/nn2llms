@@ -9,7 +9,7 @@ uv run python run.py reproduce --experiments fig1,resnet20,resnet56 \
 ```
 
 Everything matches the paper's setup except the length: 10,000 of the 64,000 iterations, all at
-learning rate 0.1, so the learning-rate drops at 32k and 48k never happen. Each run took 3–10 minutes.
+learning rate 0.1, so the drops at 32k and 48k never happen. Each run took 3–10 minutes.
 
 ![Training (dashed) and test (solid) error](figures/fig6.png)
 
@@ -21,8 +21,8 @@ learning rate 0.1, so the learning-rate drops at 32k and 48k never happen. Each 
 | 56 | **42.89% / 44.57%** | 11.16% / 15.90% | 0.85M |
 
 **The degradation problem is reproduced.** Plain-56 has 3× the *training* error of plain-20
-(42.9% vs 14.1%), even though it has every layer plain-20 has plus 36 more. Its curve stays above
-plain-20's for the whole run. The extra layers make the network harder to optimize, not more
+(42.9% vs 14.1%), even though it has every layer plain-20 has plus 36 more, and its curve stays
+above plain-20's for the whole run. The extra layers make the network harder to optimize, not more
 capable.
 
 **Shortcuts remove it.** ResNet-56 has the same layers and parameters as plain-56, plus identity

@@ -1,5 +1,3 @@
-"""Print every result in the paper next to ours, and check each claim the paper makes."""
-
 from __future__ import annotations
 
 import json
@@ -28,7 +26,6 @@ def _monotonic(values: list[float], rising: bool) -> bool:
     return all((b > a) if rising else (b < a) for a, b in zip(values, values[1:]))
 
 
-# (source, claim, runs needed, check)
 CLAIMS = [
     ("Fig. 1", "plain-56 has higher training error than plain-20", ["plain20", "plain56"],
      lambda r: r["plain56"]["train_err"] > r["plain20"]["train_err"]),

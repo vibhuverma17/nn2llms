@@ -38,17 +38,16 @@ the words before it. That hurts most for names, where the word after often decid
 
 **3. A CRF on top helps further, but by less.** Adding the CRF layer gains 3.7 / 6.2 points over the
 plain LSTM, and 0.7 / 1.5 over the BI-LSTM. Scoring the whole tag sequence stops invalid sequences
-like `O I-PER`. Once the network can already see both sides of each word, there are fewer of those
-mistakes left to fix. The smaller gain on BI-LSTM (0.7 on chunking) is about the size one run
-can't settle.
+like `O I-PER`, and once the network can see both sides of each word there are fewer of those
+mistakes left to fix. The 0.7 gain on chunking is about the size one run can't settle.
 
 **4. Features learned from context beat a model with no context.** The CRF alone, with word features
 only, is the weakest model on chunking (86.5) and close to the weakest on NER (74.7). Everything
 with an LSTM in it does better.
 
 **5. NER validation scores are about 5 points above test** for every model (e.g. 91.1 vs 86.1 for
-BI-LSTM-CRF). CoNLL-2003's test set is known to be harder than its development set (newer articles,
-more unseen names), and the paper's numbers show a similar gap. The ranking is the same on both.
+BI-LSTM-CRF). CoNLL-2003's test set is harder than its development set (newer articles, more unseen
+names), and the paper's numbers show a similar gap. The ranking is the same on both.
 
 **6. The models train fast and plateau early.** Most reach their best validation F1 within 4–9
 epochs, so the paper's 10-epoch cap is enough. The CRF's curve is the noisiest (see the drop at
@@ -62,7 +61,7 @@ and POS tagging, which needs the LDC-licensed Penn Treebank.
 
 - `report.txt`: `run.py report` output, paper vs ours and the paper's claims checked
 - `results.json`: validation and test F1 for every run, and validation F1 and wall time per epoch
-- `train.log`: the training log (one line per epoch)
+- `train.log`: one line per epoch
 - `curves.png`, drawn by `plot.py`: `uv run --with matplotlib python results/senna/plot.py`
 
 Embeddings, datasets and checkpoints are not included.
