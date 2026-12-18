@@ -60,9 +60,3 @@ Reading a sentence in both directions gives every word its full context, and a C
 ![The Transformer's encoder and decoder sub-layers lighting up in order](gifs/nn_to_attention/transformer.gif)
 
 Recurrence isn't needed: attention alone translates better, trains in parallel, and puts any two tokens one step apart, the design LLMs are built on.
-
-## GIFs
-
-[`gifs/make_gifs.py`](gifs/make_gifs.py) draws every animation on the page and in these READMEs:
-`uv run --with pillow python gifs/make_gifs.py`. They go in one folder per part, as under
-`experiments/`: `gifs/nn_to_attention/`, `gifs/embeddings/` (none yet) and `gifs/attention_to_llms/`.
