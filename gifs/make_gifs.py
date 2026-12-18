@@ -97,6 +97,9 @@ class Frame:
             right = (x1 - size * math.cos(ang + 0.45), y1 - size * math.sin(ang + 0.45))
             self.d.polygon([(x1, y1), left, right], fill=color)
 
+    def dot(self, cx, cy, color=EDGE, r=3) -> None:
+        self.d.ellipse(self._xy(cx - r, cy - r, cx + r, cy + r), fill=color)
+
     def bar(self, x, y_base, w, h, color) -> None:
         self.d.rectangle(self._xy(x - w / 2, y_base - h, x + w / 2, y_base), fill=color)
 
@@ -293,14 +296,15 @@ def rnn():
 
 def lstm():
     steps = [
-        ("in", "Inputs: the previous hidden state h(t-1) and the current input x(t)"),
-        ("f", "Forget gate f = σ(·) decides what to erase from the cell state"),
+        ("in", "Two separate inputs: the previous hidden state h(t-1) (weights U) and the current input x(t) (weights W)"),
+        ("f", "Forget gate f = σ(W_f x + U_f h + b_f) decides what to erase from the cell state"),
         ("ig", "Input gate i = σ(·) decides what to write; candidate g = tanh(·) is the content"),
         ("c", "Update by addition: c(t) = f · c(t-1) + i · g (element-wise)"),
         ("o", "Output gate: h(t) = o · tanh(c(t))"),
         ("flow", "The additive cell-state path keeps gradients alive across many steps"),
     ]
     gx = {"f": 250, "i": 380, "g": 470, "o": 620}
+    gy, hy, xy = 230, 262, 286  # gate row, h(t-1) line, x(t) line
     frames = []
     for key, caption in steps:
         f = Frame("Inside an LSTM cell", "Part 5", caption)
@@ -314,25 +318,31 @@ def lstm():
         f.circle(425, top, 16, "+", ACTIVE if key == "c" else IDLE)
         f.circle(425, 150, 16, "×", ACTIVE if key == "ig" else IDLE)
         f.box(gx["o"], 140, 64, 28, "tanh", ACTIVE if key == "o" else IDLE, IDLE_EDGE, 13, "#ffffff" if key == "o" else INK)
-        f.circle(gx["o"], 195, 16, "×", ACTIVE if key == "o" else IDLE)
+        f.circle(gx["o"], 185, 16, "×", ACTIVE if key == "o" else IDLE)
         f.arrow([(gx["o"], top), (gx["o"], 125)], EDGE, 1)
-        f.arrow([(gx["o"], 155), (gx["o"], 178)], EDGE, 1)
-        f.arrow([(gx["o"] + 16, 195), (775, 195)], ACTIVE if key == "o" else EDGE, 2)
-        f.text(780, 212, "h(t)", 13, MUTED, "rm")
+        f.arrow([(gx["o"], 155), (gx["o"], 168)], EDGE, 1)
+        f.arrow([(gx["o"] + 16, 185), (775, 185)], ACTIVE if key == "o" else EDGE, 2)
+        f.text(780, 202, "h(t)", 13, MUTED, "rm")
         f.arrow([(425, 134), (425, top + 17)], ACTIVE if key in ("ig", "c") else EDGE, 1.5)
+        # h(t-1) and x(t) each feed every gate through their own lines (U h and W x)
+        hc, xc = (ACTIVE, BACK) if key == "in" else (EDGE, BACK)
+        f.arrow([(141, hy), (gx["o"] - 10, hy)], hc, 1.2, head=False)
+        f.arrow([(141, xy), (gx["o"] + 10, xy)], xc, 1.2, head=False)
+        for name in gx:
+            f.dot(gx[name] - 10, hy, hc)
+            f.arrow([(gx[name] - 10, hy), (gx[name] - 10, gy + 21)], hc, 1.2)
+            f.dot(gx[name] + 10, xy, xc)
+            f.arrow([(gx[name] + 10, xy), (gx[name] + 10, gy + 21)], xc, 1.2)
         for name, label, fn in (("f", "f", "σ"), ("i", "i", "σ"), ("g", "g", "tanh"), ("o", "o", "σ")):
             on = name in lit
-            f.box(gx[name], 240, 70, 40, label, ACTIVE if on else IDLE, IDLE_EDGE, 16, "#ffffff" if on else INK, sub=fn)
-        f.arrow([(gx["f"], 219), (gx["f"], top + 17)], ACTIVE if key == "f" else EDGE, 1.5)
-        f.arrow([(gx["i"], 219), (gx["i"], 150), (408, 150)], ACTIVE if key == "ig" else EDGE, 1.5)
-        f.arrow([(gx["g"], 219), (gx["g"], 175), (437, 163)], ACTIVE if key == "ig" else EDGE, 1.5)
-        f.arrow([(gx["o"], 219), (gx["o"], 212)], ACTIVE if key == "o" else EDGE, 1.5)
-        f.box(110, 240, 120, 40, "h(t-1), x(t)", ACTIVE if key == "in" else IDLE, IDLE_EDGE, 13,
-              "#ffffff" if key == "in" else INK)
-        f.arrow([(170, 270), (gx["g"], 270)], ACTIVE if key == "in" else EDGE, 1, head=False)
-        for name in ("f", "i", "g"):
-            f.arrow([(gx[name], 270), (gx[name], 261)], EDGE, 1)
-        f.arrow([(gx["g"], 270), (gx["o"], 270), (gx["o"], 261)], EDGE, 1)
+            f.box(gx[name], gy, 70, 40, label, ACTIVE if on else IDLE, IDLE_EDGE, 16, "#ffffff" if on else INK, sub=fn)
+        f.arrow([(gx["f"], gy - 21), (gx["f"], top + 17)], ACTIVE if key == "f" else EDGE, 1.5)
+        f.arrow([(gx["i"], gy - 21), (gx["i"], 150), (408, 150)], ACTIVE if key == "ig" else EDGE, 1.5)
+        f.arrow([(gx["g"], gy - 21), (gx["g"], 175), (437, 163)], ACTIVE if key == "ig" else EDGE, 1.5)
+        f.arrow([(gx["o"], gy - 21), (gx["o"], 202)], ACTIVE if key == "o" else EDGE, 1.5)
+        on_in = key == "in"
+        f.box(95, hy, 92, 22, "h(t-1)", ACTIVE if on_in else IDLE, IDLE_EDGE, 13, "#ffffff" if on_in else INK)
+        f.box(95, xy, 92, 22, "x(t)", BACK if on_in else IDLE, IDLE_EDGE, 13, "#ffffff" if on_in else INK)
         frames.append((f.image(), 2400))
     return frames
 
@@ -707,7 +717,7 @@ def reason():
 
 def gru():
     steps = [
-        ("in", "Inputs: the previous state h(t-1) and the current input x(t). There is no separate memory cell"),
+        ("in", "Two separate inputs: the previous state h(t-1) (weights U) and the current input x(t) (weights W). No memory cell"),
         ("r", "Reset gate r = σ(W_r x + U_r h): how much of the past to use for the new content"),
         ("c", "Candidate h~ = tanh(W x + U (r · h(t-1))): new content, built from the reset past"),
         ("z", "Update gate z = σ(W_z x + U_z h): how much to replace"),
@@ -722,11 +732,18 @@ def gru():
         f.arrow([(50, top), (800, top)], SKIP if on("out", "cmp") else EDGE, 4 if on("out", "cmp") else 2)
         f.text(50, top - 18, "h(t-1)", 13, MUTED, "lm")
         f.text(800, top - 18, "h(t)", 13, MUTED, "rm")
-        f.box(110, 250, 120, 40, "h(t-1), x(t)", ACTIVE if on("in") else IDLE, IDLE_EDGE, 13, "#ffffff" if on("in") else INK)
-        # inputs h(t-1) and x(t) feed each gate: z (left), r (top, enters above the reset box), candidate (via a top route)
-        f.arrow([(230, 250), (263, 250)], col("in", "z"), 1.5)
-        f.arrow([(150, 230), (150, 210), (455, 210), (455, 230)], col("in", "r"), 1.5)
-        f.arrow([(150, 230), (150, 200), (600, 200), (600, 230)], col("in", "c"), 1.5)
+        # h(t-1) and x(t) are separate inputs. h(t-1) drops from the state line into z and r (U_z h, U_r h);
+        # the candidate sees it only through r · h(t-1). x(t) feeds z from the left and r and h~ from above (W x).
+        hc = ACTIVE if on("in") else EDGE
+        f.dot(70, top, hc)
+        f.arrow([(70, top), (70, 215), (465, 215), (465, 229)], hc, 1.2)
+        f.dot(285, 215, hc)
+        f.arrow([(285, 215), (285, 229)], hc, 1.2)
+        f.box(150, 250, 84, 26, "x(t)", BACK if on("in") else IDLE, IDLE_EDGE, 13, "#ffffff" if on("in") else INK)
+        f.arrow([(192, 250), (262, 250)], BACK, 1.2)
+        f.arrow([(150, 237), (150, 200), (600, 200), (600, 229)], BACK, 1.2)
+        f.dot(495, 200, BACK)
+        f.arrow([(495, 200), (495, 229)], BACK, 1.2)
         f.box(300, 250, 74, 40, "z", ACTIVE if on("z") else IDLE, IDLE_EDGE, 16, "#ffffff" if on("z") else INK, sub="σ")
         f.box(300, 168, 60, 28, "1 − z", ACTIVE if on("z", "out") else IDLE, IDLE_EDGE, 12, "#ffffff" if on("z", "out") else INK)
         f.arrow([(300, 229), (300, 184)], col("z"), 1.5)
