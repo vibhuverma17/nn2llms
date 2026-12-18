@@ -368,9 +368,17 @@ def bilstm():
             on_b = mode == "bwd" and i == k
             f.box(x, 150, 110, 36, "← LSTM", ACTIVE if on_b else "#c8b5f5" if i >= 4 - bwd_done else IDLE, IDLE_EDGE, 14,
                   "#ffffff" if on_b else INK)
+            # the input x(t) (purple) is separate from the hidden state passed along each row (grey)
+            f.arrow([(x - 25, 258), (x - 25, 229)], ACTIVE if on_f else BACK, 1.2)
+            f.arrow([(x + 25, 258), (x + 25, 242), (x + 64, 242), (x + 64, 182), (x + 30, 182), (x + 30, 169)],
+                    ACTIVE if on_b else BACK, 1.2)
             if i < 3:
                 f.arrow([(x + 56, 210), (xs[i + 1] - 56, 210)], ACTIVE if mode == "fwd" and i + 1 == k else EDGE, 1.2)
                 f.arrow([(xs[i + 1] - 56, 150), (x + 56, 150)], ACTIVE if mode == "bwd" and i == k else EDGE, 1.2)
+            if i == 0:
+                f.text(x - 31, 244, "x(t)", 12, BACK, "rm")
+                f.text((x + xs[1]) / 2 + 4, 199, "h(t-1)", 12, MUTED)
+                f.text((x + xs[1]) / 2 + 4, 139, "h(t+1)", 12, MUTED)
             if mode in ("cat", "stack"):
                 on = i == 1
                 f.vector(x - 18, 85, [0.3, 0.6, 0.9], DONE, 12)
