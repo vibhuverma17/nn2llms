@@ -1,0 +1,9 @@
+[project]
+name = "sbert-reimers-2019-replication"
+version = "0.1.0"
+description = "Replication of Reimers & Gurevych (2019), Sentence-BERT: sentence embeddings from siamese BERT networks"
+requires-python = ">=3.10"
+dependencies = ["torch>=2.5", "transformers>=4.40", "datasets>=2.19", "scipy>=1.11", "numpy>=1.26"]
+
+[tool.uv]
+package = false

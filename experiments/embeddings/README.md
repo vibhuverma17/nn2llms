@@ -1,6 +1,10 @@
 # Part II: embeddings
 
-Replications of the papers in Part II of the [overview page](https://vibhuverma17.github.io/nn2llms/alexnet-to-llms.html): word2vec, BERT and Sentence-BERT. See the [root README](../../README.md) for one line on each.
+Replications of the papers in Part II of the [overview page](https://vibhuverma17.github.io/nn2llms/alexnet-to-llms.html). The code is written but not run yet:
+
+- [word2vec](word2vec/) (Mikolov et al., 2013): skip-gram and CBOW, scored on word analogies.
+- [BERT](bert/) (Devlin et al., 2018): fine-tuning on GLUE, and fine-tuning vs frozen features for NER.
+- [Sentence-BERT](sbert/) (Reimers & Gurevych, 2019): sentence embeddings, scored on STS benchmarks.
 
 ## Papers without an experiment
 
