@@ -1,0 +1,24 @@
+Reimers & Gurevych (2019) replication report: Spearman ρ × 100 of cosine similarity
+
+Table 1 (no STS training data)
+Model                                STS12   STS13   STS14   STS15   STS16    STSb  SICK-R    Avg.
+Avg. GloVe embeddings (paper)        55.14   70.66   59.73   68.25   63.66   58.02   53.76   61.32
+Avg. BERT embeddings (paper)         38.78   57.98   57.98   63.15   61.06   46.35   58.40   54.81
+  ours                               30.89   59.90   47.73   60.30   63.75   47.27   58.65   52.64
+BERT CLS-vector (paper)              20.16   30.01   20.09   36.88   38.08   16.50   42.63   29.19
+  ours                               21.53   32.12   21.30   37.91   44.26   20.28   42.76   31.45
+SBERT-NLI-base (paper)               70.97   76.53   73.19   79.09   74.30   77.03   72.91   74.89
+  ours                               70.36   71.81   70.42   78.41   73.38   76.33   73.28   73.43
+Avg. word2vec, text8 (ours, extra)   41.44   44.31   46.91   59.64   44.31   41.70   55.50   47.69
+  SBERT-NLI trained on 942,069 pairs (4.5 h)
+
+Table 2: STSb test after training on STSb (regression objective, 4 epochs, one seed)
+Model                             Paper     Ours
+SBERT-STSb-base             84.67 ± 0.19    84.31
+SBERT-NLI-STSb-base         85.35 ± 0.17    84.25
+
+Paper's claims:
+  Avg. BERT embeddings are poor; the CLS vector is even worse              REPRODUCED
+  SBERT-NLI beats averaged BERT by a wide margin (> 15 points on average)  REPRODUCED
+  SBERT-NLI is within 3 points of the paper on average                     REPRODUCED
+  NLI first, then STSb, beats STSb alone                                   NOT reproduced

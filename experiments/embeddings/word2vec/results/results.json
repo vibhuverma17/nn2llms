@@ -1,0 +1,110 @@
+{
+  "sg-neg5-sub": {
+    "arch": "skipgram",
+    "window": 5,
+    "negative": 5,
+    "sample": 0.0001,
+    "formula": "code",
+    "lr0": 0.025,
+    "seconds": 1548.08345079422,
+    "trained_words": 28161220,
+    "full": {
+      "semantic": 12.54932912391476,
+      "syntactic": 28.49648711943794,
+      "total": 21.25972165370446,
+      "questions": 19544
+    },
+    "top30k": {
+      "semantic": 20.838410918839873,
+      "syntactic": 37.01163502755664,
+      "total": 31.60254320182589,
+      "questions": 12268
+    }
+  },
+  "sg-neg5": {
+    "arch": "skipgram",
+    "window": 5,
+    "negative": 5,
+    "sample": 0.0,
+    "lr0": 0.025,
+    "seconds": 2675.4558091163635,
+    "trained_words": 50156532,
+    "full": {
+      "semantic": 12.673356635471869,
+      "syntactic": 30.014051522248245,
+      "total": 22.144903806794925,
+      "questions": 19544
+    },
+    "top30k": {
+      "semantic": 21.764562515232758,
+      "syntactic": 38.7630128597673,
+      "total": 33.077926312357356,
+      "questions": 12268
+    }
+  },
+  "cbow-neg5-sub": {
+    "arch": "cbow",
+    "window": 4,
+    "negative": 5,
+    "sample": 0.0001,
+    "formula": "code",
+    "lr0": 0.05,
+    "seconds": 377.07458901405334,
+    "trained_words": 28160282,
+    "full": {
+      "semantic": 12.45912729732777,
+      "syntactic": 28.39344262295082,
+      "total": 21.162505116659844,
+      "questions": 19544
+    },
+    "top30k": {
+      "semantic": 20.838410918839873,
+      "syntactic": 36.1053276178812,
+      "total": 30.99934789696772,
+      "questions": 12268
+    }
+  },
+  "sg-neg15-sub": {
+    "arch": "skipgram",
+    "window": 5,
+    "negative": 15,
+    "sample": 0.0001,
+    "formula": "code",
+    "lr0": 0.025,
+    "seconds": 3020.4546308517456,
+    "trained_words": 28161220,
+    "full": {
+      "semantic": 15.875521479309956,
+      "syntactic": 29.601873536299767,
+      "total": 23.372902169463774,
+      "questions": 19544
+    },
+    "top30k": {
+      "semantic": 26.224713624177433,
+      "syntactic": 39.228413962033066,
+      "total": 34.879360939028366,
+      "questions": 12268
+    }
+  },
+  "sg-neg15": {
+    "arch": "skipgram",
+    "window": 5,
+    "negative": 15,
+    "sample": 0.0,
+    "lr0": 0.025,
+    "seconds": 5037.982606887817,
+    "trained_words": 50156532,
+    "full": {
+      "semantic": 15.50343894463863,
+      "syntactic": 31.138173302107727,
+      "total": 24.043184609087188,
+      "questions": 19544
+    },
+    "top30k": {
+      "semantic": 26.785279064099438,
+      "syntactic": 40.575627679118185,
+      "total": 35.96348223019237,
+      "questions": 12268
+    }
+  }
+}

@@ -20,12 +20,14 @@ from word2vec.data import Vocab, load_questions, load_text8
 from word2vec.train import train
 
 # All runs: 300-d vectors, words seen < 5 times dropped, 3 epochs, learning rate decayed linearly to 0.
+# Subsampling: threshold 1e-4 with the released word2vec.c formula, as in its own text8 demo (demo-word.sh).
+# The paper's 1e-5 was set for 1B words; on text8 it drops ~72% of tokens and the vectors learn almost nothing.
 RUNS = {
-    "sg-neg5-sub": dict(arch="skipgram", window=5, negative=5, sample=1e-5, lr0=0.025),
-    "sg-neg15-sub": dict(arch="skipgram", window=5, negative=15, sample=1e-5, lr0=0.025),
+    "sg-neg5-sub": dict(arch="skipgram", window=5, negative=5, sample=1e-4, formula="code", lr0=0.025),
+    "sg-neg15-sub": dict(arch="skipgram", window=5, negative=15, sample=1e-4, formula="code", lr0=0.025),
     "sg-neg5": dict(arch="skipgram", window=5, negative=5, sample=0.0, lr0=0.025),
     "sg-neg15": dict(arch="skipgram", window=5, negative=15, sample=0.0, lr0=0.025),
-    "cbow-neg5-sub": dict(arch="cbow", window=4, negative=5, sample=1e-5, lr0=0.05),
+    "cbow-neg5-sub": dict(arch="cbow", window=4, negative=5, sample=1e-4, formula="code", lr0=0.05),
 }
 
 # 2013b Table 1: skip-gram, 300-d, 1B words of Google News. (time min, syntactic, semantic, total)

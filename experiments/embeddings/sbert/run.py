@@ -128,7 +128,8 @@ def main() -> None:
         pairs = pairs[:int(len(pairs) * args.fraction)]
         print(f"== SBERT-NLI-base: {len(pairs):,} pairs")
         enc = SentenceEncoder().to(dev)
-        info = train_nli(enc, pairs, seed=args.seed, dev=load_sts("STSb", "validation"))
+        info = train_nli(enc, pairs, seed=args.seed, dev=load_sts("STSb", "validation"),
+                         checkpoint=out / "nli-checkpoint.pt")
         enc.bert.save_pretrained(out / "sbert-nli")
         enc.tok.save_pretrained(out / "sbert-nli")
         res["nli_info"] = info
