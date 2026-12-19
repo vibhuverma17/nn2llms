@@ -9,7 +9,7 @@ From neural networks to LLMs: replications of the papers along the way.
 - **Part III:** Transformer → LLMs: pre-training, scaling laws, the modern block, generation,
   post-training (RLHF, DPO), reasoning and evaluation.
 
-The projects below replicate Part I's papers and live in [`experiments/nn_to_attention/`](experiments/nn_to_attention/). Parts II and III get [`experiments/embeddings/`](experiments/embeddings/) and [`experiments/attention_to_llms/`](experiments/attention_to_llms/), both empty so far.
+The projects below replicate Part I's papers and live in [`experiments/nn_to_attention/`](experiments/nn_to_attention/). Part II's replications (word2vec, BERT, Sentence-BERT) are in [`experiments/embeddings/`](experiments/embeddings/). Part III gets [`experiments/attention_to_llms/`](experiments/attention_to_llms/), empty so far.
 
 ## Projects
 

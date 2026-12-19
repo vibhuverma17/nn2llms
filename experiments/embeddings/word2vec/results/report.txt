@@ -1,0 +1,32 @@
+Mikolov et al. (2013a, 2013b) replication report: word-analogy accuracy (%)
+Ours: text8 (17M words, 71k-word vocabulary), 300-d, 3 epochs. Paper: Google News, 783M-1B words.
+
+2013b Table 1: skip-gram, negative sampling, with and without subsampling (full test set)
+Run              Paper min syn sem total     Ours min syn sem total
+sg-neg5             38   63   54    59      44.6 30.0 12.7  22.1
+sg-neg15            97   63   58    61      84.0 31.1 15.5  24.0
+sg-neg5-sub         14   61   58    60      25.8 28.5 12.5  21.3
+sg-neg15-sub        36   61   61    61      50.3 29.6 15.9  23.4
+
+2013a Table 5: skip-gram vs CBOW, 3 epochs, 300-d (full test set)
+Model       Paper sem syn total     Ours sem syn total
+skipgram     50.0  55.9  53.3      12.5  28.5  21.3   (sg-neg5-sub)
+cbow         15.5  53.1  36.1      12.5  28.4  21.2   (cbow-neg5-sub)
+
+2013a Table 2: CBOW 300-d, questions restricted to the 30k most frequent words
+Paper by training words: 24M 23.2, 49M 29.2, 98M 35.3
+Ours (text8, 17M words x 3 epochs): 31.0  (12268 questions)
+
+30k-restricted accuracy for every run (semantic / syntactic / total):
+  sg-neg5-sub      20.8 /  37.0 /  31.6
+  sg-neg5          21.8 /  38.8 /  33.1
+  cbow-neg5-sub    20.8 /  36.1 /  31.0
+  sg-neg15-sub     26.2 /  39.2 /  34.9
+  sg-neg15         26.8 /  40.6 /  36.0
+
+Paper's claims:
+  2013a: skip-gram is much better than CBOW on semantic questions    NOT reproduced
+  2013a: CBOW is about as good or better on syntactic questions      REPRODUCED
+  2013b: subsampling makes training faster                           REPRODUCED
+  2013b: subsampling improves semantic accuracy                      NOT reproduced
+  2013b: 15 negatives beat 5 (no subsampling)                        REPRODUCED
