@@ -295,55 +295,56 @@ def rnn():
 
 
 def lstm():
-    steps = [
-        ("in", "Two separate inputs: the previous hidden state h(t-1) (weights U) and the current input x(t) (weights W)"),
-        ("f", "Forget gate f = σ(W_f x + U_f h + b_f) decides what to erase from the cell state"),
-        ("ig", "Input gate i = σ(·) decides what to write; candidate g = tanh(·) is the content"),
-        ("c", "Update by addition: c(t) = f · c(t-1) + i · g (element-wise)"),
-        ("o", "Output gate: h(t) = o · tanh(c(t))"),
-        ("flow", "The additive cell-state path keeps gradients alive across many steps"),
-    ]
-    gx = {"f": 250, "i": 380, "g": 470, "o": 620}
-    gy, hy, xy = 230, 262, 286  # gate row, h(t-1) line, x(t) line
+    # Two stacked LSTM layers unrolled over three words; each word becomes a one-hot vector, then an embedding row.
+    words = ["let's", "to", "go"]
+    onehot = [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0]]
+    cols = [200, 420, 640]
+    y = {"out": 52, "l2": 104, "l1": 166, "emb": 216, "oh": 246, "word": 276}
+    box_w = 136
     frames = []
-    for key, caption in steps:
-        f = Frame("Inside an LSTM cell", "Part 5", caption)
-        lit = {"in": [], "f": ["f"], "ig": ["i", "g"], "c": [], "o": ["o"], "flow": []}[key]
-        top = 90
-        cell_color = SKIP if key in ("c", "flow") else EDGE
-        f.arrow([(60, top), (780, top)], cell_color, 4 if key in ("c", "flow") else 2)
-        f.text(60, top - 16, "c(t-1)", 13, MUTED, "lm")
-        f.text(780, top - 16, "c(t)", 13, MUTED, "rm")
-        f.circle(gx["f"], top, 16, "×", ACTIVE if key == "f" else IDLE)
-        f.circle(425, top, 16, "+", ACTIVE if key == "c" else IDLE)
-        f.circle(425, 150, 16, "×", ACTIVE if key == "ig" else IDLE)
-        f.box(gx["o"], 140, 64, 28, "tanh", ACTIVE if key == "o" else IDLE, IDLE_EDGE, 13, "#ffffff" if key == "o" else INK)
-        f.circle(gx["o"], 185, 16, "×", ACTIVE if key == "o" else IDLE)
-        f.arrow([(gx["o"], top), (gx["o"], 125)], EDGE, 1)
-        f.arrow([(gx["o"], 155), (gx["o"], 168)], EDGE, 1)
-        f.arrow([(gx["o"] + 16, 185), (775, 185)], ACTIVE if key == "o" else EDGE, 2)
-        f.text(780, 202, "h(t)", 13, MUTED, "rm")
-        f.arrow([(425, 134), (425, top + 17)], ACTIVE if key in ("ig", "c") else EDGE, 1.5)
-        # h(t-1) and x(t) each feed every gate through their own lines (U h and W x)
-        hc, xc = (ACTIVE, BACK) if key == "in" else (EDGE, BACK)
-        f.arrow([(141, hy), (gx["o"] - 10, hy)], hc, 1.2, head=False)
-        f.arrow([(141, xy), (gx["o"] + 10, xy)], xc, 1.2, head=False)
-        for name in gx:
-            f.dot(gx[name] - 10, hy, hc)
-            f.arrow([(gx[name] - 10, hy), (gx[name] - 10, gy + 21)], hc, 1.2)
-            f.dot(gx[name] + 10, xy, xc)
-            f.arrow([(gx[name] + 10, xy), (gx[name] + 10, gy + 21)], xc, 1.2)
-        for name, label, fn in (("f", "f", "σ"), ("i", "i", "σ"), ("g", "g", "tanh"), ("o", "o", "σ")):
-            on = name in lit
-            f.box(gx[name], gy, 70, 40, label, ACTIVE if on else IDLE, IDLE_EDGE, 16, "#ffffff" if on else INK, sub=fn)
-        f.arrow([(gx["f"], gy - 21), (gx["f"], top + 17)], ACTIVE if key == "f" else EDGE, 1.5)
-        f.arrow([(gx["i"], gy - 21), (gx["i"], 150), (408, 150)], ACTIVE if key == "ig" else EDGE, 1.5)
-        f.arrow([(gx["g"], gy - 21), (gx["g"], 175), (437, 163)], ACTIVE if key == "ig" else EDGE, 1.5)
-        f.arrow([(gx["o"], gy - 21), (gx["o"], 202)], ACTIVE if key == "o" else EDGE, 1.5)
-        on_in = key == "in"
-        f.box(95, hy, 92, 22, "h(t-1)", ACTIVE if on_in else IDLE, IDLE_EDGE, 13, "#ffffff" if on_in else INK)
-        f.box(95, xy, 92, 22, "x(t)", BACK if on_in else IDLE, IDLE_EDGE, 13, "#ffffff" if on_in else INK)
-        frames.append((f.image(), 2400))
+    for t in range(3):
+        captions = [
+            f"Step {t + 1}: '{words[t]}' becomes a one-hot vector, then one row of the embedding table",
+            "Layer 1 combines that embedding with its own state from the previous step",
+            "Layer 2 takes layer 1's output at this step and updates its own state",
+        ]
+        for phase, caption in enumerate(captions):
+            f = Frame("Two stacked LSTMs, unrolled over time", "Part 5", caption)
+            cur = t * 3 + phase  # index of the element being processed now
+
+            def fill_for(idx: int) -> str:
+                return ACTIVE if idx == cur else DONE if idx < cur else IDLE
+
+            def text_for(idx: int) -> str:
+                return "#ffffff" if idx == cur else INK
+
+            def edge_for(idx: int) -> str:
+                return ACTIVE if idx == cur else EDGE
+
+            # recurrence: each layer's state passes to the next step (dashed)
+            for s in range(2):
+                for row in ("l1", "l2"):
+                    f.arrow([(cols[s] + box_w / 2, y[row]), (cols[s + 1] - box_w / 2, y[row])], EDGE, 1.2, dashed=True)
+
+            for s in range(3):
+                base = s * 3
+                f.box(cols[s], y["word"], 74, 22, f"\"{words[s]}\"", fill_for(base), IDLE_EDGE, 14, text_for(base))
+                vec_color = ACTIVE if base == cur else DONE if base < cur else "#8c959f"
+                x0 = cols[s] - 28  # four cells of 14 px, centred on the column
+                for i, v in enumerate(onehot[s]):
+                    f.d.rectangle(f._xy(x0 + i * 14, y["oh"] - 8, x0 + (i + 1) * 14 - 2, y["oh"] + 8),
+                                  fill=vec_color if v else IDLE, outline=IDLE_EDGE)
+                f.box(cols[s], y["emb"], box_w, 20, "embedding row", fill_for(base), IDLE_EDGE, 12, text_for(base))
+                f.box(cols[s], y["l1"], box_w, 40, "LSTM", fill_for(base + 1), IDLE_EDGE, 16, text_for(base + 1), sub="layer 1")
+                f.box(cols[s], y["l2"], box_w, 40, "LSTM", fill_for(base + 2), IDLE_EDGE, 16, text_for(base + 2), sub="layer 2")
+                # input path: word -> one-hot -> embedding -> layer 1 -> layer 2 -> output
+                f.arrow([(cols[s], y["word"] - 11), (cols[s], y["oh"] + 9)], edge_for(base), 1.5)
+                f.arrow([(cols[s], y["oh"] - 9), (cols[s], y["emb"] + 10)], edge_for(base), 1.5)
+                f.arrow([(cols[s], y["emb"] - 10), (cols[s], y["l1"] + 20)], edge_for(base + 1), 1.5)
+                f.arrow([(cols[s], y["l1"] - 20), (cols[s], y["l2"] + 20)], edge_for(base + 2), 1.5)
+                f.arrow([(cols[s], y["l2"] - 20), (cols[s], y["out"] + 10)], edge_for(base + 2), 1.5)
+                f.text(cols[s], y["out"] - 6, "output", 13, MUTED)
+            frames.append((f.image(), 1500))
     return frames
 
 
