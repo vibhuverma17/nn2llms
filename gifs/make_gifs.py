@@ -446,34 +446,74 @@ def seq2seq():
 
 
 def attention():
+    # One decoder step at a time: query, dot-product scores, softmax weights, weighted sum, and the alignment grid filling in.
     src = ["the", "black", "cat"]
-    xs = [140, 300, 460]
-    plan = [("le", [0.82, 0.08, 0.10]), ("chat", [0.08, 0.20, 0.72]), ("noir", [0.10, 0.76, 0.14])]
+    enc = [[0.9, 0.1, 0.0], [0.0, 0.9, 0.2], [0.1, 0.2, 0.9]]
+    steps = [("le", "<bos>", [2.0, 0.2, 0.1]), ("chat", "le", [0.1, 0.3, 2.0]), ("noir", "chat", [0.0, 2.0, 0.3])]
+    xs = [95, 225, 355]
+    def tint(color, w):
+        r, g, b = (int(color[i:i + 2], 16) for i in (1, 3, 5))
+        return "#%02x%02x%02x" % tuple(int(255 + (c - 255) * w) for c in (r, g, b))
+    def fmt(v):
+        return "[" + ", ".join(f"{x:.2f}".replace("-", "−") for x in v) + "]"
+    rows = []
+    for word, prev, q in steps:
+        sc = [sum(a * b for a, b in zip(q, h)) for h in enc]
+        ex = [math.exp(v) for v in sc]
+        w = [v / sum(ex) for v in ex]
+        ctx = [sum(w[j] * enc[j][u] for j in range(3)) for u in range(3)]
+        rows.append((word, prev, q, sc, w, ctx))
     frames = []
-    for word, weights in plan:
-        top = src[max(range(3), key=lambda i: weights[i])]
-        for phase in ("score", "mix"):
-            caption = (f"Decoder state for '{word}' is scored against every encoder state; softmax → weights"
-                       if phase == "score" else
-                       f"Context = weighted sum of encoder states ({int(max(weights) * 100)}% '{top}') → predict '{word}'")
-            f = Frame("Attention (Bahdanau et al., 2014)", "Part 8", caption)
-            for i, x in enumerate(xs):
-                f.box(x, 262, 110, 30, f"h{i + 1}: {src[i]}", DONE, IDLE_EDGE, 13)
-                f.bar(x, 215, 46, 110 * weights[i], ACTIVE if weights[i] == max(weights) else "#ffb37a")
-                f.text(x, 205 - 110 * weights[i], f"{weights[i]:.2f}", 12, MUTED)
-                if phase == "score":
-                    f.arrow([(664, 255), (x + 40, 248)], ACTIVE, 1, dashed=True)
-            f.text(300, 232, "α = softmax(score(s, h))", 13, MUTED)
-            f.box(720, 262, 110, 34, f"decoder state s", ACTIVE if phase == "score" else IDLE, IDLE_EDGE, 13,
-                  "#ffffff" if phase == "score" else INK)
-            if phase == "mix":
-                f.box(300, 78, 200, 34, "context = Σ α · h", ACTIVE, IDLE_EDGE, 14, "#ffffff")
-                for i, x in enumerate(xs):
-                    f.arrow([(x, 215 - 110 * weights[i] - 16), (300 + (x - 300) * 0.4, 96)], ACTIVE, 1 + 3 * weights[i])
-                f.arrow([(400, 78), (660, 78)], ACTIVE, 2)
-                f.box(720, 78, 110, 34, f"→ '{word}'", DONE, IDLE_EDGE, 15)
-                f.arrow([(720, 245), (720, 96)], EDGE, 1)
-            frames.append((f.image(), 2400))
+    for t, (word, prev, q, sc, w, ctx) in enumerate(rows):
+        top = src[max(range(3), key=lambda j: w[j])]
+        captions = [
+            f"Decoder step {t + 1}: the top-layer state after '{prev}' is the query s",
+            "Dot product of s with each encoder word's top-layer state → one score per word",
+            f"Softmax over the 3 source words → attention weights (sum 1), mostly '{top}'",
+            f"Weighted sum, unit by unit → context; context + s → dense + softmax → '{word}'",
+        ]
+        for phase, cap in enumerate(captions):
+            f = Frame("Attention, one decoder step at a time", "Part 8", cap)
+            f.d.rounded_rectangle(f._xy(28, 58, 420, 228), radius=10 * S, outline=IDLE_EDGE, width=S)
+            f.text(34, 48, "attention (scores → softmax → weighted sum)", 12, MUTED, "lm")
+            f.d.rounded_rectangle(f._xy(440, 58, 580, 118), radius=10 * S, outline=IDLE_EDGE, width=S)
+            f.text(446, 48, "prediction", 12, MUTED, "lm")
+            for j, x in enumerate(xs):
+                f.box(x, 262, 118, 36, src[j], DONE, IDLE_EDGE, 14, INK, fmt(enc[j]))
+                if phase >= 1:
+                    f.arrow([(x, 244), (x, 220)], EDGE, 1.2)
+                    f.box(x, 205, 78, 28, f"{sc[j]:.2f}".replace("-", "−"), tint(ACTIVE, 0.25), IDLE_EDGE, 13)
+                if phase >= 2:
+                    f.arrow([(x, 191), (x, 167)], EDGE, 1.2)
+                    f.box(x, 152, 78, 28, f"α {w[j]:.2f}", tint(ACTIVE, 0.15 + 0.85 * w[j]), IDLE_EDGE, 13,
+                          "#ffffff" if w[j] > 0.5 else INK)
+                if phase >= 3:
+                    f.arrow([(x, 138), (225 + (x - 225) * 0.45, 104)], ACTIVE, 0.8 + 4 * w[j])
+            f.box(510, 262, 128, 36, "query s", ACTIVE if phase <= 1 else IDLE, IDLE_EDGE, 14,
+                  "#ffffff" if phase <= 1 else INK, fmt(q))
+            if phase == 1:
+                for x in xs:
+                    f.arrow([(440, 244), (x + 39, 214)], ACTIVE, 1, dashed=True)
+            if phase >= 3:
+                f.box(225, 88, 300, 32, f"context = {fmt(ctx)}", ACTIVE, IDLE_EDGE, 13, "#ffffff")
+                f.arrow([(510, 244), (510, 109)], EDGE, 1.2)
+                f.arrow([(375, 88), (446, 88)], ACTIVE, 1.5)
+                f.box(510, 88, 124, 38, f"→ '{word}'", DONE, IDLE_EDGE, 14, INK, "dense + softmax")
+            # alignment grid: rows = decoder steps done so far
+            gx, gy, cw, ch = 652, 118, 54, 36
+            f.text(gx + 1.5 * cw, 70, "alignment so far", 12, MUTED)
+            for j, s_ in enumerate(src):
+                f.text(gx + j * cw + cw / 2, 98, s_, 12, MUTED)
+            for r, (wd, _, _, _, wr, _) in enumerate(rows):
+                f.text(gx - 10, gy + r * ch + ch / 2, wd, 12, MUTED, "rm")
+                filled = r < t or (r == t and phase >= 2)
+                for j in range(3):
+                    x0, y0 = gx + j * cw, gy + r * ch
+                    fill = tint(ACTIVE, 0.1 + 0.9 * wr[j]) if filled else IDLE
+                    f.d.rectangle(f._xy(x0, y0, x0 + cw - 2, y0 + ch - 2), fill=fill, outline=IDLE_EDGE)
+                    if filled:
+                        f.text(x0 + cw / 2 - 1, y0 + ch / 2 - 1, f"{wr[j]:.2f}", 11, "#ffffff" if wr[j] > 0.5 else INK)
+            frames.append((f.image(), 2600 if phase == 3 else 1700))
     return frames
 
 
@@ -786,7 +826,7 @@ GIFS = {
     "lstm": (lstm, "p-lstm", "An LSTM cell's forget, input and output gates acting in turn on the cell state"),
     "bilstm": (bilstm, "p-bi", "Forward and backward LSTMs reading a sentence, then concatenated"),
     "seq2seq": (seq2seq, "p-seq2seq", "An encoder squeezing a sentence into one context vector, and a decoder unrolling it"),
-    "attention": (attention, "p-attention", "Attention weights over encoder states changing for each output word"),
+    "attention": (attention, "p-attention", "Three decoder steps: the query is scored against each encoder word, softmaxed into weights, mixed into a context that predicts the next word, while the alignment grid fills in row by row"),
     "transformer": (transformer, "p-bridge", "The Transformer's encoder and decoder sub-layers lighting up in order"),
     "gru": (gru, None, "A GRU cell: reset gate, candidate, update gate, then the blended new state"),
     "pretrain": (pretrain, "p-llm", "The same sentence under GPT, BERT and T5 pre-training objectives"),
