@@ -1168,7 +1168,7 @@ table.credits tr.credits-hl td{background:var(--blue-f)}
 <tr><td>5. Concatenate</td><td>Stick the context and the decoder state together</td><td>[−0.026, 0.705, −0.50, 1.40]</td><td>2H = 4</td></tr>
 <tr><td>6. Predict</td><td>Dense layer (V × 2H weights, trained), then softmax over the whole target vocabulary</td><td>le 0.01 · chat 0.05 · <b>noir 0.93</b> · &lt;eos&gt; 0.01</td><td>V = 4 here</td></tr>
 </tbody></table></div>
-<p>The context is mostly "black" (unit 2 is large), and that is what tips the prediction to "noir". At the next decoder step the query s changes, so steps 1 to 6 run again against the <i>same</i> encoder states, with new scores, new weights and a new context. Luong et al. add one more layer between steps 5 and 6, h̃ = tanh(W<sub>c</sub>[c ; s]), which brings 2H back to H before the vocabulary layer; Bahdanau feeds the context into the decoder LSTM as well.</p>
+<p>The context is mostly "black" (unit 2 is large), and that is what tips the prediction to "noir". At the next decoder step the query s changes, so steps 1 to 6 run again against the <i>same</i> encoder states, with new scores, new weights and a new context. The encoder states are used twice, once to be scored (step 1) and once as the content that gets mixed (step 3); Part 9 names these two roles <b>keys</b> and <b>values</b>, and calls the decoder state the <b>query</b>. Luong et al. add one more layer between steps 5 and 6, h̃ = tanh(W<sub>c</sub>[c ; s]), which brings 2H back to H before the vocabulary layer; Bahdanau feeds the context into the decoder LSTM as well.</p>
 
 <h3>Shapes at every step</h3>
 <p>n = source words, T = decoder steps, H = hidden size (units in the top layer), V = target vocabulary, B = batch size.</p>
