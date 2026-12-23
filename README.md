@@ -45,7 +45,7 @@ Gating is what matters: at the same parameter budget, gated units beat the tanh 
 
 ### [Attention](experiments/nn_to_attention/attention/) (Bahdanau, Cho & Bengio, 2014)
 
-![Three decoder steps: the query is scored against each source word, softmaxed into weights and mixed into a context that predicts the next word, while the alignment grid fills in](gifs/nn_to_attention/attention.gif)
+![Two decoder steps for "let's go" → "vamos": the query is scored against each source word, softmaxed into weights and mixed into a context that predicts vamos and then <eos>, while the alignment grid fills in](gifs/nn_to_attention/attention.gif)
 
 Squeezing a sentence into one vector breaks on long inputs; letting the decoder look back at every source word fixes it and learns alignments for free. Part 8 of the overview works through one decoder step with real numbers (scores, softmax, weighted sum, prediction) and lists the shape of every step.
 

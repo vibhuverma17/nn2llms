@@ -394,20 +394,20 @@ def bilstm():
 
 
 def seq2seq():
-    src = ["the", "black", "cat"]
-    out = ["le", "chat", "noir", "<eos>"]
-    dec_in = ["<sos>", "le", "chat", "noir"]
-    ex = [90, 200, 310]
-    dx = [500, 595, 690, 785]
-    steps = ([(("enc", i), f"Encoder reads '{src[i]}' and updates its state") for i in range(3)]
+    src = ["let's", "go"]
+    out = ["vamos", "<eos>"]
+    dec_in = ["<bos>", "vamos"]
+    ex = [140, 290]
+    dx = [580, 720]
+    steps = ([(("enc", i), f"Encoder reads '{src[i]}' and updates its state") for i in range(2)]
              + [(("ctx", 0), "The final encoder state becomes one fixed-size context vector c")]
              + [(("dec", i), f"Decoder, seeded with c, emits '{out[i]}' and feeds it back as the next input")
-                for i in range(4)]
+                for i in range(2)]
              + [(("neck", 0), "Every word must squeeze through c: the bottleneck attention removes")])
     frames = []
     for (mode, k), caption in steps:
         f = Frame("Sequence to sequence: encoder → context → decoder", "Part 7", caption)
-        enc_done = 3 if mode != "enc" else k + 1
+        enc_done = 2 if mode != "enc" else k + 1
         f.d.rounded_rectangle(f._xy(40, 138, 362, 282), radius=10 * S, outline=IDLE_EDGE, width=S)
         f.d.rounded_rectangle(f._xy(470, 138, 832, 282), radius=10 * S, outline=IDLE_EDGE, width=S)
         f.text(655, 62, "softmax over the vocabulary at each step", 12, MUTED)
@@ -417,7 +417,7 @@ def seq2seq():
                   "#ffffff" if on else INK)
             f.box(x, 262, 74, 26, src[i], IDLE, IDLE_EDGE, 13)
             f.arrow([(x, 248), (x, 204)], ACTIVE if on else EDGE, 1)
-            if i < 2:
+            if i < 1:
                 f.arrow([(x + 44, 180), (ex[i + 1] - 45, 180)], EDGE, 1)
         ctx_on = mode in ("ctx", "neck")
         f.box(415, 180, 54, 54, "c", ACTIVE if ctx_on else DONE if mode == "dec" else IDLE, IDLE_EDGE, 20,
@@ -425,7 +425,7 @@ def seq2seq():
         f.arrow([(354, 180), (386, 180)], ACTIVE if mode == "ctx" else EDGE, 1.5)
         f.arrow([(443, 180), (474, 180)], EDGE, 1.5)
         f.text(415, 222, "bottleneck", 12, MUTED)
-        dec_done = {"dec": k, "neck": 4}.get(mode, 0)
+        dec_done = {"dec": k, "neck": 2}.get(mode, 0)
         for i, x in enumerate(dx):
             on = mode == "dec" and i == k
             f.box(x, 180, 80, 44, "LSTM", ACTIVE if on else DONE if i < dec_done else IDLE, IDLE_EDGE, 14,
@@ -435,9 +435,9 @@ def seq2seq():
             if i < dec_done or on:
                 f.box(x, 95, 70, 28, out[i], ACTIVE if on else DONE, IDLE_EDGE, 13, "#ffffff" if on else INK)
                 f.arrow([(x, 157), (x, 111)], EDGE, 1)
-                if i < 3:
+                if i < 1:
                     f.arrow([(x + 36, 95), (dx[i + 1] - 18, 95), (dx[i + 1] - 18, 248)], EDGE, 1, dashed=True)
-            if i < 3:
+            if i < 1:
                 f.arrow([(x + 41, 180), (dx[i + 1] - 41, 180)], EDGE, 1)
         f.text(200, 292, "encoder", 12, MUTED)
         f.text(655, 292, "decoder", 12, MUTED)
@@ -447,10 +447,10 @@ def seq2seq():
 
 def attention():
     # One decoder step at a time: query, dot-product scores, softmax weights, weighted sum, and the alignment grid filling in.
-    src = ["the", "black", "cat"]
-    enc = [[0.9, 0.1, 0.0], [0.0, 0.9, 0.2], [0.1, 0.2, 0.9]]
-    steps = [("le", "<bos>", [2.0, 0.2, 0.1]), ("chat", "le", [0.1, 0.3, 2.0]), ("noir", "chat", [0.0, 2.0, 0.3])]
-    xs = [95, 225, 355]
+    src = ["let's", "go"]
+    enc = [[0.8, -0.2], [-0.3, 0.9]]
+    steps = [("vamos", "<bos>", [0.5, 0.7]), ("<eos>", "vamos", [-0.5, 1.5])]
+    xs = [140, 310]
     def tint(color, w):
         r, g, b = (int(color[i:i + 2], 16) for i in (1, 3, 5))
         return "#%02x%02x%02x" % tuple(int(255 + (c - 255) * w) for c in (r, g, b))
@@ -461,15 +461,15 @@ def attention():
         sc = [sum(a * b for a, b in zip(q, h)) for h in enc]
         ex = [math.exp(v) for v in sc]
         w = [v / sum(ex) for v in ex]
-        ctx = [sum(w[j] * enc[j][u] for j in range(3)) for u in range(3)]
+        ctx = [sum(w[j] * enc[j][u] for j in range(2)) for u in range(2)]
         rows.append((word, prev, q, sc, w, ctx))
     frames = []
     for t, (word, prev, q, sc, w, ctx) in enumerate(rows):
-        top = src[max(range(3), key=lambda j: w[j])]
+        top = src[max(range(2), key=lambda j: w[j])]
         captions = [
             f"Decoder step {t + 1}: the top-layer state after '{prev}' is the query s",
             "Dot product of s with each encoder word's top-layer state → one score per word",
-            f"Softmax over the 3 source words → attention weights (sum 1), mostly '{top}'",
+            f"Softmax over the 2 source words → attention weights (sum 1), mostly '{top}'",
             f"Weighted sum, unit by unit → context; context + s → dense + softmax → '{word}'",
         ]
         for phase, cap in enumerate(captions):
@@ -500,14 +500,14 @@ def attention():
                 f.arrow([(375, 88), (446, 88)], ACTIVE, 1.5)
                 f.box(510, 88, 124, 38, f"→ '{word}'", DONE, IDLE_EDGE, 14, INK, "dense + softmax")
             # alignment grid: rows = decoder steps done so far
-            gx, gy, cw, ch = 652, 118, 54, 36
-            f.text(gx + 1.5 * cw, 70, "alignment so far", 12, MUTED)
+            gx, gy, cw, ch = 670, 118, 70, 40
+            f.text(gx + cw, 70, "alignment so far", 12, MUTED)
             for j, s_ in enumerate(src):
                 f.text(gx + j * cw + cw / 2, 98, s_, 12, MUTED)
             for r, (wd, _, _, _, wr, _) in enumerate(rows):
                 f.text(gx - 10, gy + r * ch + ch / 2, wd, 12, MUTED, "rm")
                 filled = r < t or (r == t and phase >= 2)
-                for j in range(3):
+                for j in range(2):
                     x0, y0 = gx + j * cw, gy + r * ch
                     fill = tint(ACTIVE, 0.1 + 0.9 * wr[j]) if filled else IDLE
                     f.d.rectangle(f._xy(x0, y0, x0 + cw - 2, y0 + ch - 2), fill=fill, outline=IDLE_EDGE)
